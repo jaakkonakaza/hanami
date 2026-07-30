@@ -1,0 +1,1813 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"annotation_color_blue": "Sininen",
+	"annotation_color_change": "Vaihda kommentin väri",
+	"annotation_color_green": "Vihreä",
+	"annotation_color_red": "Punainen",
+	"annotation_color_yellow": "Keltainen",
+	"annotation_tone_information": "Tiedoksi",
+	"app_description": "Koodikatselmointia ja palautetta ohjelmointikursseille.",
+	"assignments_auto": "Jaa automaattisesti",
+	"assignments_auto_confirm": "Suorita automaattinen jako",
+	"assignments_auto_confirm_replace": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Jaa {formattedCount} palautus uudelleen arvostelukielten, merkintöjen ja työmäärän perusteella.",
+				"countPlural=other": "Jaa kaikki {formattedCount} palautusta uudelleen arvostelukielten, merkintöjen ja työmäärän perusteella."
+			}
+		}
+	],
+	"assignments_auto_confirm_title": "Jaa palautukset automaattisesti",
+	"assignments_auto_confirm_unassigned": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Jaa {formattedCount} jakamaton palautus kielten, merkintöjen ja tämänhetkisen työmäärän perusteella.",
+				"countPlural=other": "Jaa {formattedCount} jakamatonta palautusta kielten, merkintöjen ja tämänhetkisen työmäärän perusteella."
+			}
+		}
+	],
+	"assignments_column_assignee": "Arvostelija",
+	"assignments_column_students": "Opiskelijat",
+	"assignments_empty": "Jaettavia palautuksia ei ole vielä.",
+	"assignments_exercise": "Tehtävä",
+	"assignments_filter_all_graders": "Kaikki arvostelijat",
+	"assignments_filter_assignee": "Suodata arvostelijan mukaan",
+	"assignments_intro": "Jaa kunkin tehtävän palautukset assistenteille. Automaattinen jako vertaa opiskelijoiden kielimerkintöjä assistenttien arvostelukieliin ja tasaa työmäärää. Voit silti muuttaa jokaista riviä käsin.",
+	"assignments_load_error": "Palautuksia ei voitu ladata.",
+	"assignments_loading": "Ladataan palautuksia…",
+	"assignments_no_languages": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} assistentilta puuttuvat arvostelukielet ja merkintävaraukset. Automaattinen jako voi siksi jakaa hänelle minkä tahansa opiskelijan.",
+				"countPlural=other": "{formattedCount} assistentilta puuttuvat arvostelukielet ja merkintävaraukset. Automaattinen jako voi siksi jakaa heille minkä tahansa opiskelijan."
+			}
+		}
+	],
+	"assignments_no_languages_link": "Määritä kielet asetuksissa.",
+	"assignments_no_matching": "Suodattimia vastaavia palautuksia ei ole.",
+	"assignments_replace_existing": "Jaa kaikki uudelleen",
+	"assignments_replace_existing_hint": "Nykyiset jaot korvataan.",
+	"assignments_results": [
+		{
+			"declarations": [
+				"input shown",
+				"input total",
+				"local formattedShown = shown: number",
+				"local formattedTotal = total: number"
+			],
+			"match": {
+				"shown=*,total=*": "Näytetään {formattedShown}/{formattedTotal}"
+			}
+		}
+	],
+	"assignments_search": "Hae opiskelijoita",
+	"assignments_show_more": "Näytä lisää",
+	"assignments_summary_total": "Palautukset",
+	"assignments_unassigned": "Ei jaettu",
+	"code_add_annotation": "Lisää kommentti",
+	"code_collapse_template": "Tiivistä koodipohjalohko",
+	"code_confirm_move": "Vahvista uusi sijainti",
+	"code_empty_comment": "Tyhjä kommentti",
+	"code_expand_template": "Laajenna koodipohjalohko",
+	"code_hidden_template_lines": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} piilotettu rivi",
+				"countPlural=other": "{formattedCount} piilotettua riviä"
+			}
+		}
+	],
+	"code_move_prompt": "Valitse uusi sijainti",
+	"code_open_annotation": "Avaa kommentti",
+	"code_questions_add_files": "Lisää tiedostoja",
+	"code_questions_aplus_profile": "Avaa A+-profiili",
+	"code_questions_back": "Takaisin koodikysymyksiin",
+	"code_questions_choose_files": "Kooditiedostot",
+	"code_questions_copied": "Jakolinkki kopioitu",
+	"code_questions_copy": "Kopioi jakolinkki",
+	"code_questions_copy_failed": "Jakolinkin kopiointi epäonnistui",
+	"code_questions_counts": [
+		{
+			"declarations": [
+				"input files",
+				"input questions",
+				"local filesPlural = files: plural",
+				"local questionsPlural = questions: plural",
+				"local formattedFiles = files: number",
+				"local formattedQuestions = questions: number"
+			],
+			"selectors": ["filesPlural", "questionsPlural"],
+			"match": {
+				"filesPlural=one,questionsPlural=one": "{formattedFiles} tiedosto · {formattedQuestions} kysymys",
+				"filesPlural=one,questionsPlural=other": "{formattedFiles} tiedosto · {formattedQuestions} kysymystä",
+				"filesPlural=other,questionsPlural=one": "{formattedFiles} tiedostoa · {formattedQuestions} kysymys",
+				"filesPlural=other,questionsPlural=other": "{formattedFiles} tiedostoa · {formattedQuestions} kysymystä"
+			}
+		}
+	],
+	"code_questions_course_changed": "Kurssi muuttui tämän sivun ollessa avoinna. Lataa sivu uudelleen ja yritä uudestaan.",
+	"code_questions_create": "Luo kysymys",
+	"code_questions_created": "Luotu",
+	"code_questions_delete_body": "Tiedostot ja kysymykset poistetaan pysyvästi.",
+	"code_questions_delete_confirm": "Poista pysyvästi",
+	"code_questions_delete_failed": "Koodikysymyksen poistaminen epäonnistui",
+	"code_questions_delete_title": "Poistetaanko koodikysymys?",
+	"code_questions_empty_staff": "Opiskelijat eivät ole jakaneet aktiivisia koodikysymyksiä.",
+	"code_questions_empty_student": "Lataa kooditiedostoja ja merkitse rivit, joihin tarvitset neuvoa.",
+	"code_questions_empty_title": "Ei koodikysymyksiä",
+	"code_questions_expires": "Poistuu",
+	"code_questions_file_failed": "Tiedostoa ei voitu ladata.",
+	"code_questions_file_too_large": "Yhden tiedoston koko saa olla enintään 512 KiB.",
+	"code_questions_files": "Tiedostot",
+	"code_questions_files_count": "Valitse enintään 20 kooditiedostoa.",
+	"code_questions_files_required": "Valitse vähintään yksi kooditiedosto.",
+	"code_questions_files_too_large": "Tiedostojen yhteiskoko saa olla enintään 2 MiB.",
+	"code_questions_keep_one_file": "Koodikysymyksessä täytyy olla vähintään yksi tiedosto.",
+	"code_questions_load_more": "Lataa lisää",
+	"code_questions_load_more_failed": "Lisää koodikysymyksiä ei voitu ladata",
+	"code_questions_new": "Uusi koodikysymys",
+	"code_questions_no_file": "Valitse tiedosto nähdäksesi sen koodin.",
+	"code_questions_open": "Avaa kysymys",
+	"code_questions_question": "Kysymys",
+	"code_questions_questions": "Kysymykset",
+	"code_questions_read_only": "Tätä pyyntöä voi vain lukea. Vastaa opiskelijalle kurssin tavallisen viestintäkanavan kautta.",
+	"code_questions_remove_file": "Poista tiedosto",
+	"code_questions_remove_file_body": "\"{path}\" ja siihen liitetyt kysymykset poistetaan pysyvästi.",
+	"code_questions_remove_file_confirm": "Poista tiedosto",
+	"code_questions_remove_file_failed": "Tiedoston poistaminen epäonnistui",
+	"code_questions_remove_file_title": "Poistetaanko tämä tiedosto?",
+	"code_questions_request_changed": "Koodikysymys muuttui valintaikkunan ollessa avoinna. Lataa sivu uudelleen ja yritä uudestaan.",
+	"code_questions_request_title": "Kysymyksen otsikko",
+	"code_questions_request_title_placeholder": "Mihin tarvitset apua?",
+	"code_questions_retention": "Säilytä tiedostot",
+	"code_questions_retention_1": "1 päivä",
+	"code_questions_retention_180": "180 päivää",
+	"code_questions_retention_30": "30 päivää",
+	"code_questions_retention_7": "7 päivää",
+	"code_questions_retention_90": "90 päivää",
+	"code_questions_retention_hint": "Valittu aika alkaa tiedostojen latauksesta. Tiedostot poistuvat käytöstä määräajan päättyessä ja poistetaan pian sen jälkeen.",
+	"code_questions_retention_invalid": "Valitse tiedostojen säilytysaika.",
+	"code_questions_search": "Hae opiskelijoita tai kysymysten otsikoita",
+	"code_questions_search_empty": "Haulla ei löytynyt koodikysymyksiä.",
+	"code_questions_search_failed": "Koodikysymysten haku epäonnistui",
+	"code_questions_student": "Opiskelija",
+	"code_questions_title": "Koodikysymykset",
+	"code_questions_title_required": "Kirjoita kysymykselle otsikko.",
+	"code_questions_title_too_long": "Käytä enintään 120 merkkiä.",
+	"code_questions_title_unsafe": "Poista ohjausmerkit otsikosta.",
+	"code_questions_upload_body": "Lataa UTF-8-tekstitiedostot ja merkitse sitten olennaiset rivit työtilassa.",
+	"code_questions_upload_failed": "Kooditiedostoja ei voitu ladata.",
+	"code_questions_upload_limits": "Enintään 20 UTF-8-tekstitiedostoa kysymystä kohden, 512 KiB tiedostoa kohden, yhteensä 2 MiB aktiivista sisältöä ja 10 aktiivista kysymystä tällä kurssilla.",
+	"code_questions_upload_title": "Jaa koodia neuvontaa varten",
+	"code_questions_workspace_hint": "Valitse koodia ja lisää kysymyksesi korostettujen rivien viereen.",
+	"code_select_phrase": "Valitse fraasi",
+	"code_template": "Pohja",
+	"code_tree_close_all": "Sulje kaikki tiedostot",
+	"code_tree_comment_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} kommentti",
+				"countPlural=other": "{formattedCount} kommenttia"
+			}
+		}
+	],
+	"code_tree_open_all": "Avaa kaikki tiedostot",
+	"code_versions_best_badge": "Paras",
+	"code_versions_label": "Palautusversiot",
+	"comment_editor_load_failed_body": "Avaa kommentti uudelleen.",
+	"comment_editor_load_failed_title": "Kommenttieditoria ei voitu avata",
+	"common_actions": "Toiminnot",
+	"common_cancel": "Peruuta",
+	"common_code": "Koodi",
+	"common_confirm": "Vahvista",
+	"common_delete": "Poista",
+	"common_discard": "Hylkää",
+	"common_form": "Lomake",
+	"common_retry": "Yritä uudelleen",
+	"common_save": "Tallenna muutokset",
+	"common_save_failed": "Tallennus epäonnistui",
+	"common_saved": "Tallennettu",
+	"common_saving": "Tallennetaan…",
+	"common_unsaved_changes": "Tallentamattomia muutoksia",
+	"composer_add_all": "Lisää kaikki tiedostot dokumenttiin",
+	"composer_add_all_hint": "⌥-napsautus lisää kansion kaikki tiedostot",
+	"composer_add_comment_here": "Lisää kommentti tähän",
+	"composer_add_files": "Lisää tiedostoja",
+	"composer_block_menu": "Lohkon toiminnot",
+	"composer_close_empty_files": "Sulje tiedostot ilman kommentteja",
+	"composer_close_file": "Sulje tiedosto",
+	"composer_collapse_file": "Supista tiedosto",
+	"composer_comment_block_label": "Kommentti",
+	"composer_drag_reorder": "Järjestä vetämällä",
+	"composer_email_preparing": "Valmistellaan sähköpostia…",
+	"composer_empty_body": "Valitse luettelosta tiedostoja ja aloita palautteen kirjoittaminen.",
+	"composer_empty_title": "Dokumentissa ei ole vielä tiedostoja",
+	"composer_expand_file": "Laajenna tiedosto",
+	"composer_files_button": "Tiedostot",
+	"composer_files_summary": [
+		{
+			"declarations": [
+				"input files",
+				"input comments",
+				"local filesPlural = files: plural",
+				"local commentsPlural = comments: plural",
+				"local formattedFiles = files: number",
+				"local formattedComments = comments: number"
+			],
+			"selectors": ["filesPlural", "commentsPlural"],
+			"match": {
+				"filesPlural=one,commentsPlural=one": "Dokumentissa {formattedFiles} tiedosto ja {formattedComments} kommentti",
+				"filesPlural=one,commentsPlural=other": "Dokumentissa {formattedFiles} tiedosto ja {formattedComments} kommenttia",
+				"filesPlural=other,commentsPlural=one": "Dokumentissa {formattedFiles} tiedostoa ja {formattedComments} kommentti",
+				"filesPlural=other,commentsPlural=other": "Dokumentissa {formattedFiles} tiedostoa ja {formattedComments} kommenttia"
+			}
+		}
+	],
+	"composer_filter_placeholder": "Suodata tiedostoja…",
+	"composer_help_activate_row": "Avaa aktiivinen kohde",
+	"composer_help_button": "Pikanäppäimet",
+	"composer_help_dismiss": "Sulje valikko tai ikkuna",
+	"composer_help_focus_filter": "Suodata tiedostoja",
+	"composer_help_go_to_file": "Siirry tiedostoon",
+	"composer_help_group_document": "Dokumentin muokkaus",
+	"composer_help_group_navigation": "Navigointi",
+	"composer_help_group_review": "Katselmointi",
+	"composer_help_highlight": "Kommentoi maalaamalla koodia",
+	"composer_help_mouse": "Hiiri",
+	"composer_help_move_block": "Siirrä lohkoa ylös tai alas",
+	"composer_help_navigate_lists": "Liiku valikoissa ja listoissa",
+	"composer_help_open_settings": "Avaa asetukset",
+	"composer_help_redo": "Tee muutos uudelleen",
+	"composer_help_show": "Näytä pikanäppäimet",
+	"composer_help_switch_student": "Vaihda opiskelijaa",
+	"composer_help_title": "Pikanäppäimet",
+	"composer_help_undo": "Kumoa viimeisin muutos",
+	"composer_hide_library": "Piilota tiedostopaneeli",
+	"composer_in_document": "Dokumentissa. Poista valitsemalla",
+	"composer_mobile_actions": "Palautetoiminnot",
+	"composer_open_files_count": [
+		{
+			"declarations": ["input count", "local formattedCount = count: number"],
+			"match": {
+				"count=*": "{formattedCount} auki"
+			}
+		}
+	],
+	"composer_orphan_chip": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} kommentti jää pois sähköpostista",
+				"countPlural=other": "{formattedCount} kommenttia jää pois sähköpostista"
+			}
+		}
+	],
+	"composer_orphan_delete": "Poista kommentit",
+	"composer_orphan_restore": "Lisää tiedosto takaisin",
+	"composer_orphan_title": "Kommentit, jotka eivät sisälly sähköpostiin",
+	"composer_outline_empty_hint": "Lisää tiedostoja Tiedostot-välilehdeltä.",
+	"composer_outline_reorder_hint": "Järjestä raahaamalla tai painamalla ⌥↑ / ⌥↓",
+	"composer_pane_document": "Dokumentti",
+	"composer_pane_files": "Tiedostot",
+	"composer_pane_toggle": "Kirjastopaneelin näkymä",
+	"composer_quick_open_empty": "Tiedostoja ei löytynyt",
+	"composer_quick_open_placeholder": "Siirry tiedostoon…",
+	"composer_remove_all": "Poista kaikki tiedostot dokumentista",
+	"composer_remove_all_body": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Tiedostoissa on {formattedCount} kommentti. Jos säilytät sen, kommentti pysyy tallessa, mutta se ei sisälly sähköpostiin ennen kuin lisäät tiedostot takaisin.",
+				"countPlural=other": "Tiedostoissa on {formattedCount} kommenttia. Jos säilytät ne, kommentit pysyvät tallessa, mutta ne eivät sisälly sähköpostiin ennen kuin lisäät tiedostot takaisin."
+			}
+		}
+	],
+	"composer_remove_all_title": [
+		{
+			"declarations": [
+				"input files",
+				"local filesPlural = files: plural",
+				"local formattedFiles = files: number"
+			],
+			"selectors": ["filesPlural"],
+			"match": {
+				"filesPlural=one": "Poistetaanko {formattedFiles} tiedosto?",
+				"filesPlural=other": "Poistetaanko {formattedFiles} tiedostoa?"
+			}
+		}
+	],
+	"composer_remove_body": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Tiedostossa on {formattedCount} kommentti. Jos säilytät sen, kommentti pysyy tallessa, mutta se ei sisälly sähköpostiin ennen kuin lisäät tiedoston takaisin.",
+				"countPlural=other": "Tiedostossa on {formattedCount} kommenttia. Jos säilytät ne, kommentit pysyvät tallessa, mutta ne eivät sisälly sähköpostiin ennen kuin lisäät tiedoston takaisin."
+			}
+		}
+	],
+	"composer_remove_delete": "Poista tiedosto ja kommentit",
+	"composer_remove_keep": "Poista tiedosto, säilytä kommentit",
+	"composer_remove_title": "Poistetaanko {filename}?",
+	"composer_retry": "Yritä uudelleen",
+	"composer_reveal_all": "Näytä puussa",
+	"composer_show_library": "Näytä tiedostopaneeli",
+	"composer_version_action": "Kun valitset palautuksen",
+	"composer_version_add": "Lisää kopio",
+	"composer_version_replace": "Korvaa",
+	"composer_versions_chip": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} versio",
+				"countPlural=other": "{formattedCount} versiota"
+			}
+		}
+	],
+	"course_tab_code_questions": "Koodikysymykset",
+	"course_tab_feedbacks": "Palaute",
+	"course_tab_grading": "Arvostelu",
+	"course_tab_settings": "Asetukset",
+	"dialog_close": "Sulje",
+	"document_advanced": "Lisäasetukset",
+	"document_edit_title": "Muokkaa dokumentin otsikkoa",
+	"document_email_note": "Sähköpostin lähettäminen julkaisee myös palautteen.",
+	"document_menu": "Dokumentti",
+	"document_publication_failed": "Julkaisutilan tallennus epäonnistui. Tarkista yhteys ja yritä uudelleen.",
+	"document_publish": "Julkaise palaute",
+	"document_publish_description": "Opiskelija voi avata tämän palautteen heti. Myöhemmät muokkaukset näkyvät tallennuksen jälkeen.",
+	"document_publish_note": "Julkaiseminen ei lähetä sähköpostia. Kun haluat ilmoittaa opiskelijalle, valitse Lähetä palaute sähköpostilla.",
+	"document_publish_title": "Julkaistaanko tämä palaute?",
+	"document_sarif_close": "Sulje SARIF-editori",
+	"document_sarif_download": "Vie SARIF-tiedostoon",
+	"document_sarif_invalid": "Virheellinen SARIF: {error}",
+	"document_sarif_invalid_json": "Virheellinen JSON: {error}",
+	"document_sarif_load_failed_body": "Yritä avata editori uudelleen.",
+	"document_sarif_load_failed_title": "SARIF-editoria ei voitu avata",
+	"document_sarif_loading": "Ladataan SARIF-editoria…",
+	"document_sarif_reload": "Lataa SARIF uudelleen dokumentista",
+	"document_sarif_restore": "Palauta",
+	"document_sarif_save_failed": "Tallennus epäonnistui",
+	"document_sarif_sync_conflict": "Dokumentti muuttui, kun SARIFissa oli tallentamattomia muutoksia. Säilytä dokumentin uudemmat muutokset lataamalla SARIF uudelleen.",
+	"document_sarif_title": "SARIF-dokumentti",
+	"document_sarif_valid": "Kelvollinen SARIF 2.1.0",
+	"document_sarif_validating": "Tarkistetaan viitattuja tiedostoja",
+	"document_sarif_view": "Muokkaa SARIFia",
+	"document_status_draft": "Luonnos",
+	"document_status_draft_description": "Vain kurssin henkilökunta näkee tämän palautteen.",
+	"document_status_published": "Julkaistu",
+	"document_status_published_description": "Opiskelija näkee tämän palautteen.",
+	"document_unpublish": "Poista palaute näkyvistä",
+	"document_unpublish_description": "Opiskelija ei voi enää avata tätä palautetta Hanamissa. Dokumentti ja kommentit säilyvät kurssin henkilökunnan käytössä.",
+	"document_unpublish_note": "Näkyvyyden poistaminen ei peru lähetettyä sähköpostia. Opiskelija on myös saattanut jo lukea palautteen.",
+	"document_unpublish_title": "Poistetaanko palaute näkyvistä?",
+	"editor_add_link": "Lisää tai muokkaa linkkiä",
+	"editor_apply_link": "Lisää linkki",
+	"editor_bold": "Lihavointi",
+	"editor_choose_language": "Valitse kieli…",
+	"editor_code_block": "Koodilohko",
+	"editor_comment_actions": "Kommentin toiminnot",
+	"editor_comment_placeholder": "Kirjoita kommentti…",
+	"editor_delete_comment_confirm": "Haluatko varmasti poistaa tämän kommentin?",
+	"editor_delete_comment_title": "Poista kommentti",
+	"editor_heading1": "Otsikko 1",
+	"editor_heading2": "Otsikko 2",
+	"editor_inline_code": "Koodi tekstissä",
+	"editor_italic": "Kursivointi",
+	"editor_link_invalid": "Anna kelvollinen HTTP-, HTTPS- tai sähköpostilinkki.",
+	"editor_link_title": "Lisää linkki",
+	"editor_link_url": "Linkin URL",
+	"editor_markdown_mode": "Markdown-tila",
+	"editor_math": "Lisää kaava",
+	"editor_math_source": "LaTeX-lähde",
+	"editor_move_comment": "Siirrä kommentti",
+	"editor_only_visible_to_staff": "Näkyy vain henkilökunnalle",
+	"editor_paragraph": "Kappale",
+	"editor_remove_comment": "Poista kommentti",
+	"editor_remove_link": "Poista linkki",
+	"editor_staff_only": "Näkyy vain henkilökunnalle",
+	"editor_toolbar_label": "Muotoilu",
+	"editor_underline": "Alleviivaus",
+	"editor_visible_to_student": "Näkyy opiskelijalle",
+	"email_assignment_label": "Tehtävä: {assignment}",
+	"email_build_failed": "Sähköpostia ei voitu muodostaa, koska seuraavat tiedostot eivät latautuneet: {files}",
+	"email_failed": "Lähetys epäonnistui: {error}",
+	"email_from_grader": "Palautteen antoi {name}",
+	"email_open_review": "Avaa palaute Hanamissa",
+	"email_preview_button": "Lähetä palaute sähköpostilla",
+	"email_preview_failed": "Sähköpostin esikatselua ei voitu luoda: {error}",
+	"email_preview_loading": "Luodaan esikatselua",
+	"email_preview_title": "Sähköpostin esikatselu",
+	"email_recipients_note": "Opiskelija saa sähköpostin ja sinä kopion, jotta vastaukset säilyvät samassa viestiketjussa. Lähettäminen jakaa palautteen myös Hanamissa.",
+	"email_reply_note": "Tähän sähköpostiin vastaaminen lähettää viestisi ohjaajalle osoitteeseen {email}.",
+	"email_retry_save": "Yritä tallentaa palaute uudelleen",
+	"email_send_button": "Lähetä sähköposti",
+	"email_sending": "Lähetetään…",
+	"email_sent": "Lähetetty: {recipients}",
+	"email_sent_save_failed": "Sähköposti lähetettiin, mutta Hanami ei voinut merkitä palautetta jaetuksi.",
+	"email_submission_label": "Palautus: {label}",
+	"email_unemailed_annotations_warning": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} kommentti on tämän dokumentin ulkopuolisessa tiedostoversiossa, joten se ei sisälly sähköpostiin",
+				"countPlural=other": "{formattedCount} kommenttia on tämän dokumentin ulkopuolisissa tiedostoversioissa, joten ne eivät sisälly sähköpostiin"
+			}
+		}
+	],
+	"error_back_home": "Takaisin kursseihin",
+	"error_course_back": "Takaisin kursseihin",
+	"error_course_body": "Kurssin tiedot eivät ole juuri nyt saatavilla.",
+	"error_course_title": "Kurssia ei voitu avata",
+	"error_feedback_back": "Takaisin palautteeseen",
+	"error_feedback_body": "Palautteen tiedot eivät ole juuri nyt saatavilla.",
+	"error_feedback_title": "Palautetta ei voitu avata",
+	"error_forbidden_body": "Pyydä opettajalta pääsyä, jos tarvitset sitä.",
+	"error_forbidden_title": "Tämä kurssin osio ei ole käytettävissä roolillasi",
+	"error_generic_body": "Hanami ei voinut käsitellä pyyntöä.",
+	"error_generic_title": "Jotain meni pieleen",
+	"error_grading_back": "Takaisin arvosteluun",
+	"error_grading_body": "Arvostelunäkymä ei ole juuri nyt saatavilla.",
+	"error_grading_title": "Arvostelua ei voitu avata",
+	"error_not_found_body": "Sivu on ehkä siirretty tai linkki on vanhentunut.",
+	"error_not_found_title": "Sivua ei löytynyt",
+	"error_request_id": "Pyyntötunnus {requestId}",
+	"error_status_label": "Virhe {status}",
+	"feedback_code_unavailable": "Tämän tiedoston koodi ei ole enää saatavilla.",
+	"feedback_empty_body": "Näet palautteen täällä, kun kurssin henkilökunta jakaa koodikatselmoinnin tai lähettää arvosanan.",
+	"feedback_empty_title": "Ei vielä palautetta",
+	"feedback_graded_on": [
+		{
+			"declarations": [
+				"input date",
+				"input timeZone",
+				"local formattedDate = date: datetime year=numeric month=short day=numeric timeZone=$timeZone"
+			],
+			"match": {
+				"date=*,timeZone=*": "Arvosteltu {formattedDate}"
+			}
+		}
+	],
+	"feedback_grade_points": [
+		{
+			"declarations": [
+				"input points",
+				"input max",
+				"local pointsPlural = points: plural",
+				"local formattedPoints = points: number",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["pointsPlural"],
+			"match": {
+				"pointsPlural=one": "{formattedPoints}/{formattedMax} piste",
+				"pointsPlural=other": "{formattedPoints}/{formattedMax} pistettä"
+			}
+		}
+	],
+	"feedback_next_items": "Lisää palautetta",
+	"feedback_next_assessment": "Seuraava arviointi",
+	"feedback_next_reviews": "Lisää palautteita",
+	"feedback_review_heading": "Koodikatselmointi",
+	"feedback_show_code": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Näytä kommentoitu koodi ({formattedCount} tiedosto)",
+				"countPlural=other": "Näytä kommentoitu koodi ({formattedCount} tiedostoa)"
+			}
+		}
+	],
+	"feedback_title": "Palautteesi",
+	"file_copy_link": "Kopioi tiedoston linkki",
+	"file_feedback_create_comment": "Luo kommentti lainauksesta",
+	"file_feedback_empty": "A+:ssa ei ole palautetta tälle palautukselle.",
+	"file_feedback_frame_title": "A+-palautteen esikatselu tiedostolle {filename}",
+	"file_feedback_select_hint": "Valitse A+-palautteesta tekstiä, jonka haluat lainata kommenttiin.",
+	"file_feedback_title": "A+-palaute tiedostolle {filename}",
+	"file_loading_name": "Ladataan tiedostoa…",
+	"file_open_in_aplus": "Avaa tehtävä A+:ssa",
+	"file_show_feedback": "Näytä A+-palaute",
+	"file_show_in_tree": "Näytä tiedostopuussa",
+	"footer_docs": "Dokumentaatio",
+	"footer_license": "Lisenssi",
+	"footer_privacy": "Tietosuoja",
+	"grading_aplus_feedback_frame_title": "A+-palautteen esikatselu",
+	"grading_aplus_feedback_title": "A+-palaute",
+	"grading_archive_download": "Lataa palautuksen ZIP-tiedosto",
+	"grading_archive_failed": "Palautuksen ZIP-tiedostoa ei voitu ladata.",
+	"grading_assigned_title_all": "Arvostelijoille jaetut opiskelijat",
+	"grading_assigned_title_mine": "Omat opiskelijasi",
+	"grading_auto_feedback_frame_title": "Automaattisen arvioinnin palaute",
+	"grading_calculation_equal": [
+		{
+			"declarations": [
+				"input points",
+				"local pointsPlural = points: plural",
+				"local formattedPoints = points: number"
+			],
+			"selectors": ["pointsPlural"],
+			"match": {
+				"pointsPlural=one": "Kategorioiden prosenttiosuuksien painottamaton keskiarvo muunnetaan {formattedPoints} pisteeksi.",
+				"pointsPlural=other": "Kategorioiden prosenttiosuuksien painottamaton keskiarvo muunnetaan {formattedPoints} pisteeksi."
+			}
+		}
+	],
+	"grading_calculation_equal_result": [
+		{
+			"declarations": [
+				"input percent",
+				"input points",
+				"input max",
+				"local formattedPercent = percent: number",
+				"local formattedPoints = points: number",
+				"local formattedMax = max: number"
+			],
+			"selectors": [],
+			"match": {
+				"": "Painottamaton keskiarvo {formattedPercent} % = {formattedPoints} / {formattedMax}."
+			}
+		}
+	],
+	"grading_calculation_override_result": [
+		{
+			"declarations": [
+				"input points",
+				"input max",
+				"local formattedPoints = points: number",
+				"local formattedMax = max: number"
+			],
+			"selectors": [],
+			"match": {
+				"": "Korvatut pisteet = {formattedPoints} / {formattedMax}."
+			}
+		}
+	],
+	"grading_calculation_sum": "Kategorioiden pisteet lasketaan yhteen.",
+	"grading_calculation_sum_result": [
+		{
+			"declarations": [
+				"input points",
+				"input max",
+				"local formattedPoints = points: number",
+				"local formattedMax = max: number"
+			],
+			"selectors": [],
+			"match": {
+				"": "Kategorioiden pisteiden summa = {formattedPoints} / {formattedMax}."
+			}
+		}
+	],
+	"grading_category_reviewed": "Kategoria tarkistettu",
+	"grading_category_reviewed_hint": "Valitse tämä, kun vähennyksiä tai kategoriapalautetta ei tarvita.",
+	"grading_category_unrated": "Arvioimatta",
+	"grading_column_exercise": "Tehtävä",
+	"grading_column_graders": "Arvostelijat",
+	"grading_exercises_title": "Tehtävät",
+	"grading_feedback_too_large": "Arvioinnin muodostettu palaute on liian pitkä lähetettäväksi A+:aan. Lyhennä kommentteja tai poista osa koodimerkinnöistä ennen kuin merkitset arvioinnin valmiiksi.",
+	"grading_feedback_total": "Yhteensä",
+	"grading_filter_all": "Kaikki tilat",
+	"grading_filter_status": "Suodata tilan mukaan",
+	"grading_hidden_template_files": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} piilotettu tiedosto",
+				"countPlural=other": "{formattedCount} piilotettua tiedostoa"
+			}
+		}
+	],
+	"grading_hide_template_files": "Piilota pohjaa vastaavat tiedostot",
+	"grading_highlight_hint": "Valitse koodia ja lisää kommentti",
+	"grading_incomplete_categories": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} kategoria odottaa vielä tarkistusta tai pisteitä.",
+				"countPlural=other": "{formattedCount} kategoriaa odottaa vielä tarkistusta tai pisteitä."
+			}
+		}
+	],
+	"grading_index_empty_body": "Opettajan pitää luoda arviointimatriisi ennen arvostelun aloittamista.",
+	"grading_index_empty_title": "Arviointimatriiseja ei ole vielä",
+	"grading_index_intro": "Valitse tehtävä, jolla on arviointimatriisi, ja aloita sen palautusten arvostelu.",
+	"grading_index_max_points": [
+		{
+			"declarations": [
+				"input points",
+				"local pointsPlural = points: plural",
+				"local formattedPoints = points: number"
+			],
+			"selectors": ["pointsPlural"],
+			"match": {
+				"pointsPlural=one": "{formattedPoints} piste",
+				"pointsPlural=other": "{formattedPoints} pistettä"
+			}
+		}
+	],
+	"grading_index_title": "Arvostelu",
+	"grading_loading": "Ladataan arvostelunäkymää",
+	"grading_loading_code": "Ladataan koodia…",
+	"grading_locked_by_other": "Toinen arvostelija on jo aloittanut tämän palautuksen arvostelun. Voit tarkastella sitä, mutta Hanami ei tallenna muutoksiasi.",
+	"grading_manage_assignments": "Jako",
+	"grading_manage_rubrics": "Arviointimatriisit",
+	"grading_nav_overview": "Yhteenveto",
+	"grading_no_matching": "Suodattimia vastaavaa arvosteltavaa ei ole.",
+	"grading_progress_title": "Tehtävien edistyminen",
+	"grading_queue_annotations": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} koodikommentti",
+				"countPlural=other": "{formattedCount} koodikommenttia"
+			}
+		}
+	],
+	"grading_queue_assessment_batch_result": [
+		{
+			"declarations": [
+				"input sent",
+				"input warning",
+				"input failed",
+				"local formattedSent = sent: number",
+				"local formattedWarning = warning: number",
+				"local formattedFailed = failed: number"
+			],
+			"match": {
+				"sent=*,warning=*,failed=*": "Lähetetty: {formattedSent}, tarkistettava uudelleen: {formattedWarning}, epäonnistui: {formattedFailed}"
+			}
+		}
+	],
+	"grading_queue_autograder": [
+		{
+			"declarations": [
+				"input grade",
+				"input max",
+				"local formattedGrade = grade: number",
+				"local formattedMax = max: number"
+			],
+			"match": {
+				"grade=*,max=*": "Automaattinen arviointi: {formattedGrade}/{formattedMax}"
+			}
+		}
+	],
+	"grading_queue_batch_error": "Lähetys keskeytyi. Osa arvosanoista on saatettu lähettää. Lataa sivu uudelleen ennen uutta yritystä.",
+	"grading_queue_batch_result": [
+		{
+			"declarations": [
+				"input sent",
+				"input failed",
+				"local formattedSent = sent: number",
+				"local formattedFailed = failed: number"
+			],
+			"match": {
+				"sent=*,failed=*": "Lähetetty: {formattedSent}, epäonnistui: {formattedFailed}"
+			}
+		}
+	],
+	"grading_queue_category_comment": "Kategorian kommentti",
+	"grading_queue_general_feedback": "Yleinen palaute",
+	"grading_queue_group": [
+		{
+			"declarations": ["input count", "local formattedCount = count: number"],
+			"match": {
+				"count=*": "{formattedCount} hengen ryhmä"
+			}
+		}
+	],
+	"grading_queue_group_notice": "Ryhmäpalautus. Arvosana kirjataan näille A+-käyttäjätunnuksille: {ids}.",
+	"grading_queue_mark_ready": "Merkitse valmiiksi",
+	"grading_queue_next": "Seuraava",
+	"grading_queue_no_auto_feedback": "Ei automaattisen arvioinnin palautetta.",
+	"grading_queue_no_category": "Ei kategoriaa",
+	"grading_queue_no_submission": "Palautusta ei ole. Arvostele arviointimatriisin perusteella.",
+	"grading_queue_override": "Korvaa pisteet",
+	"grading_queue_pick_student": "Valitse opiskelija arvostelujonosta",
+	"grading_queue_previous": "Edellinen",
+	"grading_queue_progress": [
+		{
+			"declarations": [
+				"input sent",
+				"input ready",
+				"input total",
+				"local formattedSent = sent: number",
+				"local formattedReady = ready: number",
+				"local formattedTotal = total: number"
+			],
+			"match": {
+				"sent=*,ready=*,total=*": "Lähetetty: {formattedSent}, valmiina: {formattedReady}, yhteensä: {formattedTotal}"
+			}
+		}
+	],
+	"grading_queue_save_draft": "Tallenna luonnos",
+	"grading_queue_send": "Lähetä",
+	"grading_queue_send_ready": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Lähetä {formattedCount} valmis arvostelu A+:aan",
+				"countPlural=other": "Lähetä {formattedCount} valmista arvostelua A+:aan"
+			}
+		}
+	],
+	"grading_queue_send_ready_pending": "Lähetä valmiit arvostelut A+:aan",
+	"grading_queue_sent_notice": "Lähetetty A+:aan. Jos lähetät uudelleen, A+:aan syntyy uusi palautus.",
+	"grading_queue_staff_notes": "Henkilökunnan muistiinpanot",
+	"grading_queue_status_draft": "Luonnos",
+	"grading_queue_status_ready": "Valmis",
+	"grading_queue_status_sent": "Lähetetty",
+	"grading_rubric_conflict_body_assistant": "Opettaja muutti arviointimatriisin rakennetta luonnoksen tallentamisen jälkeen. Vain opettaja voi päivittää luonnoksen.",
+	"grading_rubric_conflict_body_stale": "Arviointimatriisin rakenne muuttui, kun luonnos oli auki.",
+	"grading_rubric_conflict_body_teacher": "Opettaja muutti arviointimatriisin rakennetta luonnoksen tallentamisen jälkeen.",
+	"grading_rubric_conflict_cleared_ratings": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} tasovalinta tyhjennetään, koska vastaavaa tasoa ei enää ole.",
+				"countPlural=other": "{formattedCount} tasovalintaa tyhjennetään, koska vastaavia tasoja ei enää ole."
+			}
+		}
+	],
+	"grading_rubric_conflict_cleared_scores": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} pistemäärä tyhjennetään, koska se ei sovi nykyiseen arviointimatriisiin.",
+				"countPlural=other": "{formattedCount} pistemäärää tyhjennetään, koska ne eivät sovi nykyiseen arviointimatriisiin."
+			}
+		}
+	],
+	"grading_rubric_conflict_confirm": "Päivitä luonnos",
+	"grading_rubric_conflict_detached_phrases": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Fraasilinkki poistetaan {formattedCount} palautekohteesta. Kohteen teksti säilyy arvioinnissa.",
+				"countPlural=other": "Fraasilinkit poistetaan {formattedCount} palautekohteesta. Kohteiden teksti säilyy arvioinnissa."
+			}
+		}
+	],
+	"grading_rubric_conflict_dialog_description": "Arviointi palautuu luonnokseksi. Kommentit, vapaamuotoinen palaute ja annotaatiot säilyvät, jos niiden kategoria on yhä olemassa.",
+	"grading_rubric_conflict_dialog_title": "Päivitetäänkö luonnos nykyiseen arviointimatriisiin?",
+	"grading_rubric_conflict_removed_categories": "Nämä kategoriat ja niiden palaute poistetaan: {categories}",
+	"grading_rubric_conflict_review": "Tarkista muutokset",
+	"grading_rubric_conflict_revisions": "Luonnoksen arviointimatriisin versio {previous}. Nykyinen versio {current}.",
+	"grading_rubric_conflict_title": "Arviointimatriisi on muuttunut",
+	"grading_rubric_conflict_uncategorized_annotations": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} annotaatio siirtyy luokittelemattomaan palautteeseen, koska sen kategoria poistettiin.",
+				"countPlural=other": "{formattedCount} annotaatiota siirtyy luokittelemattomaan palautteeseen, koska niiden kategoria poistettiin."
+			}
+		}
+	],
+	"grading_rubric_hide": "Piilota arviointipaneeli",
+	"grading_rubric_show": "Näytä arviointipaneeli",
+	"grading_scope_missing": "Tämä tehtävä ei ole näkyvissä kurssimateriaaleissa.",
+	"grading_scope_missing_hint": "Tehtävän moduuli voi olla piilotettu tai suljettu A+:ssa, joten palautustiedostoja ei löydy. Tarkista moduulin tila A+:ssa ja lataa sivu uudelleen.",
+	"grading_send_delivery_uncertain_title": "Arvosanan lähetystä ei voitu vahvistaa",
+	"grading_send_delivery_uncertain_warning": "Hanami ei saanut A+:lta vahvistusta. Lataa arvostelujono uudelleen ennen kuin yrität lähettää arvosanan uudelleen.",
+	"grading_send_error": "Palautteen lähetys epäonnistui. Yritä uudelleen.",
+	"grading_send_reconciliation_title": "Arvosana lähetettiin, mutta tila ei päivittynyt",
+	"grading_send_reconciliation_warning": "Arvosana on A+:ssa, mutta Hanami ei merkinnyt arvostelua lähetetyksi. Lähetä se uudelleen. Hanami tarkistaa A+:n arvosanan ja päivittää tilan lähettämättä arvosanaa toistamiseen.",
+	"grading_send_review_required": "Kurssin, arviointimatriisin, tehtävän enimmäispisteiden, palautuksen tai arvioinnin tiedot muuttuivat. Lataa sivu uudelleen ja tarkista arviointi ennen julkaisua.",
+	"grading_send_review_required_title": "Lataa ja tarkista arviointi uudelleen",
+	"grading_share_email_note": "Palautesähköpostin lähettäminen jakaa palautteen automaattisesti opiskelijalle.",
+	"grading_share_label": "Jaa opiskelijalle",
+	"grading_share_private": "Yksityinen luonnos. Opiskelija ei näe sitä.",
+	"grading_share_visible": "Näkyy opiskelijalle palautesivulla",
+	"grading_stat_assigned": "Jaettu",
+	"grading_stat_not_started": "Aloittamatta",
+	"grading_ta_queue_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} jaettu palautus",
+				"countPlural=other": "{formattedCount} jaettua palautusta"
+			}
+		}
+	],
+	"grading_ta_queue_search": "Hae opiskelijaa tai tehtävää",
+	"grading_ta_queue_title": "Oma arvostelujonosi",
+	"grading_title_label": "Otsikko",
+	"grading_title_placeholder": "Viikko 1",
+	"grading_tone_change": "Vaihda kommentin sävy",
+	"grading_tone_negative": "Kaipaa parannusta",
+	"grading_tone_neutral": "Neutraali",
+	"grading_tone_positive": "Positiivinen",
+	"grading_workload_count": [
+		{
+			"declarations": ["input count", "local formattedCount = count: number"],
+			"match": {
+				"count=*": "Jaettu: {formattedCount}"
+			}
+		}
+	],
+	"grading_workload_idle": "Ei jaettuja palautuksia",
+	"grading_workload_title": "Arvostelijoiden työmäärä",
+	"home_course_search_action": "Hae",
+	"home_course_search_empty_body": "Kokeile toista kurssin nimeä tai koodia.",
+	"home_course_search_empty_title": "Ei hakua vastaavia kursseja",
+	"home_course_search_label": "Hae kursseja",
+	"home_course_search_placeholder": "Kurssin nimi tai koodi",
+	"home_courses_load_failed_body": "Kurssiluetteloa ei voitu päivittää. Yritä uudelleen.",
+	"home_courses_load_failed_title": "Kurssien lataaminen epäonnistui",
+	"home_courses_load_more": "Lataa lisää kursseja",
+	"home_courses_loading": "Ladataan kursseja",
+	"home_courses_title": "Kurssit",
+	"home_lti_error_disabled": "Tälle Hanami-palvelimelle ei ole määritetty LTI-avainta, joten A+-kirjautuminen ei ole käytössä.",
+	"home_lti_error_generic": "Kirjautuminen hylättiin ({reason}).",
+	"home_lti_error_key": "Kirjautumisessa käytettiin tuntematonta LTI-avainta. A+:aan määritetty avain ei vastaa tätä Hanami-palvelinta.",
+	"home_lti_error_malformed": "Kirjautumispyyntö oli virheellinen.",
+	"home_lti_error_noapi": "A+:n LTI-palvelu ei antanut API-käyttöoikeutta, joten Hanami ei saanut käyttöoikeustietuetta. Pyydä kurssihenkilökuntaa sallimaan API-käyttöoikeus Hanami-palvelulle A+:ssa.",
+	"home_lti_error_nonce": "Kirjautumispyyntö on vanhentunut tai jo käytetty. Palaa A+:aan ja yritä uudelleen.",
+	"home_lti_error_sigmethod": "A+ käytti allekirjoitusmenetelmää, jota ei tueta.",
+	"home_lti_error_signature": "Kirjautumispyynnön allekirjoitusta ei voitu vahvistaa. A+:n ja Hanamin LTI-salaisuudet todennäköisesti eroavat toisistaan tai käynnistysosoitteet eivät täsmää.",
+	"home_lti_error_title": "A+-kirjautuminen epäonnistui",
+	"home_lti_error_token": "A+ antoi API-käyttöoikeustietueen, mutta Hanami ei voinut tarkistaa sitä taustapalvelun kautta.",
+	"home_lti_error_use_token": "Kirjaudu sen sijaan API-käyttöoikeustietueella",
+	"home_no_courses_body": "Hanamiin ei ole vielä lisätty kursseja.",
+	"home_no_courses_title": "Ei vielä kursseja",
+	"home_not_available": "Ei saatavilla tässä A+-palvelussa",
+	"home_role_assistant": "Assistentti",
+	"home_role_teacher": "Opettaja",
+	"home_token_disclosure": "Kirjaudu sen sijaan API-käyttöoikeustietueella",
+	"loading_files": "Ladataan tiedostoja",
+	"loading_page": "Ladataan sivua",
+	"math_accessible_label": "Kaava: {latex}",
+	"nav_language": "Kieli",
+	"nav_save_failed": "Tallennus epäonnistui",
+	"nav_save_idle": "Muutokset tallennetaan automaattisesti",
+	"nav_saved_ago": [
+		{
+			"declarations": [
+				"input duration",
+				"input unit",
+				"local formattedDuration = duration: relativetime unit=$unit style=short numeric=always"
+			],
+			"match": {
+				"duration=*,unit=*": "Tallennettu {formattedDuration}"
+			}
+		}
+	],
+	"nav_saving": "Tallennetaan…",
+	"nav_settings": "Asetukset",
+	"nav_sign_out": "Kirjaudu ulos",
+	"nav_unsaved": "Tallentamatta",
+	"pages_applied_empty": "Fraaseja ei ole vielä lisätty. Valitse ensin koodia ja sitten fraasi. Voit lisätä yleisen huomion valitsemalla fraasin ilman koodivalintaa.",
+	"pages_applied_general": "Yleinen",
+	"pages_applied_title": "Lisätty",
+	"pages_apply_again": "Lisää uudelleen",
+	"pages_autosave_error": "Muutosten tallennus epäonnistui. Yritä tallentaa uudelleen ennen lähettämistä.",
+	"pages_autosave_unsaved": "Tallentamattomia muutoksia…",
+	"pages_category_chip": "Kategoria",
+	"pages_category_summary": "Kategoriat",
+	"pages_files_title": "Tiedostot",
+	"pages_final_grade": "Loppuarvosana",
+	"pages_final_grade_override_hint": "Jätä kenttä tyhjäksi, jos haluat käyttää rubriikin laskettua pistemäärää",
+	"pages_final_grade_sum": [
+		{
+			"declarations": [
+				"input points",
+				"input max",
+				"local formattedPoints = points: number",
+				"local formattedMax = max: number"
+			],
+			"match": {
+				"points=*,max=*": "Rubriikin pistemäärä: {formattedPoints}/{formattedMax}"
+			}
+		}
+	],
+	"pages_finalize": "Viimeistely",
+	"pages_help_apply_phrase": "Lisää nykyisen kategorian fraasi 1-9",
+	"pages_help_apply_phrase_editor": "Lisää fraasi aktiiviseen kommenttiin",
+	"pages_help_apply_selection": "Valitse koodia ja lisää siihen kommentti valitsemalla fraasi",
+	"pages_help_group_phrases": "Fraasit",
+	"pages_help_group_steps": "Vaiheet",
+	"pages_help_prev_next_step": "Edellinen / seuraava vaihe",
+	"pages_help_show": "Näytä tämä ohje",
+	"pages_help_title": "Arvostelun pikanäppäimet",
+	"pages_jump_to_code": "Näytä koodissa",
+	"pages_load_error": "Opiskelijan lataus epäonnistui.",
+	"pages_more_actions": "Lisää toimintoja",
+	"pages_next_step": "Seuraava vaihe",
+	"pages_next_student": "Seuraava opiskelija",
+	"pages_no_files": "Ei ladattuja tiedostoja",
+	"pages_pending_general": "Lisää yleiseksi kommentiksi",
+	"pages_pending_prompt": "Valitse koodi, johon kommentti liitetään.",
+	"pages_phrases_empty": "Ei fraaseja tässä kategoriassa",
+	"pages_phrases_title": "Fraasit",
+	"pages_prev_step": "Edellinen vaihe",
+	"pages_prev_student": "Edellinen opiskelija",
+	"pages_preview_empty": "Esikatseltavaa palautetta ei ole vielä.",
+	"pages_preview_error": "Esikatselun lataus epäonnistui.",
+	"pages_preview_title": "Palautteen esikatselu",
+	"pages_queue_title": "Jono",
+	"pages_remove": "Poista",
+	"pages_rubric_button": "Arviointimatriisi",
+	"pages_rubric_language": "Arviointimatriisin kieli",
+	"pages_step_done": "Valmis",
+	"pages_step_label": [
+		{
+			"declarations": [
+				"input n",
+				"input m",
+				"local formattedN = n: number",
+				"local formattedM = m: number"
+			],
+			"match": {
+				"n=*,m=*": "Vaihe {formattedN}/{formattedM}"
+			}
+		}
+	],
+	"pages_steps_nav": "Arvostelun vaiheet",
+	"point_badge_loading": "Ladataan pisteitä",
+	"point_badge_tooltip": [
+		{
+			"declarations": [
+				"input points",
+				"input maxPoints",
+				"local formattedPoints = points: number",
+				"local formattedMaxPoints = maxPoints: number"
+			],
+			"match": {
+				"points=*,maxPoints=*": "Pisteet {formattedPoints} / {formattedMaxPoints}"
+			}
+		}
+	],
+	"privacy_contact_body": "Kurssin henkilökunta vastaa kurssia, palautuksiasi ja saamaasi palautetta koskeviin kysymyksiin. Tavoitat heidät kurssin tavallisten kanavien kautta. Lähetä tietojasi koskevat pyynnöt edellä nimetylle taholle.",
+	"privacy_contact_title": "Kysymykset",
+	"privacy_controller_body": "{controller} vastaa siitä, miksi ja miten edellä kuvattuja tietoja käytetään. Ota yhteyttä, jos haluat tietää, mitä tietoja Hanamissa on sinusta, tai haluat pyytää niiden korjaamista tai poistamista.",
+	"privacy_controller_title": "Kuka vastaa tiedoistasi",
+	"privacy_controller_unconfigured": "Tähän asennukseen ei ole määritetty tiedoistasi vastaavaa tahoa. Kysy kurssin henkilökunnalta, keneen otat yhteyttä.",
+	"privacy_data_body": "Hanami käyttää A+-tiliäsi päästäkseen kursseihisi, palautuksiisi sekä antamaasi ja saamaasi palautteeseen. Kun käytät Hanamia itse, se pääsee vain tietoihin, joihin oma A+-tilisi pääsee. Hanami ei koskaan kysy A+-salasanaasi.",
+	"privacy_data_title": "Mitä Hanami näkee",
+	"privacy_intro": "Hanami on koodikatselmointi- ja palautetyökalu A+-kursseille. Tällä sivulla kerrotaan, mitä tietoja se käsittelee ja miksi.",
+	"privacy_storage_email_body": "Kun kurssin henkilökunta lähettää sinulle palautedokumentin sähköpostitse, Hanami lähettää sen A+-profiilisi sähköpostiosoitteeseen asennuksen postipalvelimen kautta. Viestin lähettänyt henkilökunnan jäsen saa myös kopion.",
+	"privacy_storage_grades_body": "Kun kurssin henkilökunta julkaisee arvosanasi, Hanami lähettää arvosanan, valmiin palautetekstin ja arviointimatriisin arviointitiedot takaisin A+:aan.",
+	"privacy_storage_hanami_graded_body": "Osa tehtävistä arvostellaan suoraan Hanamissa. A+ lähettää nämä palautukset Hanamille suoraan ilman, että kirjaudut sisään. Hanami säilyttää toimitustietuetta, kunnes se vanhenee. Tietueessa ovat palautuksen numero, palauttajien A+-käyttäjänumerot, palautetun tiedoston nimi ja tarkistussumma sekä salattu valtuutus, jolla arvosana palautetaan A+:aan.",
+	"privacy_storage_preferences_body": "Hanami tallentaa omat asetuksesi, kuten käyttöliittymän kielen, teeman ja tallentamasi arvostelusuodattimet, A+-käyttäjänumerosi alle.",
+	"privacy_storage_questions_body": "Koodikysymyksellä voit lähettää kurssin henkilökunnalle kysymyksen lataamastasi koodista. Hanami tallentaa lataamasi koodin ja kysymystekstin A+-käyttäjänumerosi alle ja hakee nimesi A+:sta, kun henkilökunta katsoo kysymystä. Valitset, säilyttääkö Hanami kysymystä 1, 7, 30, 90 vai 180 päivää latauksesta. Kun aika umpeutuu, pääsy kysymykseen päättyy, ja Hanami poistaa sen pysyvästi pian sen jälkeen.",
+	"privacy_storage_review_body": "Kurssin henkilökunta kirjoittaa palautuksistasi katselmointikommentit, arvosanat ja luonnokset. Hanami tallentaa ne tämän kurssin Hanami-palvelimelle, jossa kurssin henkilökunta näkee ne. Hanami säilyttää nämä arvostelutiedot, kunnes kurssin henkilökunta tai tiedoistasi vastaava taho poistaa ne.",
+	"privacy_storage_staff_body": "Hanami tallentaa tietoja myös kurssin henkilökunnasta. Kurssin asetuksissa ovat jokaisen määritetyn arvostelijan A+-käyttäjätunnus, nimi, sähköpostiosoite, rooli, arvostelukielet ja merkintävaraukset, kunnes henkilökunta päivittää tai poistaa arvostelijan.",
+	"privacy_storage_title": "Mitä Hanami tallentaa",
+	"privacy_title": "Tietosuoja",
+	"privacy_token_body": "Kun kirjaudut sisään, A+ antaa Hanamille avaimen, jota kutsutaan API-käyttöoikeustietueeksi ja jonka avulla Hanami toimii A+:ssa puolestasi. Hanami vaihtaa tietueesi satunnaiseen istuntotunnukseen. Selaimesi tallentaa vain tämän tunnuksen suojattuun evästeeseen, jota verkkosivujen komentosarjat eivät voi lukea. Hanami säilyttää tietueesi salattuna palvelimella. Kun kirjaudut ulos, Hanami poistaa evästeen ja pyytää palvelinta mitätöimään istunnon. Jos mitätöintiä ei voida varmistaa, Hanami varoittaa sinua, ja palvelimella oleva istunto säilyy, kunnes se vanhenee tai palvelimen ylläpitäjä mitätöi sen. Jokainen asennus asettaa vanhenemisajat. Oletuksena opiskelijan istunto päättyy 7 päivän käyttämättömyyden jälkeen ja aina viimeistään 90 päivän kuluttua, ja henkilökunnan istunto päättyy 1 päivän käyttämättömyyden jälkeen ja aina viimeistään 30 päivän kuluttua.",
+	"privacy_token_title": "API-käyttöoikeustietueesi",
+	"region_load_error": "Sisällön lataus epäonnistui.",
+	"resizer_label": "Muuta paneelien kokoa",
+	"review_add_comment_block": "Lisää kommentti",
+	"review_add_to_document": "Lisää dokumenttiin",
+	"review_comment_block_staff_only": "Kommentti vain henkilökunnalle",
+	"review_comment_rail_empty": "Tiedostoihin lisätyt kommentit näkyvät tässä.",
+	"review_comment_rail_hide": "Piilota kommenttipaneeli",
+	"review_comment_rail_show": "Näytä kommenttipaneeli",
+	"review_copy_link": "Kopioi linkki",
+	"review_download_file": "Lataa tiedosto {filename}",
+	"review_download_source_archive": "Lataa lähdekoodiarkisto",
+	"review_file_load_error": "Tiedoston koodia ei voitu ladata",
+	"review_file_too_large": "Tiedosto on liian suuri esikatseltavaksi Hanamissa.",
+	"review_image_open_in_aplus": "Avaa A+:ssa",
+	"review_image_too_large": "Kuva on liian suuri esikatseltavaksi",
+	"review_link_copied": "Linkki kopioitu",
+	"review_move_block_down": "Siirrä alaspäin",
+	"review_move_block_up": "Siirrä ylöspäin",
+	"review_no_submission": "Tätä tiedostoa ei ole palautettu",
+	"review_redo": "Tee uudelleen",
+	"review_remove_block": "Poista dokumentista",
+	"review_undo": "Kumoa",
+	"revision_conflict_body": "Joku muu tallensi muutoksia ennen päivitystäsi.",
+	"revision_conflict_reload": "Lataa uusin versio",
+	"revision_conflict_title": "Muokattu muualla",
+	"rubric_panel_grade": "Arvosana",
+	"rubric_panel_grade_choose": "Valitse",
+	"rubric_panel_tone_good": "Hyvää",
+	"rubric_panel_tone_improve": "Kehitettävää",
+	"rubric_panel_tone_note": "Huomioita",
+	"rubrics_add_category": "Lisää kategoria",
+	"rubrics_add_phrase": "Lisää fraasi",
+	"rubrics_aggregation_average": "Keskiarvo",
+	"rubrics_aggregation_label": "Kriteerien yhdistäminen",
+	"rubrics_aggregation_sum": "Summa",
+	"rubrics_all_exercises_have_rubrics": "Jokaisella tehtävällä on jo arviointimatriisi.",
+	"rubrics_categories": "Arviointimatriisin kategoriat",
+	"rubrics_category_removed": "Kategoria poistettiin",
+	"rubrics_category_title_language": "Kategorian otsikko ({language})",
+	"rubrics_change_type": "Vaihda arviointimatriisin tyyppiä…",
+	"rubrics_change_type_warning": "Tyypin vaihtaminen rakentaa jokaisen kategorian pisteytyksen uudelleen. Otsikot ja fraasit säilyvät, mutta tasot, pistearvot ja asteikkoasetukset eivät.",
+	"rubrics_choose_type": "Minkälainen arviointimatriisi tämä on?",
+	"rubrics_configuration_download": "Vie JSON-tiedostoon",
+	"rubrics_configuration_edit": "Tuo tai vie JSON",
+	"rubrics_configuration_invalid": "Arviointimatriisin määritys on virheellinen: {error}",
+	"rubrics_configuration_invalid_json": "Virheellinen JSON: {error}",
+	"rubrics_configuration_restore": "Palauta",
+	"rubrics_configuration_save": "Tallenna määritys",
+	"rubrics_configuration_title": "Arviointimatriisin JSON-määritys",
+	"rubrics_configuration_upload": "Tuo JSON-tiedostosta",
+	"rubrics_configuration_valid": "Arviointimatriisin määritys on kelvollinen",
+	"rubrics_configuration_validating": "Tarkistetaan määritystä",
+	"rubrics_create": "Luo",
+	"rubrics_delete_confirm": "Poistetaanko tämä arviointimatriisi?",
+	"rubrics_delete_failed": "Arviointimatriisia ei voitu poistaa",
+	"rubrics_distribute_evenly": "Jaa tasan",
+	"rubrics_duplicate": "Monista",
+	"rubrics_duplicate_confirm": "Kopioi",
+	"rubrics_duplicate_to": "Monista tehtävälle",
+	"rubrics_edit": "Muokkaa",
+	"rubrics_exercise_empty": "Hakua vastaavia tehtäviä ei ole.",
+	"rubrics_exercise_next": "Seuraava tehtävä",
+	"rubrics_exercise_no_rubric": "Ei arviointimatriisia",
+	"rubrics_exercise_previous": "Edellinen tehtävä",
+	"rubrics_exercise_search": "Hae tehtäviä ja arviointimatriiseja",
+	"rubrics_exercise_switch": "Vaihda tehtävää",
+	"rubrics_grade_scale": "Arvosana-asteikko (valinnainen)",
+	"rubrics_grade_scale_max": "Arvosanan enimmäisarvo",
+	"rubrics_grade_scale_step": "Askel",
+	"rubrics_import_failed": "Tuonti epäonnistui",
+	"rubrics_jump_to_category": "Siirry kategoriaan",
+	"rubrics_language_incomplete": "Kieleltä {language} puuttuu pakollista tekstiä",
+	"rubrics_match_exercise_max": "Käytä tehtävän enimmäispisteitä",
+	"rubrics_matrix_add_column": "Lisää taso",
+	"rubrics_matrix_column_removed": "Taso poistettiin",
+	"rubrics_matrix_criteria": "Kriteerit",
+	"rubrics_matrix_criterion_name": "Kriteerin nimi",
+	"rubrics_matrix_description": "Valitse jokaiselle kriteerille taso, joka kuvaa työtä parhaiten.",
+	"rubrics_matrix_descriptor": "Kuvaus kriteerille {criterion} tasolla {level}",
+	"rubrics_matrix_empty_descriptor": "Lisää kuvaus",
+	"rubrics_matrix_fraction": "Osuus kriteerin pisteistä",
+	"rubrics_matrix_level_name": "Tason nimi",
+	"rubrics_matrix_levels": "Tasot",
+	"rubrics_matrix_move_column_left": "Siirrä tasoa vasemmalle",
+	"rubrics_matrix_move_column_right": "Siirrä tasoa oikealle",
+	"rubrics_matrix_phrases_toggle": "Kriteerin {criterion} fraasit",
+	"rubrics_matrix_remove_column": "Poista taso",
+	"rubrics_matrix_title": "Suoritustasomatriisi",
+	"rubrics_max_points": "Enimmäispisteet",
+	"rubrics_max_total": [
+		{
+			"declarations": ["input points", "local formattedPoints = points: number"],
+			"match": {
+				"points=*": "Enimmäispisteet: {formattedPoints}"
+			}
+		}
+	],
+	"rubrics_move_category_down": "Siirrä kategoriaa alaspäin",
+	"rubrics_move_category_up": "Siirrä kategoriaa ylöspäin",
+	"rubrics_move_phrase_down": "Siirrä fraasia alaspäin",
+	"rubrics_move_phrase_up": "Siirrä fraasia ylöspäin",
+	"rubrics_new_title": "Uusi arviointimatriisi",
+	"rubrics_no_full_column": "Täyttä pistemäärää ei voi saavuttaa, koska mikään sarake ei anna 100 % kriteerin enimmäispisteistä.",
+	"rubrics_no_matching": "Hakua vastaavia arviointimatriiseja ei ole.",
+	"rubrics_no_matching_phrases": "Haulla ei löytynyt kategorioita tai fraaseja.",
+	"rubrics_no_phrases": "Fraaseja ei ole vielä.",
+	"rubrics_no_rubric_body": "Tällä tehtävällä ei ole vielä arviointimatriisia.",
+	"rubrics_none": "Arviointimatriiseja ei ole vielä.",
+	"rubrics_phrase_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} fraasi",
+				"countPlural=other": "{formattedCount} fraasia"
+			}
+		}
+	],
+	"rubrics_phrase_group_language": "Ryhmä ({language})",
+	"rubrics_phrase_matches": [
+		{
+			"declarations": [
+				"input visible",
+				"input total",
+				"local totalPlural = total: plural",
+				"local formattedVisible = visible: number",
+				"local formattedTotal = total: number"
+			],
+			"selectors": ["totalPlural"],
+			"match": {
+				"totalPlural=one": "{formattedVisible}/{formattedTotal} fraasi",
+				"totalPlural=other": "{formattedVisible}/{formattedTotal} fraasia"
+			}
+		}
+	],
+	"rubrics_phrase_number": [
+		{
+			"declarations": ["input number", "local formattedNumber = number: number"],
+			"match": {
+				"number=*": "Fraasi {formattedNumber}"
+			}
+		}
+	],
+	"rubrics_phrase_removed": "Fraasi poistettiin",
+	"rubrics_phrase_text_language": "Teksti ({language})",
+	"rubrics_phrase_tone": "Sävy",
+	"rubrics_phrases": "Fraasit",
+	"rubrics_pick_exercise": "Valitse tehtävä",
+	"rubrics_points": "Pisteet",
+	"rubrics_points_optional": "Pisteet (valinnainen)",
+	"rubrics_read_only": "Vain opettajat voivat muokata arviointimatriiseja.",
+	"rubrics_remove_category": "Poista kategoria",
+	"rubrics_remove_phrase": "Poista fraasi",
+	"rubrics_rubric_title_label": "Arviointimatriisin otsikko",
+	"rubrics_rubric_title_placeholder": "Viikko 1",
+	"rubrics_search": "Hae arviointimatriiseja",
+	"rubrics_search_phrases": "Hae kategorioita ja fraaseja",
+	"rubrics_summary_average": [
+		{
+			"declarations": [
+				"input points",
+				"local pointsPlural = points: plural",
+				"local formattedPoints = points: number"
+			],
+			"selectors": ["pointsPlural"],
+			"match": {
+				"pointsPlural=one": "Kriteerien prosenttien keskiarvo skaalataan {formattedPoints} pisteeseen",
+				"pointsPlural=other": "Kriteerien prosenttien keskiarvo skaalataan {formattedPoints} pisteeseen"
+			}
+		}
+	],
+	"rubrics_summary_total": [
+		{
+			"declarations": [
+				"input total",
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedTotal = total: number",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "{formattedTotal} / {formattedMax} piste",
+				"maxPlural=other": "{formattedTotal} / {formattedMax} pistettä"
+			}
+		}
+	],
+	"rubrics_title": "Arviointimatriisit",
+	"rubrics_tone_good": "Hyvää",
+	"rubrics_tone_improve": "Kehitettävää",
+	"rubrics_tone_note": "Huomioita",
+	"rubrics_total": [
+		{
+			"declarations": ["input points", "local formattedPoints = points: number"],
+			"match": {
+				"points=*": "Enimmäispisteet yhteensä: {formattedPoints}"
+			}
+		}
+	],
+	"rubrics_type_changed": "Arviointitapa vaihdettiin",
+	"rubrics_type_matrix": "Suoritustasot",
+	"rubrics_type_matrix_description": "Jokainen kategoria pisteytetään sen mukaan, kuinka hyvin työ täyttää vaatimukset.",
+	"rubrics_type_points": "Pistevähennykset",
+	"rubrics_type_points_description": "Jokainen kategoria pisteytetään valitsemalla fraaseja, jotka lisäävät tai vähentävät pisteitä, kuten tarkistuslistalta.",
+	"rubrics_type_scale": "Numeerinen asteikko",
+	"rubrics_type_scale_description": "Jokainen kategoria saa oman numeerisen pistemääränsä, ja pisteet yhdistetään lopulliseksi arvosanaksi.",
+	"rubrics_unknown_exercise": "Tehtävä {id}",
+	"rubrics_unsaved_navigation": "Arviointimatriisissa on tallentamattomia muutoksia. Haluatko poistua sivulta?",
+	"rubrics_untitled": "Nimetön arviointimatriisi",
+	"rubrics_updated": [
+		{
+			"declarations": [
+				"input date",
+				"input timeZone",
+				"local formattedDate = date: datetime year=numeric month=short day=numeric timeZone=$timeZone"
+			],
+			"match": {
+				"date=*,timeZone=*": "Päivitetty {formattedDate}"
+			}
+		}
+	],
+	"rubrics_validation_category_required": "Lisää vähintään yksi kategoria.",
+	"rubrics_validation_exercise_max_required": "Tehtävälle on määritettävä A+:ssa positiivinen enimmäispistemäärä ennen arviointimatriisin tallentamista.",
+	"rubrics_validation_fix_errors": "Korjaa korostetut kentät ennen tallentamista.",
+	"rubrics_validation_grade_scale_max": "Anna arvosanan enimmäisarvoksi vähintään 1.",
+	"rubrics_validation_grade_scale_step": "Anna askeleeksi vähintään 1 ja enintään arvosanan enimmäisarvo.",
+	"rubrics_validation_limit_bytes": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Arviointimatriisi on liian suuri tallennettavaksi. Sen koodattu koko saa olla enintään {formattedMax} tavu.",
+				"maxPlural=other": "Arviointimatriisi on liian suuri tallennettavaksi. Sen koodattu koko saa olla enintään {formattedMax} tavua."
+			}
+		}
+	],
+	"rubrics_validation_limit_categories": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Käytä enintään {formattedMax} kategoria.",
+				"maxPlural=other": "Käytä enintään {formattedMax} kategoriaa."
+			}
+		}
+	],
+	"rubrics_validation_limit_columns": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Käytä enintään {formattedMax} osaamistasosarake.",
+				"maxPlural=other": "Käytä enintään {formattedMax} osaamistasosaraketta."
+			}
+		}
+	],
+	"rubrics_validation_limit_ids": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Arviointimatriisin tunnisteissa saa olla enintään {formattedMax} merkki.",
+				"maxPlural=other": "Arviointimatriisin tunnisteissa saa olla enintään {formattedMax} merkkiä."
+			}
+		}
+	],
+	"rubrics_validation_limit_languages": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Käytä kussakin käännettävässä kentässä enintään {formattedMax} kieliversio.",
+				"maxPlural=other": "Käytä kussakin käännettävässä kentässä enintään {formattedMax} kieliversiota."
+			}
+		}
+	],
+	"rubrics_validation_limit_levels": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Käytä yhteensä enintään {formattedMax} osaamistaso.",
+				"maxPlural=other": "Käytä yhteensä enintään {formattedMax} osaamistasoa."
+			}
+		}
+	],
+	"rubrics_validation_limit_phrases": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Käytä yhteensä enintään {formattedMax} palautelause.",
+				"maxPlural=other": "Käytä yhteensä enintään {formattedMax} palautelausetta."
+			}
+		}
+	],
+	"rubrics_validation_limit_text": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Arviointimatriisin tekstien yhteispituus saa olla enintään {formattedMax} merkki.",
+				"maxPlural=other": "Arviointimatriisin tekstien yhteispituus saa olla enintään {formattedMax} merkkiä."
+			}
+		}
+	],
+	"rubrics_validation_limit_value": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Kunkin käännetyn arvon pituus saa olla enintään {formattedMax} merkki.",
+				"maxPlural=other": "Kunkin käännetyn arvon pituus saa olla enintään {formattedMax} merkkiä."
+			}
+		}
+	],
+	"rubrics_validation_localized_required": "Anna arvo vähintään yhdellä kielellä.",
+	"rubrics_validation_matrix_shape": "Jokainen kriteeri tarvitsee täsmälleen yhden tason jokaiselle sarakkeelle.",
+	"rubrics_validation_max_points": [
+		{
+			"declarations": ["input max", "local formattedMax = max: number"],
+			"match": {
+				"max=*": "Anna enimmäispisteiksi arvo, joka on vähintään 1 ja enintään {formattedMax}."
+			}
+		}
+	],
+	"rubrics_validation_output_max": [
+		{
+			"declarations": ["input max", "local formattedMax = max: number"],
+			"match": {
+				"max=*": "Anna lopulliseksi enimmäispistemääräksi arvo, joka on vähintään 1 ja enintään {formattedMax}."
+			}
+		}
+	],
+	"rubrics_validation_phrase_points": [
+		{
+			"declarations": ["input max", "local formattedMax = max: number"],
+			"match": {
+				"max=*": "Anna pisteiksi arvo, joka on vähintään -{formattedMax} ja enintään {formattedMax}."
+			}
+		}
+	],
+	"rubrics_validation_title_required": "Anna arviointimatriisille otsikko.",
+	"rubrics_validation_title_too_long": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Arviointimatriisin otsikossa saa olla enintään {formattedMax} merkki.",
+				"maxPlural=other": "Arviointimatriisin otsikossa saa olla enintään {formattedMax} merkkiä."
+			}
+		}
+	],
+	"rubrics_view": "Näytä",
+	"settings_account": "Tili",
+	"settings_add_course": "Lisää kurssi",
+	"settings_add_course_intro": "Valitse Hanamiin lisättävä A+-kurssi.",
+	"settings_appearance": "Ulkoasu",
+	"settings_appearance_hint": "Valitse, miltä Hanami ja palautettu koodi näyttävät.",
+	"settings_back": "Takaisin",
+	"settings_code_color_scheme": "Koodin väriteema",
+	"settings_code_dark_theme": "Tumma teema",
+	"settings_code_editor": "Koodieditori",
+	"settings_code_light_theme": "Vaalea teema",
+	"settings_code_theme_preview": "Koodin väriteeman esikatselu: {theme}",
+	"settings_collapse_template_blocks": "Tiivistä koodipohjalohkot",
+	"settings_collapse_template_blocks_hint": "Näytä muuttumattomista aloituskoodilohkoista oletuksena vain ensimmäinen ja viimeinen rivi.",
+	"settings_combobox_no_matches": "Ei vastaavia vaihtoehtoja.",
+	"settings_comment_rail": "Näytä kommentit sivupalkissa",
+	"settings_comment_rail_hint": "Suurella näytöllä kommenttipalkki pysyy koodin kohdalla myös koodia vieritettäessä.",
+	"settings_conflict_body": "Joku muu ehti tallentaa asetukset. Hanami latasi uusimman version.",
+	"settings_conflict_title": "Asetuksia muutettiin muualla",
+	"settings_course_config_url_invalid": "Anna täydellinen HTTP- tai HTTPS-osoite.",
+	"settings_course_config_url_label": "Kurssimäärityksen osoite",
+	"settings_course_title": "Kurssin asetukset",
+	"settings_default_language_hint": "Arviointimatriisin fraasit ja koottu palaute käyttävät oletuksena tätä kieltä.",
+	"settings_default_language_label": "Oletuskieli",
+	"settings_deletion_action": "Poista kurssi",
+	"settings_deletion_confirm_body": "Poistetaanko {course} ja kaikki sen Hanami-tiedot? Toimintoa ei voi perua.",
+	"settings_deletion_confirm_title": "Poistetaanko kurssi?",
+	"settings_deletion_intro": "Poista kurssi ja sen Hanami-tiedot pysyvästi.",
+	"settings_deletion_title": "Poista kurssi",
+	"settings_feedback_tags_label": "Palautteen vastuumerkinnät",
+	"settings_general_intro": "Määritä kurssin nimi, kielet ja näkyvyys etusivulla.",
+	"settings_general_title": "Yleiset",
+	"settings_grader_languages_input": "Lisää kieli henkilölle {name}",
+	"settings_grader_tags_input": "Lisää merkintävaraus henkilölle {name}",
+	"settings_graders_add": "Lisää",
+	"settings_graders_add_failed": "Arvostelijan lisääminen epäonnistui.",
+	"settings_graders_add_label": "Lisää arvostelija sähköpostilla",
+	"settings_graders_add_placeholder": "nimi@aalto.fi",
+	"settings_graders_email_invalid": "Anna kelvollinen sähköpostiosoite.",
+	"settings_graders_empty": "Arvostelijoita ei ole vielä lisätty.",
+	"settings_graders_filter": "Suodata arvostelijoita",
+	"settings_graders_filter_empty": "Yksikään arvostelija ei vastaa suodatusta.",
+	"settings_graders_intro": "Tässä listatut opettajat ja assistentit saavat palautuksia automaattisessa jaossa. Hanami tunnistaa arvostelijat A+-käyttäjätunnuksen perusteella.",
+	"settings_graders_no_claims": "Kieliä tai merkintöjä ei ole vielä lisätty",
+	"settings_graders_remove": "Poista {name}",
+	"settings_graders_title": "Arvostelijat",
+	"settings_grading_tags_label": "Arvostelun varausmerkinnät",
+	"settings_highlight_languages_add": "Lisää kieli",
+	"settings_highlight_languages_hint": "Vain valittujen kielten kieliopit ladataan tälle kurssille. Jos valinta on tyhjä, kaikki palautetut tekstitiedostot näytetään ilman syntaksikorostusta.",
+	"settings_highlight_languages_label": "Syntaksikorostuksen kielet",
+	"settings_integration_intro": "Yhdistä kurssi A+-määritykseen ja kirjautumiseen.",
+	"settings_integration_title": "Integraatio",
+	"settings_languages_add": "Lisää kieli",
+	"settings_languages_add_custom": "Lisää \"{language}\" painamalla Enter.",
+	"settings_languages_invalid": "Käytä vähintään 2 ja enintään 20 pientä kirjainta.",
+	"settings_languages_label": "Kurssin kielet",
+	"settings_listed_hint": "Kun asetus ei ole käytössä, vain henkilökunta voi avata kurssin. Opiskelijat ja vierailijat eivät näe sitä kurssiluettelossa.",
+	"settings_listed_label": "Näytä etusivulla",
+	"settings_lti_configured": "Määritetty A+:ssa. Hanami synkronoi kurssin käynnistysosoitteen, kun A+-tiedot päivitetään.",
+	"settings_lti_label": "A+-kirjautuminen",
+	"settings_lti_not_configured": "Hanamia ei ole määritetty tämän kurssin LTI-valikkokohteeksi A+:ssa.",
+	"settings_lti_setup_guide": "Avaa LTI-määritysohje",
+	"settings_markdown_mode_hint": "Muokkaa palautekommentteja Markdownina muotoilutyökalujen sijaan.",
+	"settings_name_label": "Näyttönimi",
+	"settings_name_required": "Anna näyttönimi.",
+	"settings_new_course_copy": "Kopioi kurssilta…",
+	"settings_new_course_copy_complete": "Asetukset kopioitiin kurssilta {name}. Kaikki yhteensopivat opiskelijamerkinnät ja arvostelijat otettiin mukaan.",
+	"settings_new_course_copy_failed": "Valitun kurssin asetuksia ei voitu ladata.",
+	"settings_new_course_copy_loading": "Ladataan lähdeasetuksia…",
+	"settings_new_course_copy_none": "Aloita tyhjästä",
+	"settings_new_course_copy_partial": [
+		{
+			"declarations": [
+				"input name",
+				"input tagCount",
+				"input graderCount",
+				"local tagCountPlural = tagCount: plural",
+				"local graderCountPlural = graderCount: plural",
+				"local formattedTagCount = tagCount: number",
+				"local formattedGraderCount = graderCount: number"
+			],
+			"selectors": ["tagCountPlural", "graderCountPlural"],
+			"match": {
+				"tagCountPlural=one,graderCountPlural=one": "Asetukset kopioitiin kurssilta {name}. Puuttuvat tiedot: {formattedTagCount} opiskelijamerkintä ja {formattedGraderCount} arvostelija.",
+				"tagCountPlural=one,graderCountPlural=other": "Asetukset kopioitiin kurssilta {name}. Puuttuvat tiedot: {formattedTagCount} opiskelijamerkintä ja {formattedGraderCount} arvostelijaa.",
+				"tagCountPlural=other,graderCountPlural=one": "Asetukset kopioitiin kurssilta {name}. Puuttuvat tiedot: {formattedTagCount} opiskelijamerkintää ja {formattedGraderCount} arvostelija.",
+				"tagCountPlural=other,graderCountPlural=other": "Asetukset kopioitiin kurssilta {name}. Puuttuvat tiedot: {formattedTagCount} opiskelijamerkintää ja {formattedGraderCount} arvostelijaa."
+			}
+		}
+	],
+	"settings_new_course_create": "Luo",
+	"settings_new_course_create_named": "Luo {name}",
+	"settings_new_course_draft_intro": "Tarkista asetukset ja lisää sitten kurssi Hanamiin.",
+	"settings_new_course_grader_id": "Käyttäjä {id}",
+	"settings_new_course_intro": "Opetat näitä A+-kursseja, mutta niitä ei ole vielä lisätty Hanamiin.",
+	"settings_new_course_invalid": "Anna nimi, URL-tunnus ja vähintään yksi kieli.",
+	"settings_new_course_name_required": "Anna kurssin nimi.",
+	"settings_new_course_slug_invalid": "Käytä enintään 100 merkkiä: pieniä kirjaimia, numeroita ja yhdysmerkkejä. Aloita kirjaimella.",
+	"settings_new_course_slug_required": "Anna URL-tunnus.",
+	"settings_new_course_slug_reserved": "Tämä URL-tunnus on varattu Hanamin käyttöön.",
+	"settings_new_course_target_load_failed": "Valitun kurssin tietoja ei voitu ladata.",
+	"settings_new_course_target_loading": "Ladataan kurssin tietoja…",
+	"settings_new_course_title": "Uusi kurssi",
+	"settings_pointer_selection_comments": "Luo kommentti, kun olet valinnut koodia osoittimella",
+	"settings_pointer_selection_comments_hint": "Poista asetus käytöstä, jos haluat pitää koodin valittuna, kunnes painat Enteriä tai valitset Luo kommentti.",
+	"settings_refresh_completed": "Päivitys valmis",
+	"settings_refresh_failed": "Kurssin päivitys epäonnistui",
+	"settings_refresh_fetching_catalog": "Ladataan koodipohjaluetteloa",
+	"settings_refresh_fetching_course": "Ladataan kurssin tietoja",
+	"settings_refresh_fetching_tags": "Ladataan opiskelijamerkintöjä",
+	"settings_refresh_interrupted": "Kurssin päivitys keskeytyi",
+	"settings_refresh_queued": "Päivitys jonossa",
+	"settings_remove_grader_value": "Poista {value} henkilöltä {name}",
+	"settings_remove_value": "Poista {value}",
+	"settings_review_layout": "Katselmoinnin asettelu",
+	"settings_save_before_delete": "Tallenna tai hylkää muutokset ennen kurssin poistamista.",
+	"settings_save_before_refresh": "Tallenna tai hylkää muutokset ennen opiskelijamerkintöjen päivittämistä.",
+	"settings_save_before_template_refresh": "Tallenna tai hylkää muutokset ennen koodipohjaluettelon päivittämistä.",
+	"settings_save_before_transfer": "Tallenna tai hylkää muutokset ennen CSV-tiedoston tuontia tai vientiä.",
+	"settings_sections_navigation": "Kurssiasetusten osiot",
+	"settings_sign_out_failed": "Hanami ei voinut kirjata sinua ulos. Tarkista verkkoyhteys ja yritä uudelleen.",
+	"settings_sign_out_failed_title": "Uloskirjautuminen epäonnistui",
+	"settings_sign_out_incomplete": "Tämä selain on kirjattu ulos, mutta Hanami ei voinut mitätöidä palvelimen istuntoa. Se vanhenee automaattisesti.",
+	"settings_sign_out_incomplete_title": "Palvelimen istuntoa ei mitätöity",
+	"settings_signed_in_as": "Kirjautuneena: {name}",
+	"settings_slug_label": "URL-tunnus",
+	"settings_staff_add_language": "Lisää kieli",
+	"settings_staff_add_tag": "Lisää merkintä",
+	"settings_staff_empty": "Assistentit näkyvät täällä avattuaan kurssin Hanamissa ensimmäisen kerran.",
+	"settings_staff_intro": "Automaattinen jako käyttää assistenttien arvostelukieliä. Opiskelija, jolla on A+:ssa kielimerkintä, jaetaan kyseisellä kielellä arvostelevalle assistentille.",
+	"settings_staff_languages_label": "Kielet",
+	"settings_staff_last_seen": "Viimeksi nähty {date}",
+	"settings_staff_never_seen": "Ei ole vielä avannut kurssia",
+	"settings_staff_remove_value": "Poista {value}",
+	"settings_staff_tags_intro": "Merkintävaraus ohittaa kielivastaavuuden. Opiskelija jaetaan aina assistentille, joka on varannut yhden hänen A+-merkinnöistään.",
+	"settings_staff_title": "Arvostelutiimi",
+	"settings_tag_claims_remove_confirm": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Merkinnän piilottaminen poistaa myös {formattedCount} merkintävarauksen. Jatketaanko?",
+				"countPlural=other": "Merkinnän piilottaminen poistaa myös {formattedCount} merkintävarausta. Jatketaanko?"
+			}
+		}
+	],
+	"settings_tag_disable": "Piilota {name} assistenteilta",
+	"settings_tag_enable": "Näytä {name} assistenteille",
+	"settings_tags_empty": "A+:n opiskelijamerkintöjä ei ole vielä tallennettu. Päivitä sen jälkeen, kun opiskelijat on merkitty A+:ssa.",
+	"settings_tags_enabled_count": [
+		{
+			"declarations": [
+				"input enabled",
+				"input total",
+				"local formattedEnabled = enabled: number",
+				"local formattedTotal = total: number"
+			],
+			"match": {
+				"enabled=*,total=*": "{formattedEnabled}/{formattedTotal} käytössä"
+			}
+		}
+	],
+	"settings_tags_intro": "Assistentit näkevät vain tässä käyttöön otetut opiskelijamerkinnät. Opettajat näkevät aina kaikki A+:n opiskelijamerkinnät.",
+	"settings_tags_refresh": "Päivitä A+:sta",
+	"settings_tags_search": "Hae opiskelijamerkintöjä",
+	"settings_tags_title": "Opiskelijamerkintöjen näkyvyys",
+	"settings_template_exclusions_invalid": "Käytä enintään 64 kansionimeä ilman kauttaviivoja.",
+	"settings_template_exclusions_label": "Ohitettavat polkujen osat",
+	"settings_template_extensions_automatic": "Valitse tiedostopäätteet automaattisesti kurssin ohjelmointikielten perusteella",
+	"settings_template_extensions_automatic_hint": "Poista asetus käytöstä, jos haluat valita lähdekoodin tiedostopäätteet itse.",
+	"settings_template_extensions_invalid": "Anna enintään 64 tiedostopäätettä pienillä kirjaimilla ja ilman alkupistettä.",
+	"settings_template_extensions_label": "Lähdekoodin tiedostopäätteet",
+	"settings_template_refresh_needs_url": "Lisää kurssimäärityksen osoite ennen koodipohjaluettelon päivittämistä.",
+	"settings_templates_counts": [
+		{
+			"declarations": [
+				"input discovered",
+				"input cached",
+				"input failed",
+				"local formattedDiscovered = discovered: number",
+				"local formattedCached = cached: number",
+				"local formattedFailed = failed: number"
+			],
+			"match": {
+				"discovered=*,cached=*,failed=*": "Löydetty: {formattedDiscovered}, välimuistissa: {formattedCached}, epäonnistuneita: {formattedFailed}"
+			}
+		}
+	],
+	"settings_templates_error_course": "Kurssimääritys kuuluu toiselle kurssille.",
+	"settings_templates_error_descriptor": "Koodipohjamoduulin asetukset eivät kelpaa.",
+	"settings_templates_error_download": "Yhtä tai useampaa koodipohjamoduulia ei voitu ladata.",
+	"settings_templates_error_duplicate": "Kurssimäärityksessä on samannimisiä moduuleja.",
+	"settings_templates_error_fetch": "Kurssimääritystä ei voitu ladata.",
+	"settings_templates_error_generic": "Koodipohjaluetteloa ei voitu päivittää.",
+	"settings_templates_error_unknown_module": "Tehtävä viittaa tuntemattomaan koodipohjamoduuliin.",
+	"settings_templates_error_url": "Koodipohjamoduulin latausosoite ei kelpaa.",
+	"settings_templates_intro": "Hanami lataa aloituskoodin kurssimoduuleista ja merkitsee muuttumattomat rivit koodikatselmoinnissa.",
+	"settings_templates_last_checked": [
+		{
+			"declarations": [
+				"input date",
+				"input timeZone",
+				"local formattedDate = date: datetime dateStyle=medium timeStyle=short timeZone=$timeZone"
+			],
+			"match": {
+				"date=*,timeZone=*": "Viimeisin onnistunut tarkistus: {formattedDate}"
+			}
+		}
+	],
+	"settings_templates_none_detected": "Lähdekoodin tiedostopäätteitä ei ole vielä tunnistettu.",
+	"settings_templates_refresh": "Päivitä luettelo",
+	"settings_templates_state_error": "Virhe",
+	"settings_templates_state_ready": "Valmis",
+	"settings_templates_state_stale": "Päivitys tarvitaan",
+	"settings_templates_state_unconfigured": "Ei määritetty",
+	"settings_templates_status": "Luettelon tila: {state}",
+	"settings_templates_title": "Koodipohjat",
+	"settings_theme": "Teema",
+	"settings_theme_dark": "Tumma",
+	"settings_theme_light": "Vaalea",
+	"settings_theme_system": "Järjestelmä",
+	"settings_title": "Asetukset",
+	"settings_transfer_apply_to_form": "Käytä koodin versiota",
+	"settings_transfer_csv": "Arvostelijoiden CSV",
+	"settings_transfer_csv_load_failed": "Arvostelijoiden nykyistä CSV-tiedostoa ei voitu ladata.",
+	"settings_transfer_csv_title": "Tuo tai vie arvostelijat",
+	"settings_transfer_download": "Vie tiedostoon",
+	"settings_transfer_id_immutable": "Kurssin tunnistetta ei voi muuttaa.",
+	"settings_transfer_invalid_csv": "CSV:n täytyy alkaa rivillä email;languages;feedbackTags;gradingTags.",
+	"settings_transfer_invalid_json": "Kurssiasetusten JSON on virheellinen.",
+	"settings_transfer_json": "JSON",
+	"settings_transfer_json_title": "Tuo tai vie kaikki asetukset",
+	"settings_transfer_reload_from_form": "Käytä lomakkeen versiota",
+	"settings_transfer_replace": "Korvaa",
+	"settings_transfer_restore": "Palauta",
+	"settings_transfer_slug_immutable": "URL-tunnusta ei voi muuttaa.",
+	"settings_transfer_sync_conflict": "Lomaketta muutettiin, kun koodissa oli virheitä. Valitse säilytettävä versio.",
+	"settings_transfer_unavailable_tags": "Asetukset sisältävät opiskelijamerkintöjä, jotka eivät ole käytettävissä tällä kurssilla.",
+	"settings_transfer_unsupported_highlight_language": "Asetuksissa on kieli, jota syntaksikorostus ei tue.",
+	"settings_transfer_upload": "Tuo tiedostosta",
+	"settings_transfer_valid": "Kelvollinen",
+	"settings_transfer_validating": "Tarkistetaan…",
+	"settings_unsaved_navigation": "Kurssiasetuksissa on tallentamattomia muutoksia. Haluatko poistua tallentamatta?",
+	"students_add_filter": "Lisää merkintäsuodatin",
+	"students_clear": "Tyhjennä",
+	"students_delete_confirm_body": "Dokumentti \"{title}\" poistetaan pysyvästi. Poistoa ei voi kumota.",
+	"students_delete_confirm_title": "Poistetaanko dokumentti?",
+	"students_delete_document": "Poista dokumentti",
+	"students_delete_failed": "Dokumentin poistaminen epäonnistui",
+	"students_documents_title": "Dokumentit",
+	"students_filter_by_tag": "Suodata opiskelijoita merkinnän perusteella",
+	"students_load_documents_failed": "Dokumenttien lataaminen epäonnistui.",
+	"students_load_more_documents": "Lataa lisää dokumentteja",
+	"students_loading_documents": "Ladataan dokumentteja…",
+	"students_new_document": "Uusi dokumentti",
+	"students_new_document_for": "Uusi dokumentti opiskelijalle {name}",
+	"students_new_document_hint": "Valitse opiskelija ja aloita uusi dokumentti",
+	"students_no_documents": "Yksikään dokumentti ei vastaa tätä suodatinta.",
+	"students_no_results": "Haulla \"{query}\" ei löytynyt opiskelijoita",
+	"students_open_in_aplus": "Avaa A+:ssa",
+	"students_points_difficulty": "Vaikeustaso {difficulty}",
+	"students_points_label": "Pisteet",
+	"students_points_unavailable": "Pisteitä ei voitu hakea",
+	"students_search_failed": "Opiskelijoiden lataaminen epäonnistui.",
+	"students_search_more_hint": "Hae opiskelijoita, jotka eivät näy ladatussa luettelossa.",
+	"students_search_placeholder": "Hae opiskelijoita",
+	"students_selected": "Valittu",
+	"students_shared_badge": "Jaettu",
+	"students_shared_hint": "Näkyy opiskelijalle",
+	"students_show_all": [
+		{
+			"declarations": [
+				"input total",
+				"local totalPlural = total: plural",
+				"local formattedTotal = total: number"
+			],
+			"selectors": ["totalPlural"],
+			"match": {
+				"totalPlural=one": "Näytä {formattedTotal} opiskelija",
+				"totalPlural=other": "Näytä kaikki {formattedTotal} opiskelijaa"
+			}
+		}
+	],
+	"students_showing": [
+		{
+			"declarations": [
+				"input shown",
+				"input total",
+				"local totalPlural = total: plural",
+				"local formattedShown = shown: number",
+				"local formattedTotal = total: number"
+			],
+			"selectors": ["totalPlural"],
+			"match": {
+				"totalPlural=one": "Näytetään {formattedShown} / {formattedTotal} opiskelija",
+				"totalPlural=other": "Näytetään {formattedShown} / {formattedTotal} opiskelijaa"
+			}
+		}
+	],
+	"students_switch": "Vaihda opiskelijaa",
+	"students_switch_empty": "Opiskelijoita ei löytynyt",
+	"students_switch_loading": "Ladataan opiskelijaa…",
+	"students_table_comments": "Kommentit",
+	"students_table_last_modified": "Viimeksi muokattu",
+	"students_table_modified": "Muokattu",
+	"students_table_student": "Opiskelija",
+	"students_table_title": "Otsikko",
+	"students_title": "Opiskelijat",
+	"students_untitled": "Nimetön",
+	"submission_tags_label": "Palautusmerkinnät",
+	"submissions_column_actions": "Toiminnot",
+	"submissions_column_points": "Pisteet",
+	"submissions_column_status": "Tila",
+	"submissions_column_submission": "Palautus",
+	"submissions_grader_claim": "Arvostelija: {name}",
+	"submissions_none": "Ei palautusta",
+	"submissions_open": "Näytä palautukset",
+	"submissions_open_review": "Avaa arvostelu",
+	"submissions_rubric_max_unknown": "Arviointimatriisin enimmäispistemäärä ei ole saatavilla",
+	"submissions_title": "Palautukset",
+	"toast_close": "Sulje",
+	"toast_email_failed_title": "Lähetys epäonnistui",
+	"toast_email_sent_title": "Palaute lähetetty",
+	"toast_save_failed_body": "Viimeisimpien muutosten tallennus epäonnistui. Tarkista yhteys ja yritä uudelleen.",
+	"toast_save_failed_title": "Tallennus epäonnistui",
+	"token_checking": "Tarkistetaan…",
+	"token_continue": "Jatka",
+	"token_explanation": "Liitä henkilökohtainen API-käyttöoikeustietue A+-profiilistasi. Hanami käyttää sitä jokaisessa pyynnössä eikä pääse tietoihin, joihin A+-tililläsi ei ole käyttöoikeutta.",
+	"token_get_from_aplus": "Hae API-käyttöoikeustietueesi A+-profiilistasi",
+	"token_heading": "A+:n API-käyttöoikeustietue",
+	"token_input_label": "A+:n API-käyttöoikeustietue",
+	"token_lti_failed": "A+-kirjautuminen ei onnistunut. Jatka liittämällä API-käyttöoikeustietue.",
+	"token_placeholder": "API-käyttöoikeustietue",
+	"token_rejected": "A+ hylkäsi API-käyttöoikeustietueen. Tarkista se ja yritä uudelleen.",
+	"token_unavailable": "Kirjautuminen ei ole juuri nyt käytettävissä. Yritä hetken kuluttua uudelleen.",
+	"tree_settings_active": "Mukautetut puuasetukset käytössä",
+	"tree_settings_button": "Puun näyttöasetukset",
+	"tree_settings_collapse_all": "Supista kaikki",
+	"tree_settings_expand_all": "Laajenna kaikki",
+	"tree_settings_filters": "Suodattimet",
+	"tree_settings_hide_no_submissions": "Piilota kohteet, joissa ei ole palautuksia",
+	"tree_settings_only_commented": "Vain kommentoidut tiedostot",
+	"tree_settings_only_in_document": "Vain dokumentin tiedostot",
+	"tree_settings_reset": "Palauta oletukset",
+	"tree_settings_sort": "Järjestys",
+	"tree_settings_sort_course": "Kurssin järjestys",
+	"tree_settings_sort_latest": "Uusin palautus",
+	"tree_settings_sort_name": "Nimi (A-Ö)",
+	"tree_settings_view": "Näkymä",
+	"tree_settings_view_assignment": "Tehtävä",
+	"tree_settings_view_module": "Moduuli"
+}

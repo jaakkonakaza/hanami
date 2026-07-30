@@ -1,0 +1,49 @@
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
+
+/* Colors and fonts follow the frontend theme (frontend/hanami.css). */
+
+:root {
+  --font-space-mono: 'Space Mono';
+  --sl-nav-height: 49px;
+  --sl-nav-pad-x: 14px;
+  --sl-nav-pad-y: 4px;
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-space-mono), ui-monospace, monospace;
+}
+
+.site-title img {
+  height: 21px;
+  width: 79px;
+}
+
+.hero-lockup {
+  height: clamp(6rem, 14vw, 9rem);
+  width: auto;
+}
+
+#starlight__sidebar ul ul summary .large {
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+  font-weight: 400;
+}
+
+#starlight__sidebar ul ul summary:is(:hover, :focus-visible) .large {
+  color: var(--sl-color-white);
+}
+
+/* Dark mode accents. */
+:root {
+  --sl-color-accent-low: oklch(37% 0.09 350.2deg);
+  --sl-color-accent: oklch(62.59% 0.12 350.33deg); /* primary-800 */
+  --sl-color-accent-high: oklch(86.18% 0.08 350.12deg); /* primary-300 */
+}
+
+/* Light mode accents. */
+:root[data-theme='light'] {
+  --sl-color-accent-low: oklch(91.87% 0.04 350.32deg); /* primary-100 */
+  --sl-color-accent: oklch(56.22% 0.12 350.27deg); /* primary-900 */
+  --sl-color-accent-high: oklch(49.94% 0.13 350.09deg); /* primary-950 */
+}

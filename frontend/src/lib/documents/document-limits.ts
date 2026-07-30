@@ -1,0 +1,2 @@
+export const DOCUMENT_TITLE_MAX_CHARS = 500;
+export const MAX_DOCUMENT_COMMENT_COUNT = 10_000;

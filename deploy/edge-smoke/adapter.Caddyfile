@@ -1,0 +1,4 @@
+:8090 {
+	header Content-Type text/html
+	respond "adapter:{http.request.uri}"
+}

@@ -1,0 +1,191 @@
+services:
+  adapter:
+    # The production stack keeps the adapter behind a profile; the dev stack always runs it because
+    # the test course's zip-capstone exercise posts to it.
+    profiles: !reset []
+    environment:
+      # Public half of the keypair built into apluslms/run-aplus-front, which signs A+'s requests.
+      ADAPTER_APLUS_PUBLIC_KEY: ${ADAPTER_APLUS_PUBLIC_KEY}
+      # A+ calls back on its SERVICE_BASE_URL and renders forms against its user-facing BASE_URL,
+      # which the development image splits into two hosts.
+      ADAPTER_APLUS_ORIGINS: ${ADAPTER_APLUS_ORIGINS}
+    ports:
+      - "${ADAPTER_BIND:-127.0.0.1}:${ADAPTER_PORT}:8090"
+
+  backend:
+    build:
+      context: ./backend
+      target: dev
+    environment:
+      KTOR_DEVELOPMENT: "true"
+    volumes:
+      - gradle-cache:/root/.gradle
+      - backend-build:/app/build
+    healthcheck:
+      test: !override ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8088"]
+      interval: 1s
+      timeout: 2s
+      retries: 30
+      start_period: 300s
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./backend/src
+          target: /app/src
+        - action: rebuild
+          path: ./backend/build.gradle.kts
+        - action: rebuild
+          path: ./backend/settings.gradle.kts
+        - action: rebuild
+          path: ./backend/gradle.properties
+        - action: rebuild
+          path: ./backend/gradle
+
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+    environment:
+      DOCKER_DEV: "1"
+      FRONTEND_PORT: 3000
+    volumes:
+      - ./aplus/test-course:/test-course:ro
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend/src
+          target: /app/src
+        - action: sync
+          path: ./frontend/static
+          target: /app/static
+        - action: sync
+          path: ./frontend/messages
+          target: /app/messages
+        - action: sync
+          path: ./frontend/project.inlang
+          target: /app/project.inlang
+        - action: sync+restart
+          path: ./frontend/svelte.config.js
+          target: /app/svelte.config.js
+        - action: sync+restart
+          path: ./frontend/vite.config.ts
+          target: /app/vite.config.ts
+        - action: rebuild
+          path: ./frontend/package.json
+        - action: rebuild
+          path: ./frontend/bun.lock
+
+  browser-tests:
+    profiles: [tools]
+    build:
+      context: ./frontend
+      target: browser-tests
+    environment:
+      FRONTEND_SERVICE_SECRET: ${FRONTEND_SERVICE_SECRET}
+      HANAMI_TEST_COURSE_BACKEND_URL: http://host.docker.internal:${BACKEND_PORT}
+      HANAMI_TEST_COURSE_BENCHMARK_OUTPUT: ${HANAMI_TEST_COURSE_BENCHMARK_OUTPUT:-/reports/test-course-browser-benchmark.json}
+      HANAMI_TEST_COURSE_FIXTURE_DIR: /fixtures
+      HANAMI_TEST_COURSE_HOST_GATEWAY: host.docker.internal
+      HANAMI_TEST_COURSE_MAILPIT_URL: http://host.docker.internal:${MAILPIT_UI_PORT}
+      HANAMI_TEST_COURSE_NETWORK: ${HANAMI_TEST_COURSE_NETWORK:-}
+      HANAMI_TEST_COURSE_ROUTE: ${HANAMI_TEST_COURSE_ROUTE:-}
+      HANAMI_TEST_COURSE_URL: ${FRONTEND_ORIGIN}
+      HANAMI_TEST_COURSE_VIEWPORT_HEIGHT: ${HANAMI_TEST_COURSE_VIEWPORT_HEIGHT:-}
+      HANAMI_TEST_COURSE_VIEWPORT_WIDTH: ${HANAMI_TEST_COURSE_VIEWPORT_WIDTH:-}
+      HANAMI_TEST_COURSE_WORKFLOWS: ${HANAMI_TEST_COURSE_WORKFLOWS:-}
+      HOME: /tmp
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - ./aplus/test-course/_build/dev:/fixtures:ro
+      - ./reports:/reports
+    command: ["bun", "run", "benchmark:test-course"]
+
+  docs:
+    build:
+      context: .
+      dockerfile: docs/Dockerfile
+      target: dev
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "bun",
+          "-e",
+          "const r=await fetch('http://127.0.0.1/');if(!r.ok)process.exit(1)",
+        ]
+      interval: 1s
+      timeout: 2s
+      retries: 60
+      start_period: 5s
+    develop:
+      watch:
+        - action: sync
+          path: ./docs/src
+          target: /app/src
+        - action: sync
+          path: ./docs/public
+          target: /app/public
+        - action: sync+restart
+          path: ./backend/openapi/public-v1.json
+          target: /backend/openapi/public-v1.json
+        - action: sync+restart
+          path: ./docs/astro.config.mjs
+          target: /app/astro.config.mjs
+        - action: rebuild
+          path: ./docs/package.json
+        - action: rebuild
+          path: ./docs/bun.lock
+
+  grader:
+    image: apluslms/run-mooc-grader:1.31@sha256:9627c833666e272ea83560df619233789463ec1a25af12db5b95ece3ae8ff46e
+    restart: unless-stopped
+    environment:
+      GRADER_RUNNER_MODULE_NETWORK: ${GRADER_RUNNER_MODULE_NETWORK}
+    volumes:
+      - aplus-data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /tmp/aplus:/tmp/aplus
+      - ./aplus/test-course:/srv/courses/default:ro
+    ports:
+      - "${GRADER_BIND:-127.0.0.1}:${GRADER_PORT}:8080"
+
+  mailpit:
+    image: axllent/mailpit:latest@sha256:b868afa176bfd6cce2323ea316cd99ccad77915e51e595748f6d786700ecf109
+    restart: unless-stopped
+    command: ["--database", "/data/mailpit.db"]
+    ports:
+      - "127.0.0.1:${MAILPIT_UI_PORT}:8025"
+      - "127.0.0.1:${MAILPIT_SMTP_PORT}:1025"
+    volumes:
+      - mailpit-data:/data
+
+  plus:
+    image: apluslms/run-aplus-front:1.31@sha256:1b88b29f2d7a5a2051cfe34606d8eb43da1d29c1ae60a65165356594898f37e3
+    restart: unless-stopped
+    environment:
+      APLUS_ENABLE_DJANGO_DEBUG_TOOLBAR: "false"
+      APLUS_LOCAL_SETTINGS: /srv/hanami-test-course/aplus-local-settings.py
+      APLUS_PUBLIC_URL: ${APLUS_URL:-http://localhost:8000}
+      GRADER_PUBLIC_URL: ${GRADER_PUBLIC_URL:-http://localhost:8080}
+      HANAMI_APLUS_SETTINGS_FINGERPRINT: ${HANAMI_APLUS_SETTINGS_FINGERPRINT:-}
+      LTI_CONSUMER_KEY: ${LTI_CONSUMER_KEY}
+      LTI_CONSUMER_SECRET: ${LTI_CONSUMER_SECRET}
+      LTI_LAUNCH_URL: ${LTI_LAUNCH_URL}
+    volumes:
+      - aplus-data:/data
+      - ./aplus/test-course:/srv/hanami-test-course:ro
+    ports:
+      - "${APLUS_BIND:-127.0.0.1}:${APLUS_PORT}:8000"
+    depends_on:
+      - grader
+
+volumes:
+  aplus-data:
+  backend-build:
+  gradle-cache:
+  mailpit-data:
+
+networks:
+  default:
+    name: ${COMPOSE_NETWORK_NAME}

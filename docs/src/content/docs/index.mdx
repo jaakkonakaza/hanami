@@ -1,0 +1,41 @@
+---
+title: Hanami
+description: Code feedback and grading for courses on the A+ LMS.
+head:
+  - tag: title
+    content: Hanami
+template: splash
+hero:
+  title: >-
+    <img src="./hanami-lockup-light.svg" alt="Hanami" class="hero-lockup dark:sl-hidden"
+    /><img src="./hanami-lockup-dark.svg" alt="Hanami" class="hero-lockup light:sl-hidden" />
+  tagline: Code feedback and grading for courses on the A+ LMS.
+  actions:
+    - text: What is Hanami?
+      link: ./introduction/
+      icon: right-arrow
+    - text: Deploy it
+      link: ./administration/deployment/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid stagger>
+  <Card title="For teachers" icon="approve-check">
+    Set up a course, define rubrics, distribute grading work, and send completed assessments to A+.
+    [Teacher guide](/guides/teachers/)
+  </Card>
+  <Card title="For assistants" icon="pencil">
+    Sign in, work through your queue, annotate code, and hand completed assessments to a teacher.
+    [Assistant guide](/guides/assistants/)
+  </Card>
+  <Card title="Run a deployment" icon="setting">
+    Deploy the application services with Docker Compose, connect an A+ instance, and configure
+    optional LTI sign-in. [Administration](/administration/deployment/)
+  </Card>
+  <Card title="Develop" icon="seti:code-search">
+    Start the application, documentation, Mailpit, and a seeded local A+ Test Course with
+    `scripts/dev.sh up`. [Development](/development/getting-started/)
+  </Card>
+</CardGrid>

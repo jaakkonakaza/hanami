@@ -1,0 +1,25 @@
+:8088 {
+	@settings path /api/v1/courses/321/settings
+	handle @settings {
+		header Content-Type application/json
+		header ETag "\"41\""
+		header X-Request-ID "{http.request.header.X-Request-ID}"
+		respond `{"path":"{http.request.uri.path}","query":"{http.request.uri.query}"}` 200
+	}
+
+	@error path /api/v1/error
+	handle @error {
+		header Content-Type application/json
+		header X-Request-ID "{http.request.header.X-Request-ID}"
+		respond `{"code":"edge_test_conflict"}` 409
+	}
+
+	@archive path /api/v1/archive
+	handle @archive {
+		header Content-Disposition `attachment; filename="edge-test.zip"`
+		header Content-Type application/zip
+		respond "edge-archive"
+	}
+
+	respond "backend:{http.request.uri}" 418
+}

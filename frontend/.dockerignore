@@ -1,0 +1,16 @@
+.git
+node_modules
+.svelte-kit
+build
+.env
+.env.*
+!.env.example
+.output
+.vercel
+.netlify
+.wrangler
+.DS_Store
+Dockerfile
+.dockerignore
+src/lib/paraglide
+*.log

@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+REMOTE_NAME="${1:-origin}"
+changed_files=""
+
+zero_oid() {
+	[[ "$1" =~ ^0+$ ]]
+}
+
+while read -r _local_ref local_oid _remote_ref remote_oid; do
+	[[ -z "${local_oid:-}" ]] && continue
+	zero_oid "$local_oid" && continue
+
+	if zero_oid "$remote_oid"; then
+		if git show-ref --verify --quiet "refs/remotes/$REMOTE_NAME/main"; then
+			base_oid="$(git merge-base "$local_oid" "$REMOTE_NAME/main")"
+		else
+			base_oid="$(git hash-object -t tree /dev/null)"
+		fi
+	else
+		base_oid="$remote_oid"
+	fi
+
+	changed_files+="$(git diff --name-only --diff-filter=ACMRTD "$base_oid" "$local_oid")"$'\n'
+done
+
+frontend_changed=false
+backend_changed=false
+docs_changed=false
+
+while IFS= read -r file; do
+	[[ -z "$file" ]] && continue
+	case "$file" in
+		frontend/*) frontend_changed=true ;;
+		backend/*) backend_changed=true ;;
+		docs/*) docs_changed=true ;;
+	esac
+done <<< "$changed_files"
+
+if $frontend_changed; then
+	echo "pre-push: checking frontend changes and their tests..."
+	"$ROOT/scripts/ci.sh" frontend
+fi
+
+if $backend_changed; then
+	echo "pre-push: running backend tests..."
+	"$ROOT/scripts/ci.sh" backend
+fi
+
+if $docs_changed; then
+	echo "pre-push: checking and building documentation..."
+	"$ROOT/scripts/ci.sh" docs
+fi

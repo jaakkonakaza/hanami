@@ -1,0 +1,24 @@
+---
+title: Concurrent workflow
+description: Hanami Test Course assignment scala-workflow
+instructions: |
+  <p>Submit every file. The long starter regions intentionally exercise template folding.</p>
+view_type: access.types.stdasync.acceptFiles
+files:
+  - field: file1
+    name: Main.scala
+  - field: file2
+    name: Models.scala
+  - field: file3
+    name: Repository.scala
+  - field: file4
+    name: Services.scala
+  - field: file5
+    name: Validation.scala
+  - field: file6
+    name: Reporting.scala
+
+container:
+  image: hanami-scala-cli-grader:1.14.0
+  mount: exercises/scala-workflow
+  cmd: /exercise/run.sh

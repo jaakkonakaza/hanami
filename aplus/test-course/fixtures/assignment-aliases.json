@@ -1,0 +1,189 @@
+{
+  "mixed-incident-console": {
+    "files": [
+      "main.py",
+      "models.py",
+      "services.py",
+      "Main.scala",
+      "Models.scala",
+      "Services.scala"
+    ],
+    "gradable": false,
+    "kind": "mixed",
+    "manual": false,
+    "module": "06-integration",
+    "points": 100,
+    "title": "Incident console"
+  },
+  "py-data-pipeline": {
+    "files": [
+      "main.py",
+      "models.py",
+      "repository.py",
+      "services.py",
+      "validation.py",
+      "reporting.py"
+    ],
+    "gradable": true,
+    "kind": "python",
+    "manual": false,
+    "module": "02-python-data",
+    "points": 100,
+    "title": "Resilient data pipeline"
+  },
+  "py-inventory-rules": {
+    "files": [
+      "main.py",
+      "models.py",
+      "repository.py",
+      "services.py",
+      "validation.py",
+      "reporting.py"
+    ],
+    "gradable": false,
+    "kind": "python",
+    "manual": false,
+    "module": "01-python-foundations",
+    "points": 50,
+    "title": "Inventory rules"
+  },
+  "py-quality-report": {
+    "files": [
+      "main.py",
+      "models.py",
+      "repository.py",
+      "services.py",
+      "validation.py",
+      "reporting.py"
+    ],
+    "gradable": false,
+    "kind": "python",
+    "manual": false,
+    "module": "02-python-data",
+    "points": 60,
+    "title": "Quality report"
+  },
+  "py-retry-controller": {
+    "files": [
+      "main.py",
+      "models.py",
+      "repository.py",
+      "services.py",
+      "validation.py",
+      "reporting.py"
+    ],
+    "gradable": false,
+    "kind": "python",
+    "manual": false,
+    "module": "03-python-services",
+    "points": 80,
+    "title": "Retry controller"
+  },
+  "py-sequence-lab": {
+    "files": [
+      "main.py",
+      "models.py",
+      "repository.py",
+      "services.py",
+      "validation.py",
+      "reporting.py"
+    ],
+    "gradable": false,
+    "kind": "python",
+    "manual": false,
+    "module": "01-python-foundations",
+    "points": 40,
+    "title": "Sequence laboratory"
+  },
+  "py-service-boundaries": {
+    "files": [
+      "main.py",
+      "models.py",
+      "repository.py",
+      "services.py",
+      "validation.py",
+      "reporting.py"
+    ],
+    "gradable": false,
+    "kind": "python",
+    "manual": false,
+    "module": "03-python-services",
+    "points": 70,
+    "title": "Service boundaries"
+  },
+  "scala-domain-model": {
+    "files": [
+      "Main.scala",
+      "Models.scala",
+      "Repository.scala",
+      "Services.scala",
+      "Validation.scala",
+      "Reporting.scala"
+    ],
+    "gradable": false,
+    "kind": "scala",
+    "manual": false,
+    "module": "04-scala-core",
+    "points": 60,
+    "title": "Domain model"
+  },
+  "scala-state-machine": {
+    "files": [
+      "Main.scala",
+      "Models.scala",
+      "Repository.scala",
+      "Services.scala",
+      "Validation.scala",
+      "Reporting.scala"
+    ],
+    "gradable": false,
+    "kind": "scala",
+    "manual": false,
+    "module": "04-scala-core",
+    "points": 80,
+    "title": "State machine"
+  },
+  "scala-stream-monitor": {
+    "files": [
+      "Main.scala",
+      "Models.scala",
+      "Repository.scala",
+      "Services.scala",
+      "Validation.scala",
+      "Reporting.scala"
+    ],
+    "gradable": false,
+    "kind": "scala",
+    "manual": false,
+    "module": "05-scala-concurrency",
+    "points": 90,
+    "title": "Stream monitor"
+  },
+  "scala-workflow": {
+    "files": [
+      "Main.scala",
+      "Models.scala",
+      "Repository.scala",
+      "Services.scala",
+      "Validation.scala",
+      "Reporting.scala"
+    ],
+    "gradable": true,
+    "kind": "scala",
+    "manual": false,
+    "module": "05-scala-concurrency",
+    "points": 120,
+    "title": "Concurrent workflow"
+  },
+  "zip-capstone": {
+    "files": [
+      "signal-lost.zip"
+    ],
+    "gradable": true,
+    "kind": "zip",
+    "manual": true,
+    "module": "06-integration",
+    "points": 200,
+    "title": "Signal Lost capstone"
+  }
+}

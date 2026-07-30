@@ -1,0 +1,1150 @@
+{
+    "components": {
+        "schemas": {
+            "ApiErrorEnvelopeV1": {
+                "properties": {
+                    "error": {
+                        "$ref": "#/components/schemas/ApiErrorV1"
+                    }
+                },
+                "required": [
+                    "error"
+                ],
+                "title": "ApiErrorEnvelopeV1",
+                "type": "object"
+            },
+            "ApiErrorV1": {
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "issues": {
+                        "items": {
+                            "$ref": "#/components/schemas/ApiIssueV1"
+                        },
+                        "type": "array"
+                    },
+                    "message": {
+                        "type": "string"
+                    },
+                    "requestId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "code",
+                    "message",
+                    "requestId"
+                ],
+                "title": "ApiErrorV1",
+                "type": "object"
+            },
+            "ApiIssueV1": {
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "message": {
+                        "type": "string"
+                    },
+                    "path": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "path",
+                    "code",
+                    "message"
+                ],
+                "title": "ApiIssueV1",
+                "type": "object"
+            },
+            "CourseGrader": {
+                "properties": {
+                    "email": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "feedbackTags": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "fullName": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "gradingTags": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "languages": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "role": {
+                        "enum": [
+                            "NONE",
+                            "STUDENT",
+                            "ASSISTANT",
+                            "TEACHER"
+                        ],
+                        "type": "string"
+                    },
+                    "userId": {
+                        "type": "integer"
+                    },
+                    "username": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "userId",
+                    "languages"
+                ],
+                "title": "CourseGrader",
+                "type": "object"
+            },
+            "CourseSettingsDocumentV1": {
+                "properties": {
+                    "courseConfigUrl": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "courseId": {
+                        "type": "integer"
+                    },
+                    "graders": {
+                        "items": {
+                            "$ref": "#/components/schemas/CourseGrader"
+                        },
+                        "type": "array"
+                    },
+                    "highlightLanguages": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "languages": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "listed": {
+                        "type": "boolean"
+                    },
+                    "ltiLoginUrl": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "manualGradingExercises": {
+                        "items": {
+                            "type": "integer"
+                        },
+                        "type": "array"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "revision": {
+                        "type": "integer"
+                    },
+                    "schemaVersion": {
+                        "enum": [
+                            1
+                        ],
+                        "type": "integer"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "tags": {
+                        "items": {
+                            "$ref": "#/components/schemas/CourseTag"
+                        },
+                        "type": "array"
+                    },
+                    "templates": {
+                        "$ref": "#/components/schemas/CourseTemplateSettings"
+                    },
+                    "visibleTagSlugs": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "revision",
+                    "schemaVersion",
+                    "courseId",
+                    "slug",
+                    "name",
+                    "languages",
+                    "highlightLanguages",
+                    "templates",
+                    "listed",
+                    "visibleTagSlugs",
+                    "graders",
+                    "manualGradingExercises",
+                    "tags"
+                ],
+                "title": "CourseSettingsDocumentV1",
+                "type": "object"
+            },
+            "CourseSettingsUpdateV1": {
+                "properties": {
+                    "courseConfigUrl": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "graders": {
+                        "items": {
+                            "$ref": "#/components/schemas/CourseGrader"
+                        },
+                        "type": "array"
+                    },
+                    "highlightLanguages": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "languages": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "listed": {
+                        "type": "boolean"
+                    },
+                    "manualGradingExercises": {
+                        "items": {
+                            "type": "integer"
+                        },
+                        "type": "array"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "schemaVersion": {
+                        "enum": [
+                            1
+                        ],
+                        "type": "integer"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "templates": {
+                        "$ref": "#/components/schemas/CourseTemplateSettings"
+                    },
+                    "visibleTagSlugs": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "schemaVersion",
+                    "slug",
+                    "name",
+                    "languages",
+                    "highlightLanguages",
+                    "templates",
+                    "listed",
+                    "visibleTagSlugs",
+                    "graders",
+                    "manualGradingExercises"
+                ],
+                "title": "CourseSettingsUpdateV1",
+                "type": "object"
+            },
+            "CourseTag": {
+                "properties": {
+                    "color": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "fontWhite": {
+                        "type": "boolean"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "slug": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "slug",
+                    "name",
+                    "description",
+                    "color",
+                    "fontWhite"
+                ],
+                "title": "CourseTag",
+                "type": "object"
+            },
+            "CourseTemplateSettings": {
+                "properties": {
+                    "automaticExtensions": {
+                        "type": "boolean"
+                    },
+                    "excludedPathSegments": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "extensions": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "automaticExtensions",
+                    "extensions",
+                    "excludedPathSegments"
+                ],
+                "title": "CourseTemplateSettings",
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "aplusToken": {
+                "description": "A+ API token in the form `Token <token>`",
+                "in": "header",
+                "name": "Authorization",
+                "type": "apiKey"
+            }
+        }
+    },
+    "info": {
+        "title": "Hanami public API",
+        "version": "1.0.0"
+    },
+    "openapi": "3.1.1",
+    "paths": {
+        "/api/v1/courses/{courseId}/settings": {
+            "get": {
+                "operationId": "getCourseSettings",
+                "parameters": [
+                    {
+                        "example": 123,
+                        "in": "path",
+                        "name": "courseId",
+                        "required": true,
+                        "schema": {
+                            "minimum": 1,
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "courseConfigUrl": "https://plus.example.edu/courses/123/configure/",
+                                    "courseId": 123,
+                                    "graders": [
+                                        {
+                                            "email": null,
+                                            "feedbackTags": [
+                                                "english"
+                                            ],
+                                            "fullName": null,
+                                            "gradingTags": [
+                                                "group-a"
+                                            ],
+                                            "languages": [
+                                                "en"
+                                            ],
+                                            "role": "ASSISTANT",
+                                            "userId": 456,
+                                            "username": ""
+                                        }
+                                    ],
+                                    "highlightLanguages": [
+                                        "kotlin",
+                                        "python"
+                                    ],
+                                    "languages": [
+                                        "en",
+                                        "fi"
+                                    ],
+                                    "listed": true,
+                                    "ltiLoginUrl": "https://hanami.example.edu/lti/launch/123",
+                                    "manualGradingExercises": [
+                                        10001
+                                    ],
+                                    "name": "Programming 1",
+                                    "revision": 4,
+                                    "schemaVersion": 1,
+                                    "slug": "programming-1",
+                                    "tags": [
+                                        {
+                                            "color": "#2563eb",
+                                            "description": "Feedback in English",
+                                            "fontWhite": true,
+                                            "name": "English",
+                                            "slug": "english"
+                                        },
+                                        {
+                                            "color": "#f59e0b",
+                                            "description": "Assigned to group A",
+                                            "fontWhite": false,
+                                            "name": "Group A",
+                                            "slug": "group-a"
+                                        }
+                                    ],
+                                    "templates": {
+                                        "automaticExtensions": true,
+                                        "excludedPathSegments": [
+                                            ".git",
+                                            "build",
+                                            "node_modules"
+                                        ],
+                                        "extensions": []
+                                    },
+                                    "visibleTagSlugs": [
+                                        "english"
+                                    ]
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/CourseSettingsDocumentV1"
+                                }
+                            }
+                        },
+                        "description": "Current course settings",
+                        "headers": {
+                            "ETag": {
+                                "example": "\"4\"",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            },
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "validation_failed",
+                                        "issues": [
+                                            {
+                                                "code": "invalid_value",
+                                                "message": "visible tag is unknown",
+                                                "path": "$.visibleTagSlugs"
+                                            }
+                                        ],
+                                        "message": "Request validation failed",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Bad Request",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "invalid_token",
+                                        "issues": [],
+                                        "message": "Authentication failed",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "forbidden",
+                                        "issues": [],
+                                        "message": "Teacher access is required",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Forbidden",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "not_found",
+                                        "issues": [],
+                                        "message": "Course was not found",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Not Found",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "internal",
+                                        "issues": [],
+                                        "message": "Internal server error",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "aplus_unavailable",
+                                        "issues": [],
+                                        "message": "A+ is unavailable",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Bad Gateway",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "aplusToken": []
+                    }
+                ],
+                "summary": "Get course settings",
+                "tags": [
+                    "courses"
+                ]
+            },
+            "put": {
+                "operationId": "replaceCourseSettings",
+                "parameters": [
+                    {
+                        "example": 123,
+                        "in": "path",
+                        "name": "courseId",
+                        "required": true,
+                        "schema": {
+                            "minimum": 1,
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "example": "\"4\"",
+                        "in": "header",
+                        "name": "If-Match",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "example": {
+                                "courseConfigUrl": "https://plus.example.edu/courses/123/configure/",
+                                "graders": [
+                                    {
+                                        "email": null,
+                                        "feedbackTags": [
+                                            "english"
+                                        ],
+                                        "fullName": null,
+                                        "gradingTags": [
+                                            "group-a"
+                                        ],
+                                        "languages": [
+                                            "en"
+                                        ],
+                                        "role": "ASSISTANT",
+                                        "userId": 456,
+                                        "username": ""
+                                    }
+                                ],
+                                "highlightLanguages": [
+                                    "kotlin",
+                                    "python"
+                                ],
+                                "languages": [
+                                    "en",
+                                    "fi"
+                                ],
+                                "listed": true,
+                                "manualGradingExercises": [
+                                    10001
+                                ],
+                                "name": "Programming 1",
+                                "schemaVersion": 1,
+                                "slug": "programming-1",
+                                "templates": {
+                                    "automaticExtensions": true,
+                                    "excludedPathSegments": [
+                                        ".git",
+                                        "build",
+                                        "node_modules"
+                                    ],
+                                    "extensions": []
+                                },
+                                "visibleTagSlugs": [
+                                    "english"
+                                ]
+                            },
+                            "schema": {
+                                "$ref": "#/components/schemas/CourseSettingsUpdateV1"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "courseConfigUrl": "https://plus.example.edu/courses/123/configure/",
+                                    "courseId": 123,
+                                    "graders": [
+                                        {
+                                            "email": null,
+                                            "feedbackTags": [
+                                                "english"
+                                            ],
+                                            "fullName": null,
+                                            "gradingTags": [
+                                                "group-a"
+                                            ],
+                                            "languages": [
+                                                "en"
+                                            ],
+                                            "role": "ASSISTANT",
+                                            "userId": 456,
+                                            "username": ""
+                                        }
+                                    ],
+                                    "highlightLanguages": [
+                                        "kotlin",
+                                        "python"
+                                    ],
+                                    "languages": [
+                                        "en",
+                                        "fi"
+                                    ],
+                                    "listed": true,
+                                    "ltiLoginUrl": "https://hanami.example.edu/lti/launch/123",
+                                    "manualGradingExercises": [
+                                        10001
+                                    ],
+                                    "name": "Programming 1",
+                                    "revision": 4,
+                                    "schemaVersion": 1,
+                                    "slug": "programming-1",
+                                    "tags": [
+                                        {
+                                            "color": "#2563eb",
+                                            "description": "Feedback in English",
+                                            "fontWhite": true,
+                                            "name": "English",
+                                            "slug": "english"
+                                        },
+                                        {
+                                            "color": "#f59e0b",
+                                            "description": "Assigned to group A",
+                                            "fontWhite": false,
+                                            "name": "Group A",
+                                            "slug": "group-a"
+                                        }
+                                    ],
+                                    "templates": {
+                                        "automaticExtensions": true,
+                                        "excludedPathSegments": [
+                                            ".git",
+                                            "build",
+                                            "node_modules"
+                                        ],
+                                        "extensions": []
+                                    },
+                                    "visibleTagSlugs": [
+                                        "english"
+                                    ]
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/CourseSettingsDocumentV1"
+                                }
+                            }
+                        },
+                        "description": "Updated course settings",
+                        "headers": {
+                            "ETag": {
+                                "example": "\"4\"",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            },
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "validation_failed",
+                                        "issues": [
+                                            {
+                                                "code": "invalid_value",
+                                                "message": "visible tag is unknown",
+                                                "path": "$.visibleTagSlugs"
+                                            }
+                                        ],
+                                        "message": "Request validation failed",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Bad Request",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "invalid_token",
+                                        "issues": [],
+                                        "message": "Authentication failed",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "forbidden",
+                                        "issues": [],
+                                        "message": "Teacher access is required",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Forbidden",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "not_found",
+                                        "issues": [],
+                                        "message": "Course was not found",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Not Found",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "manual_grading_exercise_conflict",
+                                        "issues": [],
+                                        "message": "Manual grading exercise is already assigned to another course",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Conflict",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "412": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "revision_conflict",
+                                        "issues": [],
+                                        "message": "Course settings changed since they were read",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Precondition Failed",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "payload_too_large",
+                                        "issues": [],
+                                        "message": "Request body exceeds 2 MB",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Payload Too Large",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "415": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "unsupported_media_type",
+                                        "issues": [],
+                                        "message": "Content-Type must be application/json",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Unsupported Media Type",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "428": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "precondition_required",
+                                        "issues": [],
+                                        "message": "If-Match is required",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Precondition Required",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "internal",
+                                        "issues": [],
+                                        "message": "Internal server error",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "example": {
+                                    "error": {
+                                        "code": "aplus_unavailable",
+                                        "issues": [],
+                                        "message": "A+ is unavailable",
+                                        "requestId": "9cb32531-bab4-4e8e-8887-30dd0d170945"
+                                    }
+                                },
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorEnvelopeV1"
+                                }
+                            }
+                        },
+                        "description": "Bad Gateway",
+                        "headers": {
+                            "X-Request-ID": {
+                                "description": "Correlation identifier",
+                                "example": "9cb32531-bab4-4e8e-8887-30dd0d170945",
+                                "required": true,
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "aplusToken": []
+                    }
+                ],
+                "summary": "Replace course settings",
+                "tags": [
+                    "courses"
+                ]
+            }
+        }
+    }
+}

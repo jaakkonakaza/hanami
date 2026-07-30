@@ -1,0 +1,7 @@
+---
+version: 2
+steps:
+  - img: apluslms/compile-rst:4.3@sha256:e9e769423f0f1746393d921f5ee5647b9d4a97dfaf1c188c86a1c15d58683d0a
+    cmd: make touchrst html
+    mnt: /compile
+    env: {STATIC_CONTENT_HOST: "http://grader:8080/static/default"}

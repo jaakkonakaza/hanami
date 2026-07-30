@@ -1,0 +1,23 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as SaveToolbarStories from '../lib/components/SaveToolbar.stories.svelte';
+import * as SaveStatusStories from '../lib/components/SaveStatusIndicator.stories.svelte';
+
+<Meta title="Patterns/Save modes" tags={['pattern']} />
+
+# Save modes
+
+Hanami uses two save modes. Each surface uses one mode.
+
+## Autosave
+
+Review and document editors autosave. The navbar indicator shows whether changes are pending or saved.
+
+<Canvas of={SaveStatusStories.Unsaved} />
+
+## Manual save
+
+Settings forms and the rubric editor use the navbar Save toolbar. Save becomes available when the form has changes, is valid, and is idle. Discard restores the saved values.
+
+<Canvas of={SaveToolbarStories.States} />
+
+Show field errors next to their fields and save errors in the toolbar state. Use a toast for other asynchronous failures.

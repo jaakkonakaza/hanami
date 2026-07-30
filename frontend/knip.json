@@ -1,0 +1,11 @@
+{
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"entry": [
+		"scripts/materialize-test-course-sarif.ts",
+		"scripts/render-test-course-assessments.ts",
+		"scripts/render-test-course-emails.ts",
+		"src/hooks.ts",
+		"src/env.ts"
+	],
+	"ignore": ["src/lib/grading/rubric-editor/rubric-completions.ts", "src/lib/server/generated/**"]
+}

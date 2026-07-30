@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+.githooks/* text eol=lf
+backend/gradlew text eol=lf
+backend/gradlew.bat text eol=crlf
+adapter/gradlew text eol=lf
+adapter/gradlew.bat text eol=crlf

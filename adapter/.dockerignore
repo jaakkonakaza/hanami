@@ -1,0 +1,12 @@
+.git
+.gradle
+.idea
+.kotlin
+build
+.env
+.env.*
+!.env.example
+.DS_Store
+Dockerfile
+.dockerignore
+*.log

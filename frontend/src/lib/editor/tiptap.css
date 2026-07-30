@@ -1,0 +1,135 @@
+/*
+ * Every `.tiptap` rule both editor states share. It must not live in the lazily imported editor
+ * chunk: `LazyEditor` renders `EditorFallback` first, so anything declared only in the chunk changes
+ * when it lands. Keeping one stylesheet for both surfaces makes that parity structural, rather than
+ * two copies that have to be edited together.
+ *
+ * The `.contents` variants exist because the fallback wraps its content in a `display: contents`
+ * element, so the prose box's first and last child is that wrapper rather than the content inside it.
+ */
+
+.tiptap.prose p,
+.tiptap.prose ul,
+.tiptap.prose ol,
+.tiptap.prose pre,
+.tiptap.prose blockquote {
+	margin-block: 0.2em;
+}
+
+.tiptap.prose h1,
+.tiptap.prose h2,
+.tiptap.prose h3 {
+	margin-block: 0.4em 0.1em;
+}
+
+.tiptap.prose > :first-child,
+.tiptap.prose > .contents > :first-child {
+	margin-top: 0;
+}
+
+.tiptap.prose > :last-child,
+.tiptap.prose > .contents > :last-child {
+	margin-bottom: 0;
+}
+
+.tiptap.prose > :not(pre),
+.tiptap.prose > .contents > :not(pre) {
+	max-width: 44rem;
+}
+
+.tiptap .hanami-math {
+	cursor: pointer;
+}
+
+.tiptap .hanami-math-editing {
+	display: inline-flex;
+	max-width: 100%;
+	align-items: baseline;
+	gap: 0;
+	background: transparent;
+	font-family: var(--font-mono), monospace;
+	color: var(--color-surface-700);
+	box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--color-surface-500) 55%, transparent);
+}
+
+html[data-mode='dark'] .tiptap .hanami-math-editing {
+	color: var(--color-surface-300);
+}
+
+.tiptap .hanami-math-editing input {
+	min-width: 3ch;
+	max-width: 100%;
+	border: 0;
+	background: transparent;
+	padding: 0;
+	font: inherit;
+	color: var(--color-surface-950);
+	outline: none;
+}
+
+html[data-mode='dark'] .tiptap .hanami-math-editing input {
+	color: var(--color-surface-50);
+}
+
+.tiptap .hanami-math-block.hanami-math-editing {
+	display: flex;
+	width: 100%;
+	justify-content: flex-start;
+}
+
+.tiptap.prose pre {
+	width: 100%;
+	max-width: none;
+	padding: 1.375rem 0.75rem 0.625rem;
+	background: var(--syntax-background);
+	color: var(--syntax-foreground);
+	font-size: 0.875rem;
+	line-height: 1.5rem;
+}
+
+.tiptap.prose pre[data-active-code-block] {
+	box-shadow: 0 0 0 1px var(--color-primary-500);
+}
+
+.tiptap.prose pre code {
+	font-size: inherit;
+	line-height: inherit;
+}
+
+.tiptap {
+	--color-placeholder: var(--color-surface-600);
+}
+
+.tiptap.prose a {
+	color: var(--color-primary-950);
+	text-decoration-color: color-mix(in srgb, var(--color-primary-950) 55%, transparent);
+}
+
+html[data-mode='dark'] .tiptap.prose a {
+	color: var(--color-primary-300);
+	text-decoration-color: color-mix(in srgb, var(--color-primary-300) 55%, transparent);
+}
+
+html[data-mode='dark'] .tiptap {
+	--color-placeholder: var(--color-surface-900);
+}
+
+.tiptap p.is-editor-empty:first-child::before,
+.tiptap h1.is-empty::before,
+.tiptap h2.is-empty::before {
+	content: attr(data-placeholder);
+}
+
+.tiptap p.is-empty::before {
+	content: '>';
+}
+
+.tiptap p.is-editor-empty:first-child::before,
+.tiptap p.is-empty::before,
+.tiptap h1.is-empty::before,
+.tiptap h2.is-empty::before {
+	float: left;
+	height: 0;
+	pointer-events: none;
+	color: var(--color-placeholder);
+}

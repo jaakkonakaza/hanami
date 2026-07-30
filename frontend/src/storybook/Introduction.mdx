@@ -1,0 +1,25 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction/Start here" tags={['pattern']} />
+
+# Hanami component catalog
+
+Use Storybook to browse Hanami components and check important states or short interactions. The production components still define behavior and accessibility.
+
+## Find the right surface
+
+- Start with **Components** for UI primitives that do not depend on a product area.
+- Open **Editor**, **Files**, or **Annotations** for review building blocks.
+- Use **A+** for reusable integration UI.
+- Product-specific stories live under **Review**, **Feedback**, and **Grading**.
+- Open **Patterns** to see when related components should be used together.
+
+## Inspect a story
+
+1. Try the theme and language toolbar controls before adding a separate story.
+2. Use the viewport toolbar to inspect responsive behavior. Stories built for mobile select their viewport automatically.
+3. Open the Accessibility and Interactions panels when a story has a play function.
+4. Filter by `visual` to find the small set of stories used for visual checks.
+5. Filter by `interactive` to find stories with focused behavior tests.
+
+Stories use deterministic local fixtures. Use browser tests for navigation, remote contracts, SSR, hydration, and longer workflows.

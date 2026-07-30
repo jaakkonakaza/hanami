@@ -1,0 +1,11 @@
+{
+  "checkFragments": true,
+  "cleanUrls": true,
+  "skip": [
+    "^https://",
+    "^mailto:",
+    "^http://localhost:(3000|3001|8000|8025|8080|8088)",
+    "reference/kotlin"
+  ],
+  "recurse": true
+}

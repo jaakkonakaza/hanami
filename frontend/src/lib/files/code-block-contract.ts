@@ -1,0 +1,33 @@
+import type { Snippet } from 'svelte';
+import type { Annotation, AnnotationDefaults, SourceRegion } from '$lib/annotations/annotations';
+import type { AnnotationTone } from '$lib/annotations/models';
+import type { LineData } from './highlight-model';
+
+export type CodeBlockProps = {
+	lines: LineData;
+	annotations: Annotation[];
+	fileKey?: string;
+	annotatable?: boolean;
+	annotationDefaults?: () => AnnotationDefaults;
+	annotationExtra?: Snippet<[Annotation]>;
+	onSelectionChange?: (selection: SourceRegion | null) => void;
+	onSelectPhrase?: () => void;
+	onExitTop?: () => void;
+	onExitBottom?: () => void;
+	onAnnotationContentChange?: (id: string, content: string) => void;
+	onAnnotationsChange?: () => void;
+	onAnnotationStaffOnlyChange?: (id: string, staffOnly: boolean) => void;
+	annotationToneChoices?: readonly AnnotationTone[];
+	annotationToneMeaning?: 'grading' | 'decorative';
+	allowAnnotationStaffOnly?: boolean;
+	onAnnotationToneChange?: (id: string, tone: AnnotationTone) => void;
+	onAnnotationCopyLink?: (annotation: Annotation) => void | Promise<void>;
+	externalAnnotationIds?: ReadonlySet<string>;
+	highlightedAnnotationId?: string | null;
+	onAnnotationActivate?: (id: string) => void;
+	pointerSelectionComments?: boolean;
+	collapseTemplateBlocks?: boolean;
+	renderBatchSize?: number;
+	onRenderComplete?: () => void;
+	emptyAnnotationGcScheduler?: (task: () => void) => () => void;
+};

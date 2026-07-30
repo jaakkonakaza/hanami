@@ -1,0 +1,54 @@
+[
+  {
+    "name": "simple components",
+    "ref": {
+      "weekId": 12,
+      "module": "exercise1",
+      "filename": "hello.py",
+      "exerciseId": 101,
+      "submissionId": 5001
+    },
+    "baseId": "12/exercise1/hello.py",
+    "key": "12/exercise1/hello.py@101:5001",
+    "artifactUri": "12/exercise1/hello.py@101:5001"
+  },
+  {
+    "name": "slash-containing module and nested filename",
+    "ref": {
+      "weekId": 12,
+      "module": "course/modules",
+      "filename": "src/main.kt",
+      "exerciseId": 101,
+      "submissionId": 5001
+    },
+    "baseId": "12/course%2Fmodules/src%2Fmain.kt",
+    "key": "12/course%2Fmodules/src%2Fmain.kt@101:5001",
+    "artifactUri": "12/course%252Fmodules/src%252Fmain.kt@101:5001"
+  },
+  {
+    "name": "boundary collision counterpart",
+    "ref": {
+      "weekId": 12,
+      "module": "course",
+      "filename": "modules/src/main.kt",
+      "exerciseId": 101,
+      "submissionId": 5001
+    },
+    "baseId": "12/course/modules%2Fsrc%2Fmain.kt",
+    "key": "12/course/modules%2Fsrc%2Fmain.kt@101:5001",
+    "artifactUri": "12/course/modules%252Fsrc%252Fmain.kt@101:5001"
+  },
+  {
+    "name": "reserved characters and Unicode",
+    "ref": {
+      "weekId": 1,
+      "module": "course/@ week",
+      "filename": "src/café😀%#?.kt",
+      "exerciseId": 2,
+      "submissionId": 3
+    },
+    "baseId": "1/course%2F%40%20week/src%2Fcaf%C3%A9%F0%9F%98%80%25%23%3F.kt",
+    "key": "1/course%2F%40%20week/src%2Fcaf%C3%A9%F0%9F%98%80%25%23%3F.kt@2:3",
+    "artifactUri": "1/course%252F%2540%2520week/src%252Fcaf%25C3%25A9%25F0%259F%2598%2580%2525%2523%253F.kt@2:3"
+  }
+]

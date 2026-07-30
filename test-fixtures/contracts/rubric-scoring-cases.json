@@ -1,0 +1,1270 @@
+[
+ {
+  "name": "sum",
+  "rubric": {
+   "title": "Points",
+   "type": "points",
+   "aggregation": "sum",
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Correctness"
+     },
+     "maxPoints": 30
+    },
+    {
+     "id": "Category0002",
+     "title": {
+      "en": "Design"
+     },
+     "maxPoints": 20
+    },
+    {
+     "id": "Category0003",
+     "title": {
+      "en": "Communication"
+     },
+     "maxPoints": 10
+    }
+   ]
+  },
+  "assessment": {
+   "selections": {
+    "Category0001": {
+     "pointsOverride": 24
+    },
+    "Category0002": {
+     "pointsOverride": 14
+    },
+    "Category0003": {
+     "pointsOverride": 9
+    }
+   }
+  },
+  "expected": {
+   "total": 47,
+   "unroundedTotal": 47,
+   "maxPoints": 60,
+   "complete": true,
+   "overridden": false
+  }
+ },
+ {
+  "name": "equal normalized mean",
+  "rubric": {
+   "title": "Competencies",
+   "type": "scale",
+   "aggregation": "average",
+   "outputMaxPoints": 100,
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Correctness"
+     },
+     "maxPoints": 0,
+     "gradeScale": {
+      "max": 30,
+      "step": 1
+     }
+    },
+    {
+     "id": "Category0002",
+     "title": {
+      "en": "Design"
+     },
+     "maxPoints": 0,
+     "gradeScale": {
+      "max": 20,
+      "step": 1
+     }
+    },
+    {
+     "id": "Category0003",
+     "title": {
+      "en": "Communication"
+     },
+     "maxPoints": 0,
+     "gradeScale": {
+      "max": 10,
+      "step": 1
+     }
+    }
+   ]
+  },
+  "assessment": {
+   "selections": {
+    "Category0001": {
+     "grade": 24
+    },
+    "Category0002": {
+     "grade": 14
+    },
+    "Category0003": {
+     "grade": 9
+    }
+   }
+  },
+  "expected": {
+   "total": 80,
+   "unroundedTotal": 80,
+   "maxPoints": 100,
+   "complete": true,
+   "overridden": false
+  }
+ },
+ {
+  "name": "round once after aggregation",
+  "rubric": {
+   "title": "Rounding",
+   "type": "scale",
+   "aggregation": "average",
+   "outputMaxPoints": 100,
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Three"
+     },
+     "maxPoints": 0,
+     "gradeScale": {
+      "max": 3,
+      "step": 1
+     }
+    },
+    {
+     "id": "Category0002",
+     "title": {
+      "en": "Seven"
+     },
+     "maxPoints": 0,
+     "gradeScale": {
+      "max": 7,
+      "step": 1
+     }
+    }
+   ]
+  },
+  "assessment": {
+   "selections": {
+    "Category0001": {
+     "grade": 2
+    },
+    "Category0002": {
+     "grade": 5
+    }
+   }
+  },
+  "expected": {
+   "total": 69,
+   "unroundedTotal": 69.04761904761904,
+   "maxPoints": 100,
+   "complete": true,
+   "overridden": false
+  }
+ },
+ {
+  "name": "incomplete numeric scale",
+  "rubric": {
+   "title": "Incomplete scale",
+   "type": "scale",
+   "aggregation": "average",
+   "outputMaxPoints": 10,
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Scale"
+     },
+     "maxPoints": 0,
+     "gradeScale": {
+      "max": 10,
+      "step": 1
+     }
+    }
+   ]
+  },
+  "assessment": {},
+  "expected": {
+   "total": null,
+   "unroundedTotal": null,
+   "maxPoints": 10,
+   "complete": false,
+   "overridden": false
+  }
+ },
+ {
+  "name": "incomplete matrix",
+  "rubric": {
+   "title": "Incomplete matrix",
+   "type": "matrix",
+   "aggregation": "sum",
+   "columns": [
+    {
+     "id": "meets",
+     "title": {
+      "en": "Meets"
+     },
+     "fraction": 100
+    }
+   ],
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Criterion"
+     },
+     "maxPoints": 4,
+     "levels": [
+      {
+       "id": "criterion-meets",
+       "columnId": "meets",
+       "descriptor": {
+        "en": "Meets the criterion"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "assessment": {},
+  "expected": {
+   "total": null,
+   "unroundedTotal": null,
+   "maxPoints": 4,
+   "complete": false,
+   "overridden": false
+  }
+ },
+ {
+  "name": "completed matrix",
+  "rubric": {
+   "title": "Matrix",
+   "type": "matrix",
+   "aggregation": "sum",
+   "columns": [
+    {
+     "id": "developing",
+     "title": {
+      "en": "Developing"
+     },
+     "fraction": 50
+    },
+    {
+     "id": "accomplished",
+     "title": {
+      "en": "Accomplished"
+     },
+     "fraction": 100
+    }
+   ],
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Correctness"
+     },
+     "maxPoints": 30,
+     "levels": [
+      {
+       "id": "correctness-developing",
+       "columnId": "developing",
+       "descriptor": {
+        "en": "Partially correct"
+       }
+      },
+      {
+       "id": "correctness-accomplished",
+       "columnId": "accomplished",
+       "descriptor": {
+        "en": "Fully correct"
+       }
+      }
+     ]
+    },
+    {
+     "id": "Category0002",
+     "title": {
+      "en": "Design"
+     },
+     "maxPoints": 20,
+     "levels": [
+      {
+       "id": "design-developing",
+       "columnId": "developing",
+       "descriptor": {
+        "en": "Partially structured"
+       }
+      },
+      {
+       "id": "design-accomplished",
+       "columnId": "accomplished",
+       "descriptor": {
+        "en": "Well structured"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "assessment": {
+   "selections": {
+    "Category0001": {
+     "ratingId": "correctness-accomplished"
+    },
+    "Category0002": {
+     "ratingId": "design-developing"
+    }
+   }
+  },
+  "expected": {
+   "total": 40,
+   "unroundedTotal": 40,
+   "maxPoints": 50,
+   "complete": true,
+   "overridden": false,
+   "categories": [
+    {
+     "id": "Category0001",
+     "points": 30
+    },
+    {
+     "id": "Category0002",
+     "points": 10
+    }
+   ]
+  }
+ },
+ {
+  "name": "final override completes",
+  "rubric": {
+   "title": "Override",
+   "type": "points",
+   "aggregation": "sum",
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Result"
+     },
+     "maxPoints": 100
+    }
+   ]
+  },
+  "assessment": {
+   "finalGrade": 42
+  },
+  "expected": {
+   "total": 42,
+   "unroundedTotal": 42,
+   "maxPoints": 100,
+   "complete": true,
+   "overridden": true
+  }
+ },
+ {
+  "name": "repeated phrase deducts once and clamps at zero",
+  "rubric": {
+   "title": "Deductions",
+   "type": "points",
+   "aggregation": "sum",
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Basic requirements"
+     },
+     "maxPoints": 20,
+     "phrases": [
+      {
+       "id": "Phrase000001",
+       "points": -4,
+       "text": {
+        "en": "Missing quit command"
+       },
+       "tone": "improve"
+      },
+      {
+       "id": "Phrase000002",
+       "points": -6,
+       "text": {
+        "en": "No input validation"
+       },
+       "tone": "improve"
+      }
+     ]
+    },
+    {
+     "id": "Category0002",
+     "title": {
+      "en": "Robustness"
+     },
+     "maxPoints": 10,
+     "phrases": [
+      {
+       "id": "Phrase000003",
+       "points": -25,
+       "text": {
+        "en": "Crashes on every run"
+       },
+       "tone": "improve"
+      }
+     ]
+    }
+   ]
+  },
+  "assessment": {
+   "selections": {
+    "Category0001": {
+     "items": [
+      {
+       "id": "Item00000001",
+       "phraseId": "Phrase000001",
+       "tone": "improve",
+       "content": "No way to quit the game"
+      },
+      {
+       "id": "Item00000002",
+       "phraseId": "Phrase000001",
+       "tone": "improve",
+       "content": "Quit is missing from the help text too"
+      }
+     ]
+    },
+    "Category0002": {}
+   },
+   "fileAnnotations": {
+    "18/Hello/functions.py@100:1": [
+     {
+      "id": "Annotation01",
+      "region": {
+       "startLine": 4,
+       "startColumn": 1,
+       "endLine": 4,
+       "endColumn": 11
+      },
+      "markdown": "Missing quit command",
+      "tone": "improve",
+      "staffOnly": false,
+      "categoryId": "Category0001",
+      "phraseId": "Phrase000001"
+     },
+     {
+      "id": "Annotation02",
+      "region": {
+       "startLine": 12,
+       "startColumn": 1,
+       "endLine": 12,
+       "endColumn": 20
+      },
+      "markdown": "Crashes before the first prompt",
+      "tone": "improve",
+      "staffOnly": false,
+      "categoryId": "Category0002",
+      "phraseId": "Phrase000003"
+     }
+    ]
+   }
+  },
+  "expected": {
+   "total": 16,
+   "unroundedTotal": 16,
+   "maxPoints": 30,
+   "complete": true,
+   "overridden": false,
+   "categories": [
+    {
+     "id": "Category0001",
+     "points": 16
+    },
+    {
+     "id": "Category0002",
+     "points": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "half point aggregate rounds up",
+  "rubric": {
+   "title": "Rounding tie",
+   "type": "scale",
+   "aggregation": "average",
+   "outputMaxPoints": 100,
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Correctness"
+     },
+     "maxPoints": 0,
+     "gradeScale": {
+      "max": 4,
+      "step": 1
+     }
+    },
+    {
+     "id": "Category0002",
+     "title": {
+      "en": "Design"
+     },
+     "maxPoints": 0,
+     "gradeScale": {
+      "max": 4,
+      "step": 1
+     }
+    }
+   ]
+  },
+  "assessment": {
+   "selections": {
+    "Category0001": {
+     "grade": 4
+    },
+    "Category0002": {
+     "grade": 3
+    }
+   }
+  },
+  "expected": {
+   "total": 88,
+   "unroundedTotal": 87.5,
+   "maxPoints": 100,
+   "complete": true,
+   "overridden": false,
+   "categories": [
+    {
+     "id": "Category0001",
+     "points": 4
+    },
+    {
+     "id": "Category0002",
+     "points": 3
+    }
+   ]
+  }
+ },
+ {
+  "name": "points override wins over the selected level",
+  "rubric": {
+   "title": "Matrix override",
+   "type": "matrix",
+   "aggregation": "sum",
+   "columns": [
+    {
+     "id": "developing",
+     "title": {
+      "en": "Developing"
+     },
+     "fraction": 50
+    },
+    {
+     "id": "accomplished",
+     "title": {
+      "en": "Accomplished"
+     },
+     "fraction": 100
+    }
+   ],
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Correctness"
+     },
+     "maxPoints": 30,
+     "levels": [
+      {
+       "id": "correctness-developing",
+       "columnId": "developing",
+       "descriptor": {
+        "en": "Partially correct"
+       }
+      },
+      {
+       "id": "correctness-accomplished",
+       "columnId": "accomplished",
+       "descriptor": {
+        "en": "Fully correct"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "assessment": {
+   "selections": {
+    "Category0001": {
+     "ratingId": "correctness-accomplished",
+     "pointsOverride": 22
+    }
+   }
+  },
+  "expected": {
+   "total": 22,
+   "unroundedTotal": 22,
+   "maxPoints": 30,
+   "complete": true,
+   "overridden": false,
+   "categories": [
+    {
+     "id": "Category0001",
+     "points": 22
+    }
+   ]
+  }
+ },
+ {
+  "name": "annotation without a selection row completes a deduction category",
+  "rubric": {
+   "title": "Deductions",
+   "type": "points",
+   "aggregation": "sum",
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Basic requirements"
+     },
+     "maxPoints": 20,
+     "phrases": [
+      {
+       "id": "Phrase000001",
+       "points": -4,
+       "text": {
+        "en": "Missing quit command"
+       },
+       "tone": "improve"
+      },
+      {
+       "id": "Phrase000002",
+       "points": -6,
+       "text": {
+        "en": "No input validation"
+       },
+       "tone": "improve"
+      }
+     ]
+    },
+    {
+     "id": "Category0002",
+     "title": {
+      "en": "Robustness"
+     },
+     "maxPoints": 10,
+     "phrases": [
+      {
+       "id": "Phrase000003",
+       "points": -25,
+       "text": {
+        "en": "Crashes on every run"
+       },
+       "tone": "improve"
+      }
+     ]
+    }
+   ]
+  },
+  "assessment": {
+   "selections": {
+    "Category0001": {
+     "reviewed": true
+    }
+   },
+   "fileAnnotations": {
+    "18/Hello/functions.py@100:1": [
+     {
+      "id": "Annotation02",
+      "region": {
+       "startLine": 12,
+       "startColumn": 1,
+       "endLine": 12,
+       "endColumn": 20
+      },
+      "markdown": "Crashes before the first prompt",
+      "tone": "improve",
+      "staffOnly": false,
+      "categoryId": "Category0002",
+      "phraseId": "Phrase000003"
+     }
+    ]
+   }
+  },
+  "expected": {
+   "total": 20,
+   "unroundedTotal": 20.0,
+   "maxPoints": 30,
+   "complete": true,
+   "overridden": false,
+   "categories": [
+    {
+     "id": "Category0001",
+     "points": 20
+    },
+    {
+     "id": "Category0002",
+     "points": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "markup-only comment and item leave a deduction category unreviewed",
+  "rubric": {
+   "title": "Deductions",
+   "type": "points",
+   "aggregation": "sum",
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Basic requirements"
+     },
+     "maxPoints": 20
+    }
+   ]
+  },
+  "assessment": {
+   "selections": {
+    "Category0001": {
+     "comment": "<p></p>",
+     "items": [
+      {
+       "id": "Item00000001",
+       "tone": "note",
+       "content": "<p> &nbsp; </p>"
+      }
+     ]
+    }
+   }
+  },
+  "expected": {
+   "total": null,
+   "unroundedTotal": null,
+   "maxPoints": 20,
+   "complete": false,
+   "overridden": false,
+   "categories": [
+    {
+     "id": "Category0001",
+     "points": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "fraction rounds half up",
+  "rubric": {
+   "title": "Derived cell points",
+   "type": "matrix",
+   "aggregation": "sum",
+   "columns": [
+    {
+     "id": "partial",
+     "title": {
+      "en": "Partial"
+     },
+     "fraction": 33
+    },
+    {
+     "id": "half",
+     "title": {
+      "en": "Half"
+     },
+     "fraction": 50
+    }
+   ],
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Seven point criterion"
+     },
+     "maxPoints": 7,
+     "levels": [
+      {
+       "id": "seven-partial",
+       "columnId": "partial",
+       "descriptor": {
+        "en": "A third of the criterion"
+       }
+      },
+      {
+       "id": "seven-half",
+       "columnId": "half",
+       "descriptor": {
+        "en": "Half of the criterion"
+       }
+      }
+     ]
+    },
+    {
+     "id": "Category0002",
+     "title": {
+      "en": "Five point criterion"
+     },
+     "maxPoints": 5,
+     "levels": [
+      {
+       "id": "five-partial",
+       "columnId": "partial",
+       "descriptor": {
+        "en": "A third of the criterion"
+       }
+      },
+      {
+       "id": "five-half",
+       "columnId": "half",
+       "descriptor": {
+        "en": "Half of the criterion"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "assessment": {
+   "selections": {
+    "Category0001": {
+     "ratingId": "seven-partial"
+    },
+    "Category0002": {
+     "ratingId": "five-half"
+    }
+   }
+  },
+  "expected": {
+   "total": 5,
+   "unroundedTotal": 5,
+   "maxPoints": 12,
+   "complete": true,
+   "overridden": false,
+   "categories": [
+    {
+     "id": "Category0001",
+     "points": 2
+    },
+    {
+     "id": "Category0002",
+     "points": 3
+    }
+   ]
+  }
+ },
+ {
+  "name": "matrix totals sum across criteria",
+  "rubric": {
+   "title": "Matrix totals",
+   "type": "matrix",
+   "aggregation": "sum",
+   "columns": [
+    {
+     "id": "partial",
+     "title": {
+      "en": "Partial"
+     },
+     "fraction": 50
+    },
+    {
+     "id": "full",
+     "title": {
+      "en": "Full"
+     },
+     "fraction": 100
+    }
+   ],
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Correctness"
+     },
+     "maxPoints": 10,
+     "levels": [
+      {
+       "id": "correctness-partial",
+       "columnId": "partial",
+       "descriptor": {
+        "en": "Partially correct"
+       }
+      },
+      {
+       "id": "correctness-full",
+       "columnId": "full",
+       "descriptor": {
+        "en": "Fully correct"
+       }
+      }
+     ]
+    },
+    {
+     "id": "Category0002",
+     "title": {
+      "en": "Design"
+     },
+     "maxPoints": 20,
+     "levels": [
+      {
+       "id": "design-partial",
+       "columnId": "partial",
+       "descriptor": {
+        "en": "Partially structured"
+       }
+      },
+      {
+       "id": "design-full",
+       "columnId": "full",
+       "descriptor": {
+        "en": "Well structured"
+       }
+      }
+     ]
+    },
+    {
+     "id": "Category0003",
+     "title": {
+      "en": "Communication"
+     },
+     "maxPoints": 30,
+     "levels": [
+      {
+       "id": "communication-partial",
+       "columnId": "partial",
+       "descriptor": {
+        "en": "Partially documented"
+       }
+      },
+      {
+       "id": "communication-full",
+       "columnId": "full",
+       "descriptor": {
+        "en": "Well documented"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "assessment": {
+   "selections": {
+    "Category0001": {
+     "ratingId": "correctness-full"
+    },
+    "Category0002": {
+     "ratingId": "design-partial"
+    },
+    "Category0003": {
+     "ratingId": "communication-full"
+    }
+   }
+  },
+  "expected": {
+   "total": 50,
+   "unroundedTotal": 50,
+   "maxPoints": 60,
+   "complete": true,
+   "overridden": false,
+   "categories": [
+    {
+     "id": "Category0001",
+     "points": 10
+    },
+    {
+     "id": "Category0002",
+     "points": 10
+    },
+    {
+     "id": "Category0003",
+     "points": 30
+    }
+   ]
+  }
+ },
+ {
+  "name": "average matrix preserves level percentages before final rounding",
+  "rubric": {
+   "title": "Four-point achievement levels",
+   "type": "matrix",
+   "aggregation": "average",
+   "outputMaxPoints": 4,
+   "columns": [
+    {
+     "id": "Column000001",
+     "title": {
+      "en": "Beginning"
+     },
+     "fraction": 33
+    },
+    {
+     "id": "Column000002",
+     "title": {
+      "en": "Developing"
+     },
+     "fraction": 67
+    },
+    {
+     "id": "Column000003",
+     "title": {
+      "en": "Achieved"
+     },
+     "fraction": 100
+    }
+   ],
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Correctness"
+     },
+     "maxPoints": 0,
+     "levels": [
+      {
+       "id": "Level0000001",
+       "columnId": "Column000001",
+       "descriptor": {
+        "en": "Beginning"
+       }
+      },
+      {
+       "id": "Level0000002",
+       "columnId": "Column000002",
+       "descriptor": {
+        "en": "Developing"
+       }
+      },
+      {
+       "id": "Level0000003",
+       "columnId": "Column000003",
+       "descriptor": {
+        "en": "Achieved"
+       }
+      }
+     ]
+    },
+    {
+     "id": "Category0002",
+     "title": {
+      "en": "Design"
+     },
+     "maxPoints": 0,
+     "levels": [
+      {
+       "id": "Level0000004",
+       "columnId": "Column000001",
+       "descriptor": {
+        "en": "Beginning"
+       }
+      },
+      {
+       "id": "Level0000005",
+       "columnId": "Column000002",
+       "descriptor": {
+        "en": "Developing"
+       }
+      },
+      {
+       "id": "Level0000006",
+       "columnId": "Column000003",
+       "descriptor": {
+        "en": "Achieved"
+       }
+      }
+     ]
+    },
+    {
+     "id": "Category0003",
+     "title": {
+      "en": "Clarity"
+     },
+     "maxPoints": 0,
+     "levels": [
+      {
+       "id": "Level0000007",
+       "columnId": "Column000001",
+       "descriptor": {
+        "en": "Beginning"
+       }
+      },
+      {
+       "id": "Level0000008",
+       "columnId": "Column000002",
+       "descriptor": {
+        "en": "Developing"
+       }
+      },
+      {
+       "id": "Level0000009",
+       "columnId": "Column000003",
+       "descriptor": {
+        "en": "Achieved"
+       }
+      }
+     ]
+    },
+    {
+     "id": "Category0004",
+     "title": {
+      "en": "Testing"
+     },
+     "maxPoints": 0,
+     "levels": [
+      {
+       "id": "Level0000010",
+       "columnId": "Column000001",
+       "descriptor": {
+        "en": "Beginning"
+       }
+      },
+      {
+       "id": "Level0000011",
+       "columnId": "Column000002",
+       "descriptor": {
+        "en": "Developing"
+       }
+      },
+      {
+       "id": "Level0000012",
+       "columnId": "Column000003",
+       "descriptor": {
+        "en": "Achieved"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "assessment": {
+   "selections": {
+    "Category0001": {
+     "ratingId": "Level0000001"
+    },
+    "Category0002": {
+     "ratingId": "Level0000005"
+    },
+    "Category0003": {
+     "ratingId": "Level0000008"
+    },
+    "Category0004": {
+     "ratingId": "Level0000012"
+    }
+   }
+  },
+  "expected": {
+   "total": 3,
+   "unroundedTotal": 2.67,
+   "maxPoints": 4,
+   "complete": true,
+   "overridden": false,
+   "categories": [
+    {
+     "id": "Category0001",
+     "points": 33
+    },
+    {
+     "id": "Category0002",
+     "points": 67
+    },
+    {
+     "id": "Category0003",
+     "points": 67
+    },
+    {
+     "id": "Category0004",
+     "points": 100
+    }
+   ]
+  }
+ },
+ {
+  "name": "point deductions can use normalized average",
+  "rubric": {
+   "title": "Averaged deductions",
+   "type": "points",
+   "aggregation": "average",
+   "outputMaxPoints": 4,
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Correctness"
+     },
+     "maxPoints": 4
+    },
+    {
+     "id": "Category0002",
+     "title": {
+      "en": "Design"
+     },
+     "maxPoints": 8
+    }
+   ]
+  },
+  "assessment": {
+   "selections": {
+    "Category0001": {
+     "pointsOverride": 2
+    },
+    "Category0002": {
+     "pointsOverride": 8
+    }
+   }
+  },
+  "expected": {
+   "total": 3,
+   "unroundedTotal": 3,
+   "maxPoints": 4,
+   "complete": true,
+   "overridden": false
+  }
+ },
+ {
+  "name": "numeric scales can sum direct grades",
+  "rubric": {
+   "title": "Summed scales",
+   "type": "scale",
+   "aggregation": "sum",
+   "categories": [
+    {
+     "id": "Category0001",
+     "title": {
+      "en": "Correctness"
+     },
+     "maxPoints": 0,
+     "gradeScale": {
+      "max": 4,
+      "step": 1
+     }
+    },
+    {
+     "id": "Category0002",
+     "title": {
+      "en": "Design"
+     },
+     "maxPoints": 0,
+     "gradeScale": {
+      "max": 8,
+      "step": 1
+     }
+    }
+   ]
+  },
+  "assessment": {
+   "selections": {
+    "Category0001": {
+     "grade": 2
+    },
+    "Category0002": {
+     "grade": 8
+    }
+   }
+  },
+  "expected": {
+   "total": 10,
+   "unroundedTotal": 10,
+   "maxPoints": 12,
+   "complete": true,
+   "overridden": false
+  }
+ }
+]

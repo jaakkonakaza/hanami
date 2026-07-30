@@ -1,0 +1,1813 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"annotation_color_blue": "Blue",
+	"annotation_color_change": "Change comment color",
+	"annotation_color_green": "Green",
+	"annotation_color_red": "Red",
+	"annotation_color_yellow": "Yellow",
+	"annotation_tone_information": "Information",
+	"app_description": "Code review and feedback for programming courses.",
+	"assignments_auto": "Auto-assign",
+	"assignments_auto_confirm": "Run auto-assignment",
+	"assignments_auto_confirm_replace": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Reassign {formattedCount} submission using grader languages, tags, and workloads.",
+				"countPlural=other": "Reassign all {formattedCount} submissions using grader languages, tags, and workloads."
+			}
+		}
+	],
+	"assignments_auto_confirm_title": "Auto-assign submissions",
+	"assignments_auto_confirm_unassigned": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Assign {formattedCount} unassigned submission using grader languages, tags, and current workloads.",
+				"countPlural=other": "Assign {formattedCount} unassigned submissions using grader languages, tags, and current workloads."
+			}
+		}
+	],
+	"assignments_column_assignee": "Assigned to",
+	"assignments_column_students": "Students",
+	"assignments_empty": "There are no submissions to assign yet.",
+	"assignments_exercise": "Assignment",
+	"assignments_filter_all_graders": "All graders",
+	"assignments_filter_assignee": "Filter by grader",
+	"assignments_intro": "Assign each assignment's submissions to assistants. Auto-assignment compares student language tags with assistants' grading languages and balances the workload. You can still change any row by hand.",
+	"assignments_load_error": "Could not load submissions.",
+	"assignments_loading": "Loading submissions…",
+	"assignments_no_languages": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} assistant has no grading languages or tag claims. Auto-assignment may assign any student to them.",
+				"countPlural=other": "{formattedCount} assistants have no grading languages or tag claims. Auto-assignment may assign any student to them."
+			}
+		}
+	],
+	"assignments_no_languages_link": "Set languages in Settings.",
+	"assignments_no_matching": "No submissions match these filters.",
+	"assignments_replace_existing": "Reassign everyone",
+	"assignments_replace_existing_hint": "Current grader assignments will be replaced.",
+	"assignments_results": [
+		{
+			"declarations": [
+				"input shown",
+				"input total",
+				"local formattedShown = shown: number",
+				"local formattedTotal = total: number"
+			],
+			"match": {
+				"shown=*,total=*": "Showing {formattedShown} of {formattedTotal}"
+			}
+		}
+	],
+	"assignments_search": "Search students",
+	"assignments_show_more": "Show more",
+	"assignments_summary_total": "Submissions",
+	"assignments_unassigned": "Unassigned",
+	"code_add_annotation": "Add annotation",
+	"code_collapse_template": "Collapse template block",
+	"code_confirm_move": "Confirm new placement",
+	"code_empty_comment": "Empty comment",
+	"code_expand_template": "Expand template block",
+	"code_hidden_template_lines": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} hidden line",
+				"countPlural=other": "{formattedCount} hidden lines"
+			}
+		}
+	],
+	"code_move_prompt": "Select the new placement",
+	"code_open_annotation": "Open annotation",
+	"code_questions_add_files": "Add files",
+	"code_questions_aplus_profile": "Open A+ profile",
+	"code_questions_back": "Back to code questions",
+	"code_questions_choose_files": "Code files",
+	"code_questions_copied": "Share link copied",
+	"code_questions_copy": "Copy share link",
+	"code_questions_copy_failed": "Could not copy the share link",
+	"code_questions_counts": [
+		{
+			"declarations": [
+				"input files",
+				"input questions",
+				"local filesPlural = files: plural",
+				"local questionsPlural = questions: plural",
+				"local formattedFiles = files: number",
+				"local formattedQuestions = questions: number"
+			],
+			"selectors": ["filesPlural", "questionsPlural"],
+			"match": {
+				"filesPlural=one,questionsPlural=one": "{formattedFiles} file · {formattedQuestions} question",
+				"filesPlural=one,questionsPlural=other": "{formattedFiles} file · {formattedQuestions} questions",
+				"filesPlural=other,questionsPlural=one": "{formattedFiles} files · {formattedQuestions} question",
+				"filesPlural=other,questionsPlural=other": "{formattedFiles} files · {formattedQuestions} questions"
+			}
+		}
+	],
+	"code_questions_course_changed": "The course changed while this page was open. Reload the page and try again.",
+	"code_questions_create": "Create question",
+	"code_questions_created": "Created",
+	"code_questions_delete_body": "The files and questions will be permanently removed.",
+	"code_questions_delete_confirm": "Delete permanently",
+	"code_questions_delete_failed": "Could not delete the code question",
+	"code_questions_delete_title": "Delete code question?",
+	"code_questions_empty_staff": "Students have not shared any active code questions.",
+	"code_questions_empty_student": "Upload code files and annotate the lines where you need advice.",
+	"code_questions_empty_title": "No code questions",
+	"code_questions_expires": "Expires",
+	"code_questions_file_failed": "The file could not be loaded.",
+	"code_questions_file_too_large": "Each file must be 512 KiB or smaller.",
+	"code_questions_files": "Files",
+	"code_questions_files_count": "Choose no more than 20 code files.",
+	"code_questions_files_required": "Choose at least one code file.",
+	"code_questions_files_too_large": "The files must be 2 MiB or smaller in total.",
+	"code_questions_keep_one_file": "A code question must keep at least one file.",
+	"code_questions_load_more": "Load more",
+	"code_questions_load_more_failed": "Could not load more code questions",
+	"code_questions_new": "New code question",
+	"code_questions_no_file": "Select a file to view its code.",
+	"code_questions_open": "Open question",
+	"code_questions_question": "Question",
+	"code_questions_questions": "Questions",
+	"code_questions_read_only": "This request is read-only. Answer the student through your course's usual communication channel.",
+	"code_questions_remove_file": "Remove file",
+	"code_questions_remove_file_body": "\"{path}\" and any questions attached to it will be permanently removed.",
+	"code_questions_remove_file_confirm": "Remove file",
+	"code_questions_remove_file_failed": "Could not remove the file",
+	"code_questions_remove_file_title": "Remove this file?",
+	"code_questions_request_changed": "This code question changed while the dialog was open. Reload the page and try again.",
+	"code_questions_request_title": "Question title",
+	"code_questions_request_title_placeholder": "What do you need help with?",
+	"code_questions_retention": "Keep files for",
+	"code_questions_retention_1": "1 day",
+	"code_questions_retention_180": "180 days",
+	"code_questions_retention_30": "30 days",
+	"code_questions_retention_7": "7 days",
+	"code_questions_retention_90": "90 days",
+	"code_questions_retention_hint": "The period starts when you upload the files. They become inaccessible when it ends and are deleted shortly afterward.",
+	"code_questions_retention_invalid": "Choose how long to keep the files.",
+	"code_questions_search": "Search students or question titles",
+	"code_questions_search_empty": "No code questions match this search.",
+	"code_questions_search_failed": "Could not search code questions",
+	"code_questions_student": "Student",
+	"code_questions_title": "Code questions",
+	"code_questions_title_required": "Enter a question title.",
+	"code_questions_title_too_long": "Use at most 120 characters.",
+	"code_questions_title_unsafe": "Remove control characters from the title.",
+	"code_questions_upload_body": "Upload UTF-8 text files, then annotate the relevant lines in the workspace.",
+	"code_questions_upload_failed": "The code files could not be uploaded.",
+	"code_questions_upload_limits": "Up to 20 UTF-8 text files per question, 512 KiB each, 2 MiB total active content and 10 active questions for this course.",
+	"code_questions_upload_title": "Share code for advice",
+	"code_questions_workspace_hint": "Select code, then add your question beside the highlighted lines.",
+	"code_select_phrase": "Select phrase",
+	"code_template": "Template",
+	"code_tree_close_all": "Close all files",
+	"code_tree_comment_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} comment",
+				"countPlural=other": "{formattedCount} comments"
+			}
+		}
+	],
+	"code_tree_open_all": "Open all files",
+	"code_versions_best_badge": "Best",
+	"code_versions_label": "Submission versions",
+	"comment_editor_load_failed_body": "Open the comment again to retry.",
+	"comment_editor_load_failed_title": "Could not open the comment editor",
+	"common_actions": "Actions",
+	"common_cancel": "Cancel",
+	"common_code": "Code",
+	"common_confirm": "Confirm",
+	"common_delete": "Delete",
+	"common_discard": "Discard",
+	"common_form": "Form",
+	"common_retry": "Try again",
+	"common_save": "Save changes",
+	"common_save_failed": "Save failed",
+	"common_saved": "Saved",
+	"common_saving": "Saving…",
+	"common_unsaved_changes": "Unsaved changes",
+	"composer_add_all": "Add all files to document",
+	"composer_add_all_hint": "⌥-click a folder row to add all of its files",
+	"composer_add_comment_here": "Add comment here",
+	"composer_add_files": "Add files",
+	"composer_block_menu": "Block actions",
+	"composer_close_empty_files": "Close files with no comments",
+	"composer_close_file": "Close file",
+	"composer_collapse_file": "Collapse file",
+	"composer_comment_block_label": "Comment",
+	"composer_drag_reorder": "Drag to reorder",
+	"composer_email_preparing": "Preparing email…",
+	"composer_empty_body": "Choose files from the list to start writing feedback.",
+	"composer_empty_title": "No files in this document yet",
+	"composer_expand_file": "Expand file",
+	"composer_files_button": "Files",
+	"composer_files_summary": [
+		{
+			"declarations": [
+				"input files",
+				"input comments",
+				"local filesPlural = files: plural",
+				"local commentsPlural = comments: plural",
+				"local formattedFiles = files: number",
+				"local formattedComments = comments: number"
+			],
+			"selectors": ["filesPlural", "commentsPlural"],
+			"match": {
+				"filesPlural=one,commentsPlural=one": "{formattedFiles} file in document · {formattedComments} comment",
+				"filesPlural=one,commentsPlural=other": "{formattedFiles} file in document · {formattedComments} comments",
+				"filesPlural=other,commentsPlural=one": "{formattedFiles} files in document · {formattedComments} comment",
+				"filesPlural=other,commentsPlural=other": "{formattedFiles} files in document · {formattedComments} comments"
+			}
+		}
+	],
+	"composer_filter_placeholder": "Filter files…",
+	"composer_help_activate_row": "Open the focused item",
+	"composer_help_button": "Keyboard shortcuts",
+	"composer_help_dismiss": "Close menu or dialog",
+	"composer_help_focus_filter": "Filter files",
+	"composer_help_go_to_file": "Go to file",
+	"composer_help_group_document": "Document editing",
+	"composer_help_group_navigation": "Navigation",
+	"composer_help_group_review": "Review",
+	"composer_help_highlight": "Highlight code to comment",
+	"composer_help_mouse": "Mouse",
+	"composer_help_move_block": "Move block up or down",
+	"composer_help_navigate_lists": "Move within menus and lists",
+	"composer_help_open_settings": "Open settings",
+	"composer_help_redo": "Redo change",
+	"composer_help_show": "Show keyboard shortcuts",
+	"composer_help_switch_student": "Switch student",
+	"composer_help_title": "Keyboard shortcuts",
+	"composer_help_undo": "Undo last change",
+	"composer_hide_library": "Hide file sidebar",
+	"composer_in_document": "In document. Select to remove",
+	"composer_mobile_actions": "Review actions",
+	"composer_open_files_count": [
+		{
+			"declarations": ["input count", "local formattedCount = count: number"],
+			"match": {
+				"count=*": "{formattedCount} open"
+			}
+		}
+	],
+	"composer_orphan_chip": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} comment won't be emailed",
+				"countPlural=other": "{formattedCount} comments won't be emailed"
+			}
+		}
+	],
+	"composer_orphan_delete": "Delete comments",
+	"composer_orphan_restore": "Add file back",
+	"composer_orphan_title": "Comments not included in the email",
+	"composer_outline_empty_hint": "Switch to Files to add some.",
+	"composer_outline_reorder_hint": "Drag or press ⌥↑ / ⌥↓ to reorder",
+	"composer_pane_document": "Document",
+	"composer_pane_files": "Files",
+	"composer_pane_toggle": "Library pane view",
+	"composer_quick_open_empty": "No files found",
+	"composer_quick_open_placeholder": "Go to file…",
+	"composer_remove_all": "Remove all files from document",
+	"composer_remove_all_body": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "These files have {formattedCount} comment. If you keep it, the comment stays saved but will not appear in the email until you add the files back.",
+				"countPlural=other": "These files have {formattedCount} comments. If you keep them, the comments stay saved but will not appear in the email until you add the files back."
+			}
+		}
+	],
+	"composer_remove_all_title": [
+		{
+			"declarations": [
+				"input files",
+				"local filesPlural = files: plural",
+				"local formattedFiles = files: number"
+			],
+			"selectors": ["filesPlural"],
+			"match": {
+				"filesPlural=one": "Remove {formattedFiles} file?",
+				"filesPlural=other": "Remove {formattedFiles} files?"
+			}
+		}
+	],
+	"composer_remove_body": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "This file has {formattedCount} comment. If you keep it, the comment stays saved but will not appear in the email until you add the file back.",
+				"countPlural=other": "This file has {formattedCount} comments. If you keep them, the comments stay saved but will not appear in the email until you add the file back."
+			}
+		}
+	],
+	"composer_remove_delete": "Remove and delete comments",
+	"composer_remove_keep": "Remove, keep comments",
+	"composer_remove_title": "Remove {filename}?",
+	"composer_retry": "Try again",
+	"composer_reveal_all": "Reveal in tree",
+	"composer_show_library": "Show file sidebar",
+	"composer_version_action": "When you select a submission",
+	"composer_version_add": "Add copy",
+	"composer_version_replace": "Replace",
+	"composer_versions_chip": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} version",
+				"countPlural=other": "{formattedCount} versions"
+			}
+		}
+	],
+	"course_tab_code_questions": "Code questions",
+	"course_tab_feedbacks": "Feedback",
+	"course_tab_grading": "Grading",
+	"course_tab_settings": "Settings",
+	"dialog_close": "Close",
+	"document_advanced": "Advanced",
+	"document_edit_title": "Edit document title",
+	"document_email_note": "Sending email also publishes the feedback.",
+	"document_menu": "Document",
+	"document_publication_failed": "Could not save the publication status. Check your connection and try again.",
+	"document_publish": "Publish feedback",
+	"document_publish_description": "The student can open this feedback immediately. Later edits appear after they are saved.",
+	"document_publish_note": "Publishing does not send an email. To notify the student, choose Email feedback.",
+	"document_publish_title": "Publish this feedback?",
+	"document_sarif_close": "Close SARIF editor",
+	"document_sarif_download": "Export SARIF",
+	"document_sarif_invalid": "Invalid SARIF: {error}",
+	"document_sarif_invalid_json": "Invalid JSON: {error}",
+	"document_sarif_load_failed_body": "Try opening the editor again.",
+	"document_sarif_load_failed_title": "Could not open the SARIF editor",
+	"document_sarif_loading": "Loading SARIF editor…",
+	"document_sarif_reload": "Reload SARIF from document",
+	"document_sarif_restore": "Restore",
+	"document_sarif_save_failed": "Saving failed",
+	"document_sarif_sync_conflict": "The document changed while SARIF had unsaved edits. Reload SARIF to keep the newer document changes.",
+	"document_sarif_title": "SARIF document",
+	"document_sarif_valid": "Valid SARIF 2.1.0",
+	"document_sarif_validating": "Checking referenced files",
+	"document_sarif_view": "Edit SARIF",
+	"document_status_draft": "Draft",
+	"document_status_draft_description": "Only course staff can view this feedback.",
+	"document_status_published": "Published",
+	"document_status_published_description": "The student can view this feedback.",
+	"document_unpublish": "Unpublish feedback",
+	"document_unpublish_description": "The student will no longer be able to open this feedback in Hanami. Your document and comments remain available to course staff.",
+	"document_unpublish_note": "Unpublishing does not recall sent emails. The student may already have read the feedback.",
+	"document_unpublish_title": "Unpublish this feedback?",
+	"editor_add_link": "Add or edit link",
+	"editor_apply_link": "Apply link",
+	"editor_bold": "Bold",
+	"editor_choose_language": "Choose a language…",
+	"editor_code_block": "Code block",
+	"editor_comment_actions": "Comment actions",
+	"editor_comment_placeholder": "Write a comment…",
+	"editor_delete_comment_confirm": "Are you sure you want to delete this comment?",
+	"editor_delete_comment_title": "Delete comment",
+	"editor_heading1": "Heading 1",
+	"editor_heading2": "Heading 2",
+	"editor_inline_code": "Inline code",
+	"editor_italic": "Italic",
+	"editor_link_invalid": "Enter a valid HTTP, HTTPS, or email link.",
+	"editor_link_title": "Add link",
+	"editor_link_url": "Link URL",
+	"editor_markdown_mode": "Markdown mode",
+	"editor_math": "Insert math",
+	"editor_math_source": "LaTeX source",
+	"editor_move_comment": "Move comment",
+	"editor_only_visible_to_staff": "Only visible to staff",
+	"editor_paragraph": "Paragraph",
+	"editor_remove_comment": "Remove comment",
+	"editor_remove_link": "Remove link",
+	"editor_staff_only": "Visible only to staff",
+	"editor_toolbar_label": "Formatting",
+	"editor_underline": "Underline",
+	"editor_visible_to_student": "Visible to student",
+	"email_assignment_label": "Assignment: {assignment}",
+	"email_build_failed": "Could not build the email because these files did not load: {files}",
+	"email_failed": "Sending failed: {error}",
+	"email_from_grader": "Feedback from {name}",
+	"email_open_review": "Open feedback in Hanami",
+	"email_preview_button": "Email feedback",
+	"email_preview_failed": "The email preview could not be rendered: {error}",
+	"email_preview_loading": "Rendering preview",
+	"email_preview_title": "Email preview",
+	"email_recipients_note": "The student receives the email, and you receive a copy so replies stay in the same thread. Sending also shares the review in Hanami.",
+	"email_reply_note": "Replying to this email sends your message to the assistant at {email}.",
+	"email_retry_save": "Retry saving the review",
+	"email_send_button": "Send email",
+	"email_sending": "Sending…",
+	"email_sent": "Sent to {recipients}",
+	"email_sent_save_failed": "The email was sent, but Hanami could not save the shared review.",
+	"email_submission_label": "Submission: {label}",
+	"email_unemailed_annotations_warning": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} comment belongs to a file version outside this document, so it will not be included in the email",
+				"countPlural=other": "{formattedCount} comments belong to file versions outside this document, so they will not be included in the email"
+			}
+		}
+	],
+	"error_back_home": "Back to courses",
+	"error_course_back": "Back to courses",
+	"error_course_body": "The course data is currently unavailable.",
+	"error_course_title": "Could not open the course",
+	"error_feedback_back": "Back to feedback",
+	"error_feedback_body": "The feedback data is currently unavailable.",
+	"error_feedback_title": "Could not open feedback",
+	"error_forbidden_body": "Ask a teacher if you need access to it.",
+	"error_forbidden_title": "This course area is not available for your role",
+	"error_generic_body": "Hanami could not complete this request.",
+	"error_generic_title": "Something went wrong",
+	"error_grading_back": "Back to grading",
+	"error_grading_body": "The grading workspace is currently unavailable.",
+	"error_grading_title": "Could not open grading",
+	"error_not_found_body": "The page may have moved, or the link may be out of date.",
+	"error_not_found_title": "Page not found",
+	"error_request_id": "Request {requestId}",
+	"error_status_label": "Error {status}",
+	"feedback_code_unavailable": "The code for this file is no longer available.",
+	"feedback_empty_body": "You will see feedback here after course staff shares a code review or sends a grade.",
+	"feedback_empty_title": "No feedback yet",
+	"feedback_graded_on": [
+		{
+			"declarations": [
+				"input date",
+				"input timeZone",
+				"local formattedDate = date: datetime year=numeric month=short day=numeric timeZone=$timeZone"
+			],
+			"match": {
+				"date=*,timeZone=*": "Graded on {formattedDate}"
+			}
+		}
+	],
+	"feedback_grade_points": [
+		{
+			"declarations": [
+				"input points",
+				"input max",
+				"local pointsPlural = points: plural",
+				"local formattedPoints = points: number",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["pointsPlural"],
+			"match": {
+				"pointsPlural=one": "{formattedPoints}/{formattedMax} point",
+				"pointsPlural=other": "{formattedPoints}/{formattedMax} points"
+			}
+		}
+	],
+	"feedback_next_items": "More feedback",
+	"feedback_next_assessment": "Next assessment",
+	"feedback_next_reviews": "More reviews",
+	"feedback_review_heading": "Code review",
+	"feedback_show_code": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Show annotated code ({formattedCount} file)",
+				"countPlural=other": "Show annotated code ({formattedCount} files)"
+			}
+		}
+	],
+	"feedback_title": "Your feedback",
+	"file_copy_link": "Copy file link",
+	"file_feedback_create_comment": "Create comment from quote",
+	"file_feedback_empty": "A+ has no feedback for this submission.",
+	"file_feedback_frame_title": "Preview A+ feedback for {filename}",
+	"file_feedback_select_hint": "Select text in the A+ feedback to quote it in a comment.",
+	"file_feedback_title": "A+ feedback for {filename}",
+	"file_loading_name": "Loading file…",
+	"file_open_in_aplus": "Open assignment in A+",
+	"file_show_feedback": "Show A+ feedback",
+	"file_show_in_tree": "Show in file tree",
+	"footer_docs": "Docs",
+	"footer_license": "License",
+	"footer_privacy": "Privacy",
+	"grading_aplus_feedback_frame_title": "Preview A+ feedback",
+	"grading_aplus_feedback_title": "A+ feedback",
+	"grading_archive_download": "Download submission ZIP",
+	"grading_archive_failed": "Could not download the submission ZIP.",
+	"grading_assigned_title_all": "Assigned students",
+	"grading_assigned_title_mine": "Your students",
+	"grading_auto_feedback_frame_title": "Autograder feedback",
+	"grading_calculation_equal": [
+		{
+			"declarations": [
+				"input points",
+				"local pointsPlural = points: plural",
+				"local formattedPoints = points: number"
+			],
+			"selectors": ["pointsPlural"],
+			"match": {
+				"pointsPlural=one": "Equal average of category percentages, converted to {formattedPoints} point.",
+				"pointsPlural=other": "Equal average of category percentages, converted to {formattedPoints} points."
+			}
+		}
+	],
+	"grading_calculation_equal_result": [
+		{
+			"declarations": [
+				"input percent",
+				"input points",
+				"input max",
+				"local formattedPercent = percent: number",
+				"local formattedPoints = points: number",
+				"local formattedMax = max: number"
+			],
+			"selectors": [],
+			"match": {
+				"": "{formattedPercent}% equal average = {formattedPoints} / {formattedMax}."
+			}
+		}
+	],
+	"grading_calculation_override_result": [
+		{
+			"declarations": [
+				"input points",
+				"input max",
+				"local formattedPoints = points: number",
+				"local formattedMax = max: number"
+			],
+			"selectors": [],
+			"match": {
+				"": "Final override = {formattedPoints} / {formattedMax}."
+			}
+		}
+	],
+	"grading_calculation_sum": "Category points are added.",
+	"grading_calculation_sum_result": [
+		{
+			"declarations": [
+				"input points",
+				"input max",
+				"local formattedPoints = points: number",
+				"local formattedMax = max: number"
+			],
+			"selectors": [],
+			"match": {
+				"": "Sum of category points = {formattedPoints} / {formattedMax}."
+			}
+		}
+	],
+	"grading_category_reviewed": "Category reviewed",
+	"grading_category_reviewed_hint": "Select this when no deductions or category feedback are needed.",
+	"grading_category_unrated": "Not rated",
+	"grading_column_exercise": "Assignment",
+	"grading_column_graders": "Graders",
+	"grading_exercises_title": "Assignments",
+	"grading_feedback_too_large": "This assessment contains too much rendered feedback to send to A+. Shorten some comments or remove some code annotations before marking it ready.",
+	"grading_feedback_total": "Total",
+	"grading_filter_all": "All statuses",
+	"grading_filter_status": "Filter by status",
+	"grading_hidden_template_files": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} hidden file",
+				"countPlural=other": "{formattedCount} hidden files"
+			}
+		}
+	],
+	"grading_hide_template_files": "Hide files matching the template",
+	"grading_highlight_hint": "Select code to add a comment",
+	"grading_incomplete_categories": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} category still needs review or a score.",
+				"countPlural=other": "{formattedCount} categories still need review or a score."
+			}
+		}
+	],
+	"grading_index_empty_body": "A teacher needs to create a rubric before grading can start.",
+	"grading_index_empty_title": "There are no rubrics yet",
+	"grading_index_intro": "Choose an assignment with a rubric and start grading its submissions.",
+	"grading_index_max_points": [
+		{
+			"declarations": [
+				"input points",
+				"local pointsPlural = points: plural",
+				"local formattedPoints = points: number"
+			],
+			"selectors": ["pointsPlural"],
+			"match": {
+				"pointsPlural=one": "{formattedPoints} point",
+				"pointsPlural=other": "{formattedPoints} points"
+			}
+		}
+	],
+	"grading_index_title": "Grading",
+	"grading_loading": "Loading grading workspace",
+	"grading_loading_code": "Loading code…",
+	"grading_locked_by_other": "Another grader has already started grading this submission. You can review it, but Hanami will not save your edits.",
+	"grading_manage_assignments": "Distribution",
+	"grading_manage_rubrics": "Rubrics",
+	"grading_nav_overview": "Overview",
+	"grading_no_matching": "No grading work matches these filters.",
+	"grading_progress_title": "Assignment progress",
+	"grading_queue_annotations": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} code comment",
+				"countPlural=other": "{formattedCount} code comments"
+			}
+		}
+	],
+	"grading_queue_assessment_batch_result": [
+		{
+			"declarations": [
+				"input sent",
+				"input warning",
+				"input failed",
+				"local formattedSent = sent: number",
+				"local formattedWarning = warning: number",
+				"local formattedFailed = failed: number"
+			],
+			"match": {
+				"sent=*,warning=*,failed=*": "Sent: {formattedSent}, needs another check: {formattedWarning}, failed: {formattedFailed}"
+			}
+		}
+	],
+	"grading_queue_autograder": [
+		{
+			"declarations": [
+				"input grade",
+				"input max",
+				"local formattedGrade = grade: number",
+				"local formattedMax = max: number"
+			],
+			"match": {
+				"grade=*,max=*": "Autograder: {formattedGrade}/{formattedMax}"
+			}
+		}
+	],
+	"grading_queue_batch_error": "Sending was interrupted. Some grades may have been sent. Reload before trying again.",
+	"grading_queue_batch_result": [
+		{
+			"declarations": [
+				"input sent",
+				"input failed",
+				"local formattedSent = sent: number",
+				"local formattedFailed = failed: number"
+			],
+			"match": {
+				"sent=*,failed=*": "Sent: {formattedSent}, failed: {formattedFailed}"
+			}
+		}
+	],
+	"grading_queue_category_comment": "Category comment",
+	"grading_queue_general_feedback": "General feedback",
+	"grading_queue_group": [
+		{
+			"declarations": ["input count", "local formattedCount = count: number"],
+			"match": {
+				"count=*": "Group of {formattedCount}"
+			}
+		}
+	],
+	"grading_queue_group_notice": "Group submission. The grade goes to these A+ user IDs: {ids}.",
+	"grading_queue_mark_ready": "Mark ready",
+	"grading_queue_next": "Next",
+	"grading_queue_no_auto_feedback": "No autograder feedback.",
+	"grading_queue_no_category": "No category",
+	"grading_queue_no_submission": "There is no submission. Grade using the rubric.",
+	"grading_queue_override": "Override points",
+	"grading_queue_pick_student": "Select a student from the grading queue",
+	"grading_queue_previous": "Previous",
+	"grading_queue_progress": [
+		{
+			"declarations": [
+				"input sent",
+				"input ready",
+				"input total",
+				"local formattedSent = sent: number",
+				"local formattedReady = ready: number",
+				"local formattedTotal = total: number"
+			],
+			"match": {
+				"sent=*,ready=*,total=*": "Sent: {formattedSent}, ready: {formattedReady}, total: {formattedTotal}"
+			}
+		}
+	],
+	"grading_queue_save_draft": "Save draft",
+	"grading_queue_send": "Send",
+	"grading_queue_send_ready": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Send {formattedCount} ready assessment to A+",
+				"countPlural=other": "Send {formattedCount} ready assessments to A+"
+			}
+		}
+	],
+	"grading_queue_send_ready_pending": "Send ready assessments to A+",
+	"grading_queue_sent_notice": "Sent to A+. If you send it again, A+ creates a new submission.",
+	"grading_queue_staff_notes": "Staff-only notes",
+	"grading_queue_status_draft": "Draft",
+	"grading_queue_status_ready": "Ready",
+	"grading_queue_status_sent": "Sent",
+	"grading_rubric_conflict_body_assistant": "A teacher changed the rubric structure after this draft was saved. Only a teacher can update it.",
+	"grading_rubric_conflict_body_stale": "The rubric structure changed while this draft was open.",
+	"grading_rubric_conflict_body_teacher": "A teacher changed the rubric structure after this draft was saved.",
+	"grading_rubric_conflict_cleared_ratings": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} rating is cleared because the matching level no longer exists.",
+				"countPlural=other": "{formattedCount} ratings are cleared because the matching levels no longer exist."
+			}
+		}
+	],
+	"grading_rubric_conflict_cleared_scores": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} score is cleared because it is outside the current rubric.",
+				"countPlural=other": "{formattedCount} scores are cleared because they are outside the current rubric."
+			}
+		}
+	],
+	"grading_rubric_conflict_confirm": "Update draft",
+	"grading_rubric_conflict_detached_phrases": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "The phrase link is removed from {formattedCount} feedback item. Its text stays in the assessment.",
+				"countPlural=other": "Phrase links are removed from {formattedCount} feedback items. Their text stays in the assessment."
+			}
+		}
+	],
+	"grading_rubric_conflict_dialog_description": "The assessment returns to draft. Comments, free-text feedback, and annotations are kept if their category still exists.",
+	"grading_rubric_conflict_dialog_title": "Update draft to the current rubric?",
+	"grading_rubric_conflict_removed_categories": "These categories and their feedback are removed: {categories}",
+	"grading_rubric_conflict_review": "Review changes",
+	"grading_rubric_conflict_revisions": "Draft rubric revision {previous}. Current revision {current}.",
+	"grading_rubric_conflict_title": "Rubric changed",
+	"grading_rubric_conflict_uncategorized_annotations": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} annotation moves to uncategorized feedback because its category was removed.",
+				"countPlural=other": "{formattedCount} annotations move to uncategorized feedback because their category was removed."
+			}
+		}
+	],
+	"grading_rubric_hide": "Hide rubric panel",
+	"grading_rubric_show": "Show rubric panel",
+	"grading_scope_missing": "This assignment is not part of the visible course materials.",
+	"grading_scope_missing_hint": "Its module may be hidden or closed in A+, so submission files cannot be located. Check the module status in A+ and reload.",
+	"grading_send_delivery_uncertain_title": "Could not confirm the grade was sent",
+	"grading_send_delivery_uncertain_warning": "Hanami did not receive confirmation from A+. Reload the grading queue before trying to send the grade again.",
+	"grading_send_error": "Could not send the feedback. Try again.",
+	"grading_send_reconciliation_title": "Grade sent, status not updated",
+	"grading_send_reconciliation_warning": "The grade is in A+, but Hanami did not mark the assessment as sent. Send it again. Hanami will check the grade in A+ and update the status without publishing it twice.",
+	"grading_send_review_required": "The course, rubric, exercise maximum, submission, or assessment changed. Reload and review the assessment before publishing.",
+	"grading_send_review_required_title": "Reload and review the assessment",
+	"grading_share_email_note": "Sending the feedback email shares it automatically.",
+	"grading_share_label": "Share with the student",
+	"grading_share_private": "Private draft. The student cannot see it.",
+	"grading_share_visible": "Visible to the student on their feedback page",
+	"grading_stat_assigned": "Assigned",
+	"grading_stat_not_started": "Not started",
+	"grading_ta_queue_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} assigned submission",
+				"countPlural=other": "{formattedCount} assigned submissions"
+			}
+		}
+	],
+	"grading_ta_queue_search": "Search students or assignments",
+	"grading_ta_queue_title": "Your grading queue",
+	"grading_title_label": "Title",
+	"grading_title_placeholder": "Week 1",
+	"grading_tone_change": "Change comment tone",
+	"grading_tone_negative": "Needs improvement",
+	"grading_tone_neutral": "Neutral",
+	"grading_tone_positive": "Positive",
+	"grading_workload_count": [
+		{
+			"declarations": ["input count", "local formattedCount = count: number"],
+			"match": {
+				"count=*": "Assigned: {formattedCount}"
+			}
+		}
+	],
+	"grading_workload_idle": "No assigned submissions",
+	"grading_workload_title": "Grader workload",
+	"home_course_search_action": "Search",
+	"home_course_search_empty_body": "Try another course name or code.",
+	"home_course_search_empty_title": "No matching courses",
+	"home_course_search_label": "Search courses",
+	"home_course_search_placeholder": "Course name or code",
+	"home_courses_load_failed_body": "The course list could not be updated. Try again.",
+	"home_courses_load_failed_title": "Could not load courses",
+	"home_courses_load_more": "Load more courses",
+	"home_courses_loading": "Loading courses",
+	"home_courses_title": "Courses",
+	"home_lti_error_disabled": "This Hanami server has no LTI key configured, so A+ sign-in is turned off.",
+	"home_lti_error_generic": "Sign-in was rejected ({reason}).",
+	"home_lti_error_key": "The launch used an unknown LTI consumer key. The key configured in A+ does not match this Hanami server.",
+	"home_lti_error_malformed": "The launch request was malformed.",
+	"home_lti_error_noapi": "The A+ LTI service did not include API access, so Hanami received no API access token. Ask the course staff to enable API access for the Hanami service in A+.",
+	"home_lti_error_nonce": "The sign-in request expired or has already been used. Return to A+ and try again.",
+	"home_lti_error_sigmethod": "A+ used an unsupported signature method for the launch.",
+	"home_lti_error_signature": "The launch signature did not verify. The LTI secret in A+ and Hanami likely differ, or the launch URL does not match.",
+	"home_lti_error_title": "A+ sign-in failed",
+	"home_lti_error_token": "A+ issued an API access token, but Hanami could not validate it against the backend.",
+	"home_lti_error_use_token": "Sign in with an API access token instead",
+	"home_no_courses_body": "No courses have been added to Hanami yet.",
+	"home_no_courses_title": "No courses yet",
+	"home_not_available": "Not available on this A+ site",
+	"home_role_assistant": "Assistant",
+	"home_role_teacher": "Teacher",
+	"home_token_disclosure": "Sign in with an API access token instead",
+	"loading_files": "Loading files",
+	"loading_page": "Loading page",
+	"math_accessible_label": "Math: {latex}",
+	"nav_language": "Language",
+	"nav_save_failed": "Save failed",
+	"nav_save_idle": "Changes are saved automatically",
+	"nav_saved_ago": [
+		{
+			"declarations": [
+				"input duration",
+				"input unit",
+				"local formattedDuration = duration: relativetime unit=$unit style=short numeric=always"
+			],
+			"match": {
+				"duration=*,unit=*": "Saved {formattedDuration}"
+			}
+		}
+	],
+	"nav_saving": "Saving…",
+	"nav_settings": "Settings",
+	"nav_sign_out": "Sign out",
+	"nav_unsaved": "Unsaved",
+	"pages_applied_empty": "No phrases have been added yet. Select code and choose a phrase, or choose a phrase without selecting code to add a general note.",
+	"pages_applied_general": "General",
+	"pages_applied_title": "Applied",
+	"pages_apply_again": "Apply again",
+	"pages_autosave_error": "Couldn’t save your changes. Try saving again before sending.",
+	"pages_autosave_unsaved": "Unsaved changes…",
+	"pages_category_chip": "Category",
+	"pages_category_summary": "Categories",
+	"pages_files_title": "Files",
+	"pages_final_grade": "Final grade",
+	"pages_final_grade_override_hint": "Leave this empty to use the calculated rubric score",
+	"pages_final_grade_sum": [
+		{
+			"declarations": [
+				"input points",
+				"input max",
+				"local formattedPoints = points: number",
+				"local formattedMax = max: number"
+			],
+			"match": {
+				"points=*,max=*": "Rubric score: {formattedPoints}/{formattedMax}"
+			}
+		}
+	],
+	"pages_finalize": "Finalize",
+	"pages_help_apply_phrase": "Apply phrase 1 to 9 from the current category",
+	"pages_help_apply_phrase_editor": "Apply a phrase into the focused annotation",
+	"pages_help_apply_selection": "Select code, then pick a phrase to annotate it",
+	"pages_help_group_phrases": "Phrases",
+	"pages_help_group_steps": "Steps",
+	"pages_help_prev_next_step": "Previous / next step",
+	"pages_help_show": "Show this help",
+	"pages_help_title": "Grading shortcuts",
+	"pages_jump_to_code": "Show in code",
+	"pages_load_error": "Could not load the student.",
+	"pages_more_actions": "More actions",
+	"pages_next_step": "Next step",
+	"pages_next_student": "Next student",
+	"pages_no_files": "No files loaded",
+	"pages_pending_general": "Add as a general comment",
+	"pages_pending_prompt": "Select code to attach this comment to.",
+	"pages_phrases_empty": "No phrases in this category",
+	"pages_phrases_title": "Phrases",
+	"pages_prev_step": "Previous step",
+	"pages_prev_student": "Previous student",
+	"pages_preview_empty": "There is no feedback to preview yet.",
+	"pages_preview_error": "Could not load the preview.",
+	"pages_preview_title": "Feedback preview",
+	"pages_queue_title": "Queue",
+	"pages_remove": "Remove",
+	"pages_rubric_button": "Rubric",
+	"pages_rubric_language": "Rubric language",
+	"pages_step_done": "Done",
+	"pages_step_label": [
+		{
+			"declarations": [
+				"input n",
+				"input m",
+				"local formattedN = n: number",
+				"local formattedM = m: number"
+			],
+			"match": {
+				"n=*,m=*": "Step {formattedN} of {formattedM}"
+			}
+		}
+	],
+	"pages_steps_nav": "Grading steps",
+	"point_badge_loading": "Loading points",
+	"point_badge_tooltip": [
+		{
+			"declarations": [
+				"input points",
+				"input maxPoints",
+				"local formattedPoints = points: number",
+				"local formattedMaxPoints = maxPoints: number"
+			],
+			"match": {
+				"points=*,maxPoints=*": "Points {formattedPoints} of {formattedMaxPoints}"
+			}
+		}
+	],
+	"privacy_contact_body": "Course staff answer questions about your course, your submissions, and the feedback you receive. You can reach them through the course's usual channels. Send requests about your data to the party named above.",
+	"privacy_contact_title": "Questions",
+	"privacy_controller_body": "{controller} is responsible for deciding why and how the data described above is used. Contact them to ask what Hanami holds about you, or to request a correction or deletion.",
+	"privacy_controller_title": "Who is responsible for your data",
+	"privacy_controller_unconfigured": "This deployment has not named the party responsible for your data. Ask your course staff who to contact about it.",
+	"privacy_data_body": "Hanami uses your A+ account to access your courses, your submissions, and the feedback you give or receive. When you use Hanami yourself, it can only access what your own A+ account can. Hanami never asks for your A+ password.",
+	"privacy_data_title": "What Hanami sees",
+	"privacy_intro": "Hanami is a code review and feedback tool for A+ courses. This page explains what data it handles and why.",
+	"privacy_storage_email_body": "When course staff email you a feedback document, Hanami sends it to the email address on your A+ profile through the deployment's mail server. The staff member who sent it also receives a copy.",
+	"privacy_storage_grades_body": "When course staff post your grade, Hanami sends the grade, the finished feedback text, and the rubric assessment data back to A+.",
+	"privacy_storage_hanami_graded_body": "Some exercises are graded in Hanami itself. A+ sends those submissions to Hanami directly, without you signing in. Hanami keeps a delivery record until it expires. The record holds the submission id, the submitters' A+ user IDs, the submitted file's name and checksum, and an encrypted credential for returning the grade to A+.",
+	"privacy_storage_preferences_body": "Hanami stores your own settings, such as your interface language, theme, and saved grading filters, under your A+ user ID.",
+	"privacy_storage_questions_body": "A code question lets you send course staff a question about code you upload. Hanami stores your uploaded code and question text under your A+ user ID and fetches your name from A+ when staff view the question. You choose whether Hanami keeps the question for 1, 7, 30, 90, or 180 days from upload. When that time is up, access to the question ends and Hanami permanently deletes it shortly afterward.",
+	"privacy_storage_review_body": "Course staff write review comments, grades, and drafts about your submissions. Hanami stores them on this course's Hanami server, where the course staff can see them. Hanami keeps this review data until the course staff or the party responsible for your data deletes it.",
+	"privacy_storage_staff_body": "Hanami also stores data about course staff. Course settings hold each configured grader's A+ username, name, email address, role, grading languages, and tag claims until staff update or remove that grader.",
+	"privacy_storage_title": "What Hanami stores",
+	"privacy_title": "Privacy",
+	"privacy_token_body": "When you sign in, A+ gives Hanami a key, called an API access token, that lets Hanami act in A+ on your behalf. Hanami exchanges your token for a random session ID. Your browser stores only that ID in a secure cookie that scripts on web pages cannot read. Hanami keeps your token encrypted on the server. When you sign out, Hanami clears the cookie and asks the server to revoke the session. If revocation cannot be confirmed, Hanami warns you and the server-side session remains until it expires or a server administrator revokes it. Each deployment sets the expiry times. By default a student session ends after 7 days without use and always within 90 days, and a staff session ends after 1 day without use and always within 30 days.",
+	"privacy_token_title": "Your API access token",
+	"region_load_error": "This content could not be loaded.",
+	"resizer_label": "Resize panels",
+	"review_add_comment_block": "Add comment",
+	"review_add_to_document": "Add to document",
+	"review_comment_block_staff_only": "Staff-only comment",
+	"review_comment_rail_empty": "Comments added to files will appear here.",
+	"review_comment_rail_hide": "Hide comment rail",
+	"review_comment_rail_show": "Show comment rail",
+	"review_copy_link": "Copy link",
+	"review_download_file": "Download {filename}",
+	"review_download_source_archive": "Download source archive",
+	"review_file_load_error": "Could not load the code for this file",
+	"review_file_too_large": "This file is too large to preview in Hanami.",
+	"review_image_open_in_aplus": "Open in A+",
+	"review_image_too_large": "Image too large to preview",
+	"review_link_copied": "Link copied",
+	"review_move_block_down": "Move down",
+	"review_move_block_up": "Move up",
+	"review_no_submission": "No submission for this file",
+	"review_redo": "Redo",
+	"review_remove_block": "Remove from document",
+	"review_undo": "Undo",
+	"revision_conflict_body": "Someone else saved changes before your update.",
+	"revision_conflict_reload": "Load latest version",
+	"revision_conflict_title": "Changed elsewhere",
+	"rubric_panel_grade": "Grade",
+	"rubric_panel_grade_choose": "Choose",
+	"rubric_panel_tone_good": "Good",
+	"rubric_panel_tone_improve": "To improve",
+	"rubric_panel_tone_note": "Observations",
+	"rubrics_add_category": "Add category",
+	"rubrics_add_phrase": "Add phrase",
+	"rubrics_aggregation_average": "Average",
+	"rubrics_aggregation_label": "Combine criteria",
+	"rubrics_aggregation_sum": "Sum",
+	"rubrics_all_exercises_have_rubrics": "Every assignment already has a rubric.",
+	"rubrics_categories": "Rubric categories",
+	"rubrics_category_removed": "Category removed",
+	"rubrics_category_title_language": "Category title ({language})",
+	"rubrics_change_type": "Change rubric type…",
+	"rubrics_change_type_warning": "Changing the type rebuilds each category's scoring. Titles and phrases are kept; levels, point values, and scale settings are not.",
+	"rubrics_choose_type": "What kind of rubric is this?",
+	"rubrics_configuration_download": "Export JSON file",
+	"rubrics_configuration_edit": "Import or export JSON",
+	"rubrics_configuration_invalid": "Invalid rubric configuration: {error}",
+	"rubrics_configuration_invalid_json": "Invalid JSON: {error}",
+	"rubrics_configuration_restore": "Restore",
+	"rubrics_configuration_save": "Save configuration",
+	"rubrics_configuration_title": "Rubric JSON configuration",
+	"rubrics_configuration_upload": "Import JSON file",
+	"rubrics_configuration_valid": "Valid rubric configuration",
+	"rubrics_configuration_validating": "Validating configuration",
+	"rubrics_create": "Create",
+	"rubrics_delete_confirm": "Delete this rubric?",
+	"rubrics_delete_failed": "Could not delete rubric",
+	"rubrics_distribute_evenly": "Distribute evenly",
+	"rubrics_duplicate": "Duplicate",
+	"rubrics_duplicate_confirm": "Copy",
+	"rubrics_duplicate_to": "Duplicate to assignment",
+	"rubrics_edit": "Edit",
+	"rubrics_exercise_empty": "No assignments match this search.",
+	"rubrics_exercise_next": "Next assignment",
+	"rubrics_exercise_no_rubric": "No rubric",
+	"rubrics_exercise_previous": "Previous assignment",
+	"rubrics_exercise_search": "Search assignments and rubrics",
+	"rubrics_exercise_switch": "Switch assignment",
+	"rubrics_grade_scale": "Grade scale (optional)",
+	"rubrics_grade_scale_max": "Grade max",
+	"rubrics_grade_scale_step": "Step",
+	"rubrics_import_failed": "Import failed",
+	"rubrics_jump_to_category": "Jump to category",
+	"rubrics_language_incomplete": "{language} is missing required text",
+	"rubrics_match_exercise_max": "Use the assignment maximum",
+	"rubrics_matrix_add_column": "Add level",
+	"rubrics_matrix_column_removed": "Level removed",
+	"rubrics_matrix_criteria": "Criteria",
+	"rubrics_matrix_criterion_name": "Criterion name",
+	"rubrics_matrix_description": "Choose the level that best describes the work for each criterion.",
+	"rubrics_matrix_descriptor": "Descriptor for {criterion} at level {level}",
+	"rubrics_matrix_empty_descriptor": "Add a descriptor",
+	"rubrics_matrix_fraction": "Share of criterion points",
+	"rubrics_matrix_level_name": "Level name",
+	"rubrics_matrix_levels": "Levels",
+	"rubrics_matrix_move_column_left": "Move level left",
+	"rubrics_matrix_move_column_right": "Move level right",
+	"rubrics_matrix_phrases_toggle": "Phrases for {criterion}",
+	"rubrics_matrix_remove_column": "Remove level",
+	"rubrics_matrix_title": "Achievement-level matrix",
+	"rubrics_max_points": "Max points",
+	"rubrics_max_total": [
+		{
+			"declarations": ["input points", "local formattedPoints = points: number"],
+			"match": {
+				"points=*": "Max points: {formattedPoints}"
+			}
+		}
+	],
+	"rubrics_move_category_down": "Move category down",
+	"rubrics_move_category_up": "Move category up",
+	"rubrics_move_phrase_down": "Move phrase down",
+	"rubrics_move_phrase_up": "Move phrase up",
+	"rubrics_new_title": "New rubric",
+	"rubrics_no_full_column": "Full points are unreachable because no column awards 100% of the criterion maximum.",
+	"rubrics_no_matching": "No rubrics match this search.",
+	"rubrics_no_matching_phrases": "No categories or phrases match your search.",
+	"rubrics_no_phrases": "There are no phrases yet.",
+	"rubrics_no_rubric_body": "This assignment does not have a rubric yet.",
+	"rubrics_none": "There are no rubrics yet.",
+	"rubrics_phrase_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{formattedCount} phrase",
+				"countPlural=other": "{formattedCount} phrases"
+			}
+		}
+	],
+	"rubrics_phrase_group_language": "Group ({language})",
+	"rubrics_phrase_matches": [
+		{
+			"declarations": [
+				"input visible",
+				"input total",
+				"local totalPlural = total: plural",
+				"local formattedVisible = visible: number",
+				"local formattedTotal = total: number"
+			],
+			"selectors": ["totalPlural"],
+			"match": {
+				"totalPlural=one": "{formattedVisible} of {formattedTotal} phrase",
+				"totalPlural=other": "{formattedVisible} of {formattedTotal} phrases"
+			}
+		}
+	],
+	"rubrics_phrase_number": [
+		{
+			"declarations": ["input number", "local formattedNumber = number: number"],
+			"match": {
+				"number=*": "Phrase {formattedNumber}"
+			}
+		}
+	],
+	"rubrics_phrase_removed": "Phrase removed",
+	"rubrics_phrase_text_language": "Text ({language})",
+	"rubrics_phrase_tone": "Tone",
+	"rubrics_phrases": "Phrases",
+	"rubrics_pick_exercise": "Choose an assignment",
+	"rubrics_points": "Points",
+	"rubrics_points_optional": "Points (optional)",
+	"rubrics_read_only": "Only teachers can edit rubrics.",
+	"rubrics_remove_category": "Remove category",
+	"rubrics_remove_phrase": "Remove phrase",
+	"rubrics_rubric_title_label": "Rubric title",
+	"rubrics_rubric_title_placeholder": "Week 1",
+	"rubrics_search": "Search rubrics",
+	"rubrics_search_phrases": "Search categories and phrases",
+	"rubrics_summary_average": [
+		{
+			"declarations": [
+				"input points",
+				"local pointsPlural = points: plural",
+				"local formattedPoints = points: number"
+			],
+			"selectors": ["pointsPlural"],
+			"match": {
+				"pointsPlural=one": "Averages criterion percentages into {formattedPoints} point",
+				"pointsPlural=other": "Averages criterion percentages into {formattedPoints} points"
+			}
+		}
+	],
+	"rubrics_summary_total": [
+		{
+			"declarations": [
+				"input total",
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedTotal = total: number",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "{formattedTotal} of {formattedMax} point",
+				"maxPlural=other": "{formattedTotal} of {formattedMax} points"
+			}
+		}
+	],
+	"rubrics_title": "Rubrics",
+	"rubrics_tone_good": "Good",
+	"rubrics_tone_improve": "To improve",
+	"rubrics_tone_note": "Observations",
+	"rubrics_total": [
+		{
+			"declarations": ["input points", "local formattedPoints = points: number"],
+			"match": {
+				"points=*": "Total max points: {formattedPoints}"
+			}
+		}
+	],
+	"rubrics_type_changed": "Rubric type changed",
+	"rubrics_type_matrix": "Achievement levels",
+	"rubrics_type_matrix_description": "Each category is scored by choosing how well the work meets its requirements.",
+	"rubrics_type_points": "Point deductions",
+	"rubrics_type_points_description": "Each category is scored by selecting phrases that add or subtract points, like a checklist of common issues.",
+	"rubrics_type_scale": "Numeric scale",
+	"rubrics_type_scale_description": "Each category gets its own numeric score, and the scores combine into a final grade.",
+	"rubrics_unknown_exercise": "Assignment {id}",
+	"rubrics_unsaved_navigation": "The rubric has unsaved changes. Leave this page?",
+	"rubrics_untitled": "Untitled rubric",
+	"rubrics_updated": [
+		{
+			"declarations": [
+				"input date",
+				"input timeZone",
+				"local formattedDate = date: datetime year=numeric month=short day=numeric timeZone=$timeZone"
+			],
+			"match": {
+				"date=*,timeZone=*": "Updated {formattedDate}"
+			}
+		}
+	],
+	"rubrics_validation_category_required": "Add at least one category.",
+	"rubrics_validation_exercise_max_required": "This assignment needs a positive maximum score in A+ before its rubric can be saved.",
+	"rubrics_validation_fix_errors": "Fix the highlighted fields before saving.",
+	"rubrics_validation_grade_scale_max": "Enter a grade maximum of at least 1.",
+	"rubrics_validation_grade_scale_step": "Enter a step from 1 to the grade maximum.",
+	"rubrics_validation_limit_bytes": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "The rubric is too large to store. Keep its encoded size at or below {formattedMax} byte.",
+				"maxPlural=other": "The rubric is too large to store. Keep its encoded size at or below {formattedMax} bytes."
+			}
+		}
+	],
+	"rubrics_validation_limit_categories": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Use at most {formattedMax} category.",
+				"maxPlural=other": "Use at most {formattedMax} categories."
+			}
+		}
+	],
+	"rubrics_validation_limit_columns": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Use at most {formattedMax} achievement-level column.",
+				"maxPlural=other": "Use at most {formattedMax} achievement-level columns."
+			}
+		}
+	],
+	"rubrics_validation_limit_ids": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Rubric identifiers must be at most {formattedMax} character.",
+				"maxPlural=other": "Rubric identifiers must be at most {formattedMax} characters."
+			}
+		}
+	],
+	"rubrics_validation_limit_languages": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Use at most {formattedMax} language variant in each translated field.",
+				"maxPlural=other": "Use at most {formattedMax} language variants in each translated field."
+			}
+		}
+	],
+	"rubrics_validation_limit_levels": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Use at most {formattedMax} achievement level in total.",
+				"maxPlural=other": "Use at most {formattedMax} achievement levels in total."
+			}
+		}
+	],
+	"rubrics_validation_limit_phrases": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Use at most {formattedMax} feedback phrase in total.",
+				"maxPlural=other": "Use at most {formattedMax} feedback phrases in total."
+			}
+		}
+	],
+	"rubrics_validation_limit_text": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Keep the rubric's text at or below {formattedMax} character in total.",
+				"maxPlural=other": "Keep the rubric's text at or below {formattedMax} characters in total."
+			}
+		}
+	],
+	"rubrics_validation_limit_value": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Keep each translated value at or below {formattedMax} character.",
+				"maxPlural=other": "Keep each translated value at or below {formattedMax} characters."
+			}
+		}
+	],
+	"rubrics_validation_localized_required": "Enter a value in at least one language.",
+	"rubrics_validation_matrix_shape": "Each criterion needs exactly one level for every column.",
+	"rubrics_validation_max_points": [
+		{
+			"declarations": ["input max", "local formattedMax = max: number"],
+			"match": {
+				"max=*": "Enter max points between 1 and {formattedMax}."
+			}
+		}
+	],
+	"rubrics_validation_output_max": [
+		{
+			"declarations": ["input max", "local formattedMax = max: number"],
+			"match": {
+				"max=*": "Enter an output maximum between 1 and {formattedMax}."
+			}
+		}
+	],
+	"rubrics_validation_phrase_points": [
+		{
+			"declarations": ["input max", "local formattedMax = max: number"],
+			"match": {
+				"max=*": "Enter points between -{formattedMax} and {formattedMax}."
+			}
+		}
+	],
+	"rubrics_validation_title_required": "Enter a rubric title.",
+	"rubrics_validation_title_too_long": [
+		{
+			"declarations": [
+				"input max",
+				"local maxPlural = max: plural",
+				"local formattedMax = max: number"
+			],
+			"selectors": ["maxPlural"],
+			"match": {
+				"maxPlural=one": "Keep the rubric title at or below {formattedMax} character.",
+				"maxPlural=other": "Keep the rubric title at or below {formattedMax} characters."
+			}
+		}
+	],
+	"rubrics_view": "View",
+	"settings_account": "Account",
+	"settings_add_course": "Add course",
+	"settings_add_course_intro": "Choose an A+ course to add to Hanami.",
+	"settings_appearance": "Appearance",
+	"settings_appearance_hint": "Choose how Hanami and submitted code look.",
+	"settings_back": "Back",
+	"settings_code_color_scheme": "Code color scheme",
+	"settings_code_dark_theme": "Dark theme",
+	"settings_code_editor": "Code editor",
+	"settings_code_light_theme": "Light theme",
+	"settings_code_theme_preview": "{theme} preview",
+	"settings_collapse_template_blocks": "Collapse template blocks",
+	"settings_collapse_template_blocks_hint": "Show the first and last line of unchanged starter-code blocks by default.",
+	"settings_combobox_no_matches": "No matching options.",
+	"settings_comment_rail": "Show comments in a side rail",
+	"settings_comment_rail_hint": "On large screens, code scrolling keeps the comment rail aligned.",
+	"settings_conflict_body": "Someone else saved the settings first. Hanami loaded the latest version.",
+	"settings_conflict_title": "Settings changed elsewhere",
+	"settings_course_config_url_invalid": "Enter a complete HTTP or HTTPS URL.",
+	"settings_course_config_url_label": "Course configuration URL",
+	"settings_course_title": "Course settings",
+	"settings_default_language_hint": "Rubric phrases and composed feedback use this language by default.",
+	"settings_default_language_label": "Default language",
+	"settings_deletion_action": "Delete course",
+	"settings_deletion_confirm_body": "Delete {course} and all of its Hanami data? This cannot be undone.",
+	"settings_deletion_confirm_title": "Delete course?",
+	"settings_deletion_intro": "Remove this course and its Hanami data permanently.",
+	"settings_deletion_title": "Delete course",
+	"settings_feedback_tags_label": "Feedback ownership tags",
+	"settings_general_intro": "Set the course name, languages, and front-page visibility.",
+	"settings_general_title": "General",
+	"settings_grader_languages_input": "Add language for {name}",
+	"settings_grader_tags_input": "Add tag claim for {name}",
+	"settings_graders_add": "Add",
+	"settings_graders_add_failed": "Could not add that grader.",
+	"settings_graders_add_label": "Add grader by email",
+	"settings_graders_add_placeholder": "name@aalto.fi",
+	"settings_graders_email_invalid": "Enter a valid email address.",
+	"settings_graders_empty": "No graders have been added yet.",
+	"settings_graders_filter": "Filter graders",
+	"settings_graders_filter_empty": "No graders match this filter.",
+	"settings_graders_intro": "Teachers and assistants listed here receive submissions through auto-assignment. Hanami identifies each grader by their A+ user ID.",
+	"settings_graders_no_claims": "No languages or tags have been added yet",
+	"settings_graders_remove": "Remove {name}",
+	"settings_graders_title": "Graders",
+	"settings_grading_tags_label": "Grading claim tags",
+	"settings_highlight_languages_add": "Add a language",
+	"settings_highlight_languages_hint": "Only selected language grammars are loaded for this course. Leave empty to show every submitted text file as plain text.",
+	"settings_highlight_languages_label": "Syntax highlighting languages",
+	"settings_integration_intro": "Connect this course to its A+ configuration and sign-in flow.",
+	"settings_integration_title": "Integration",
+	"settings_languages_add": "Add language",
+	"settings_languages_add_custom": "Press Enter to add \"{language}\".",
+	"settings_languages_invalid": "Use between 2 and 20 lowercase letters.",
+	"settings_languages_label": "Course languages",
+	"settings_listed_hint": "When off, only staff can open the course. Students and visitors no longer see it in the listing.",
+	"settings_listed_label": "Show on the front page",
+	"settings_lti_configured": "Configured in A+. Hanami keeps the course launch URL in sync when A+ data is refreshed.",
+	"settings_lti_label": "A+ sign-in",
+	"settings_lti_not_configured": "Hanami is not configured as an LTI menu item for this course in A+.",
+	"settings_lti_setup_guide": "Open the LTI setup guide",
+	"settings_markdown_mode_hint": "Edit feedback comments as Markdown instead of using the formatting toolbar.",
+	"settings_name_label": "Display name",
+	"settings_name_required": "Enter a display name.",
+	"settings_new_course_copy": "Copy from…",
+	"settings_new_course_copy_complete": "Copied settings from {name}. All compatible tags and graders were included.",
+	"settings_new_course_copy_failed": "Could not load the selected course settings.",
+	"settings_new_course_copy_loading": "Loading source settings…",
+	"settings_new_course_copy_none": "Create empty",
+	"settings_new_course_copy_partial": [
+		{
+			"declarations": [
+				"input name",
+				"input tagCount",
+				"input graderCount",
+				"local tagCountPlural = tagCount: plural",
+				"local graderCountPlural = graderCount: plural",
+				"local formattedTagCount = tagCount: number",
+				"local formattedGraderCount = graderCount: number"
+			],
+			"selectors": ["tagCountPlural", "graderCountPlural"],
+			"match": {
+				"tagCountPlural=one,graderCountPlural=one": "Copied settings from {name}. {formattedTagCount} tag and {formattedGraderCount} grader were unavailable for this course.",
+				"tagCountPlural=one,graderCountPlural=other": "Copied settings from {name}. {formattedTagCount} tag and {formattedGraderCount} graders were unavailable for this course.",
+				"tagCountPlural=other,graderCountPlural=one": "Copied settings from {name}. {formattedTagCount} tags and {formattedGraderCount} grader were unavailable for this course.",
+				"tagCountPlural=other,graderCountPlural=other": "Copied settings from {name}. {formattedTagCount} tags and {formattedGraderCount} graders were unavailable for this course."
+			}
+		}
+	],
+	"settings_new_course_create": "Create",
+	"settings_new_course_create_named": "Create {name}",
+	"settings_new_course_draft_intro": "Review these settings, then add the course to Hanami.",
+	"settings_new_course_grader_id": "User {id}",
+	"settings_new_course_intro": "You teach these A+ courses, but they have not been added to Hanami.",
+	"settings_new_course_invalid": "Name, slug, and at least one language are required.",
+	"settings_new_course_name_required": "Enter a course name.",
+	"settings_new_course_slug_invalid": "Use up to 100 lowercase letters, numbers, and hyphens, starting with a letter.",
+	"settings_new_course_slug_required": "Enter a URL slug.",
+	"settings_new_course_slug_reserved": "This URL slug is reserved by Hanami.",
+	"settings_new_course_target_load_failed": "Could not load the selected course details.",
+	"settings_new_course_target_loading": "Loading course details…",
+	"settings_new_course_title": "New course",
+	"settings_pointer_selection_comments": "Create a comment after selecting code with the pointer",
+	"settings_pointer_selection_comments_hint": "Turn this off to keep the code selected until you press Enter or choose Create comment.",
+	"settings_refresh_completed": "Refresh completed",
+	"settings_refresh_failed": "Course refresh failed",
+	"settings_refresh_fetching_catalog": "Loading template catalog",
+	"settings_refresh_fetching_course": "Loading course details",
+	"settings_refresh_fetching_tags": "Loading tags",
+	"settings_refresh_interrupted": "Course refresh was interrupted",
+	"settings_refresh_queued": "Refresh queued",
+	"settings_remove_grader_value": "Remove {value} from {name}",
+	"settings_remove_value": "Remove {value}",
+	"settings_review_layout": "Review layout",
+	"settings_save_before_delete": "Save or discard your changes before deleting the course.",
+	"settings_save_before_refresh": "Save or discard your changes before refreshing tags.",
+	"settings_save_before_template_refresh": "Save or discard your changes before refreshing the template catalog.",
+	"settings_save_before_transfer": "Save or discard your changes before opening the CSV transfer.",
+	"settings_sections_navigation": "Course settings sections",
+	"settings_sign_out_failed": "Hanami could not sign you out. Check your connection and try again.",
+	"settings_sign_out_failed_title": "Sign-out failed",
+	"settings_sign_out_incomplete": "This browser is signed out, but Hanami could not revoke the server session. It will expire automatically.",
+	"settings_sign_out_incomplete_title": "Server session not revoked",
+	"settings_signed_in_as": "Signed in as {name}",
+	"settings_slug_label": "URL slug",
+	"settings_staff_add_language": "Add language",
+	"settings_staff_add_tag": "Add tag",
+	"settings_staff_empty": "Assistants appear here after opening this course in Hanami for the first time.",
+	"settings_staff_intro": "Auto-assignment uses each assistant's grading languages. A student with an A+ language tag goes to an assistant who grades in that language.",
+	"settings_staff_languages_label": "Languages",
+	"settings_staff_last_seen": "Last seen {date}",
+	"settings_staff_never_seen": "Has not opened the course yet",
+	"settings_staff_remove_value": "Remove {value}",
+	"settings_staff_tags_intro": "A tag claim takes priority over language matching. A student always goes to the assistant who claimed one of their A+ tags.",
+	"settings_staff_title": "Grading team",
+	"settings_tag_claims_remove_confirm": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural",
+				"local formattedCount = count: number"
+			],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Hiding this tag also removes {formattedCount} grader claim. Continue?",
+				"countPlural=other": "Hiding this tag also removes {formattedCount} grader claims. Continue?"
+			}
+		}
+	],
+	"settings_tag_disable": "Hide {name} from assistants",
+	"settings_tag_enable": "Show {name} to assistants",
+	"settings_tags_empty": "No A+ tags are snapshotted yet. Refresh after tagging students in A+.",
+	"settings_tags_enabled_count": [
+		{
+			"declarations": [
+				"input enabled",
+				"input total",
+				"local formattedEnabled = enabled: number",
+				"local formattedTotal = total: number"
+			],
+			"match": {
+				"enabled=*,total=*": "{formattedEnabled} of {formattedTotal} enabled"
+			}
+		}
+	],
+	"settings_tags_intro": "Assistants only see the tags you enable here. Teachers always see the full A+ snapshot.",
+	"settings_tags_refresh": "Refresh from A+",
+	"settings_tags_search": "Search tags",
+	"settings_tags_title": "Tag visibility",
+	"settings_template_exclusions_invalid": "Use up to 64 directory names without slashes.",
+	"settings_template_exclusions_label": "Excluded path segments",
+	"settings_template_extensions_automatic": "Choose extensions from the course programming languages",
+	"settings_template_extensions_automatic_hint": "Turn this off to choose the source file extensions yourself.",
+	"settings_template_extensions_invalid": "Use up to 64 lowercase extensions without leading dots.",
+	"settings_template_extensions_label": "Source file extensions",
+	"settings_template_refresh_needs_url": "Add a course configuration URL before refreshing the template catalog.",
+	"settings_templates_counts": [
+		{
+			"declarations": [
+				"input discovered",
+				"input cached",
+				"input failed",
+				"local formattedDiscovered = discovered: number",
+				"local formattedCached = cached: number",
+				"local formattedFailed = failed: number"
+			],
+			"match": {
+				"discovered=*,cached=*,failed=*": "Discovered: {formattedDiscovered}, cached: {formattedCached}, failed: {formattedFailed}"
+			}
+		}
+	],
+	"settings_templates_error_course": "The course configuration belongs to another course.",
+	"settings_templates_error_descriptor": "A template module has invalid configuration.",
+	"settings_templates_error_download": "One or more template modules could not be downloaded.",
+	"settings_templates_error_duplicate": "The course configuration contains duplicate module names.",
+	"settings_templates_error_fetch": "The course configuration could not be downloaded.",
+	"settings_templates_error_generic": "The template catalog could not be refreshed.",
+	"settings_templates_error_unknown_module": "An assignment refers to an unknown template module.",
+	"settings_templates_error_url": "A template module has an invalid download address.",
+	"settings_templates_intro": "Hanami downloads starter code from the course modules and marks unchanged lines during code review.",
+	"settings_templates_last_checked": [
+		{
+			"declarations": [
+				"input date",
+				"input timeZone",
+				"local formattedDate = date: datetime dateStyle=medium timeStyle=short timeZone=$timeZone"
+			],
+			"match": {
+				"date=*,timeZone=*": "Last successful check: {formattedDate}"
+			}
+		}
+	],
+	"settings_templates_none_detected": "No source file extensions have been detected yet.",
+	"settings_templates_refresh": "Refresh catalog",
+	"settings_templates_state_error": "Error",
+	"settings_templates_state_ready": "Ready",
+	"settings_templates_state_stale": "Refresh needed",
+	"settings_templates_state_unconfigured": "Not configured",
+	"settings_templates_status": "Catalog status: {state}",
+	"settings_templates_title": "Code templates",
+	"settings_theme": "Theme",
+	"settings_theme_dark": "Dark",
+	"settings_theme_light": "Light",
+	"settings_theme_system": "System",
+	"settings_title": "Settings",
+	"settings_transfer_apply_to_form": "Use code version",
+	"settings_transfer_csv": "Graders CSV",
+	"settings_transfer_csv_load_failed": "Could not load the current grader CSV.",
+	"settings_transfer_csv_title": "Import or export graders",
+	"settings_transfer_download": "Export file",
+	"settings_transfer_id_immutable": "Course id cannot be changed.",
+	"settings_transfer_invalid_csv": "CSV must start with email;languages;feedbackTags;gradingTags.",
+	"settings_transfer_invalid_json": "Invalid course settings JSON.",
+	"settings_transfer_json": "JSON",
+	"settings_transfer_json_title": "Import or export all settings",
+	"settings_transfer_reload_from_form": "Use form version",
+	"settings_transfer_replace": "Replace",
+	"settings_transfer_restore": "Restore",
+	"settings_transfer_slug_immutable": "URL slug cannot be changed.",
+	"settings_transfer_sync_conflict": "The form changed while the code contained errors. Choose which version to keep.",
+	"settings_transfer_unavailable_tags": "The configuration contains tags that are not available for this course.",
+	"settings_transfer_unsupported_highlight_language": "The settings contain a language that syntax highlighting does not support.",
+	"settings_transfer_upload": "Import file",
+	"settings_transfer_valid": "Valid",
+	"settings_transfer_validating": "Checking…",
+	"settings_unsaved_navigation": "The course settings have unsaved changes. Leave without saving?",
+	"students_add_filter": "Add tag filter",
+	"students_clear": "Clear",
+	"students_delete_confirm_body": "\"{title}\" will be permanently deleted. You cannot undo this.",
+	"students_delete_confirm_title": "Delete document?",
+	"students_delete_document": "Delete document",
+	"students_delete_failed": "Could not delete document",
+	"students_documents_title": "Documents",
+	"students_filter_by_tag": "Filter students by tag",
+	"students_load_documents_failed": "Could not load documents.",
+	"students_load_more_documents": "Load more documents",
+	"students_loading_documents": "Loading documents…",
+	"students_new_document": "New document",
+	"students_new_document_for": "New document for {name}",
+	"students_new_document_hint": "Select a student and start a new document",
+	"students_no_documents": "No documents match this filter.",
+	"students_no_results": "No students found for \"{query}\"",
+	"students_open_in_aplus": "Open in A+",
+	"students_points_difficulty": "Difficulty {difficulty}",
+	"students_points_label": "Points",
+	"students_points_unavailable": "Points unavailable",
+	"students_search_failed": "Could not load students.",
+	"students_search_more_hint": "Search to find students outside the loaded list.",
+	"students_search_placeholder": "Search students",
+	"students_selected": "Selected",
+	"students_shared_badge": "Shared",
+	"students_shared_hint": "Visible to student",
+	"students_show_all": [
+		{
+			"declarations": [
+				"input total",
+				"local totalPlural = total: plural",
+				"local formattedTotal = total: number"
+			],
+			"selectors": ["totalPlural"],
+			"match": {
+				"totalPlural=one": "Show {formattedTotal} student",
+				"totalPlural=other": "Show all {formattedTotal} students"
+			}
+		}
+	],
+	"students_showing": [
+		{
+			"declarations": [
+				"input shown",
+				"input total",
+				"local totalPlural = total: plural",
+				"local formattedShown = shown: number",
+				"local formattedTotal = total: number"
+			],
+			"selectors": ["totalPlural"],
+			"match": {
+				"totalPlural=one": "Showing {formattedShown} of {formattedTotal} student",
+				"totalPlural=other": "Showing {formattedShown} of {formattedTotal} students"
+			}
+		}
+	],
+	"students_switch": "Switch student",
+	"students_switch_empty": "No students found",
+	"students_switch_loading": "Loading student…",
+	"students_table_comments": "Comments",
+	"students_table_last_modified": "Last modified",
+	"students_table_modified": "Modified",
+	"students_table_student": "Student",
+	"students_table_title": "Title",
+	"students_title": "Students",
+	"students_untitled": "Untitled",
+	"submission_tags_label": "Submission tags",
+	"submissions_column_actions": "Actions",
+	"submissions_column_points": "Points",
+	"submissions_column_status": "Status",
+	"submissions_column_submission": "Submission",
+	"submissions_grader_claim": "Grader: {name}",
+	"submissions_none": "No submission",
+	"submissions_open": "View submissions",
+	"submissions_open_review": "Open grading",
+	"submissions_rubric_max_unknown": "Rubric maximum unavailable",
+	"submissions_title": "Submissions",
+	"toast_close": "Close",
+	"toast_email_failed_title": "Sending failed",
+	"toast_email_sent_title": "Feedback sent",
+	"toast_save_failed_body": "Could not save your latest changes. Check your connection and try again.",
+	"toast_save_failed_title": "Save failed",
+	"token_checking": "Checking…",
+	"token_continue": "Continue",
+	"token_explanation": "Paste your personal A+ API access token from your A+ profile. Hanami uses it for each request and cannot access anything that your A+ account cannot.",
+	"token_get_from_aplus": "Get your API access token from your A+ profile",
+	"token_heading": "A+ API access token",
+	"token_input_label": "A+ API access token",
+	"token_lti_failed": "A+ sign-in did not complete. Paste your API access token to continue.",
+	"token_placeholder": "API access token",
+	"token_rejected": "A+ rejected the API access token. Check it and try again.",
+	"token_unavailable": "Sign-in is temporarily unavailable. Try again shortly.",
+	"tree_settings_active": "Custom tree settings active",
+	"tree_settings_button": "Tree display options",
+	"tree_settings_collapse_all": "Collapse all",
+	"tree_settings_expand_all": "Expand all",
+	"tree_settings_filters": "Filters",
+	"tree_settings_hide_no_submissions": "Hide items without submissions",
+	"tree_settings_only_commented": "Only files with comments",
+	"tree_settings_only_in_document": "Only files in the document",
+	"tree_settings_reset": "Reset",
+	"tree_settings_sort": "Sort",
+	"tree_settings_sort_course": "Course order",
+	"tree_settings_sort_latest": "Latest submission",
+	"tree_settings_sort_name": "Name (A-Z)",
+	"tree_settings_view": "View",
+	"tree_settings_view_assignment": "Assignment",
+	"tree_settings_view_module": "Module"
+}

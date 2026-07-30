@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Patterns/Overlays" tags={['pattern']} />
+
+# Overlays
+
+Choose an overlay based on how the user interacts with it.
+
+## Dialog
+
+Use a dialog for a decision or task that blocks the rest of the page. AppDialog handles focus, closing, its accessible name, and focus restoration.
+
+<a href="/?path=/story/components-app-dialog--open" target="_top">
+	Open the dialog canvas
+</a>
+
+## Drawer
+
+Use a drawer for tools or context that should stay available beside the main workspace.
+
+<a href="/?path=/story/components-app-drawer--left" target="_top">
+	Open the drawer canvas
+</a>
+
+## Menu
+
+Use a menu for a short list of actions attached to one trigger. Use the destructive style for actions such as Delete.
+
+<a href="/?path=/story/components-app-menu--open" target="_top">
+	Open the menu canvas
+</a>
+
+Show validation and operation errors inside the open overlay. Use the shared confirmation dialog before a destructive action changes saved data.

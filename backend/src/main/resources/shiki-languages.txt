@@ -1,0 +1,235 @@
+abap	abap
+actionscript-3	actionscript-3	as
+ada	ada
+angular-html	angular-html
+angular-ts	angular-ts
+apache	apache	conf	envvars	htaccess	htgroups	htpasswd
+apex	apex	cls	trigger
+apl	apl	apla	aplc	aplf	apli	apln	aplo	dyalog	dyapp	mipage
+applescript	applescript	scpt
+ara	ara
+asciidoc	asciidoc	adoc	ad	asc
+asm	asm	nasm	yasm	inc	s
+astro	astro
+awk	awk
+ballerina	ballerina	bal
+bat	bat	batch
+beancount	beancount
+berry	berry	be
+bibtex	bibtex
+bicep	bicep	bicepparam
+bird2	bird2	bird	conf	bird3
+blade	blade
+bsl	bsl	1c	os
+c	c	h
+c3	c3	c3i	c3t
+cadence	cadence	cdc
+cairo	cairo
+clarity	clarity
+clojure	clojure	clj
+cmake	cmake
+cobol	cobol	ccp	scbl	cbl	cblsrce	cblcpy	lks	pdv	cpy	copybook	cobcopy	fd	sel	scb	cob	dds	def	src	ss	wks	bib	pco
+codeowners	codeowners
+codeql	codeql	ql	qll
+coffee	coffee	coffeescript
+common-lisp	common-lisp	lisp	lsp	l	cl	asd	asdf
+coq	coq	v
+cpp	cpp	c++	cc	cp	cxx	hh	hpp	hxx	h++	ipp	inl	tcc
+crystal	crystal	cr
+csharp	csharp	c#	cs
+css	css
+csv	csv
+cue	cue
+cypher	cypher	cql	cyp
+d	d	di	dpp
+dart	dart
+dax	dax
+desktop	desktop
+diff	diff
+docker	docker	dockerfile
+dotenv	dotenv
+dream-maker	dream-maker	dm	dme
+edge	edge
+elixir	elixir	ex	exs
+elm	elm
+emacs-lisp	emacs-lisp	elisp	el	elc	eld	spacemacs	emacs	abbrev_defs	cask	eask	easkfile	gnus	viper
+erb	erb	rhtml
+erlang	erlang	erl	escript	hrl	xrl	yrl
+fennel	fennel
+fish	fish
+fluent	fluent	ftl
+fortran-fixed-form	f	for	f77
+fortran-free-form	f90	f95	f03	f08	f18	fpp	pf
+fsharp	fsharp	f#	fs
+gdresource	gdresource	tscn	tres
+gdscript	gdscript	gd
+gdshader	gdshader
+genie	genie	gs
+gherkin	gherkin	feature
+git-commit	git-commit
+git-rebase	git-rebase
+gleam	gleam
+glimmer-js	glimmer-js	gjs
+glimmer-ts	glimmer-ts	gts
+glsl	glsl	vs	fs	gs	vsh	fsh	gsh	vshader	fshader	gshader	vert	frag	geom
+gn	gn
+gnuplot	gnuplot	gp	plt	plot
+go	go
+graphql	graphql	gql	graphqls	graphcool
+groovy	groovy
+hack	hack	hh	php
+haml	haml
+handlebars	handlebars	hbs
+haskell	haskell	hs	hs-boot	hsig
+haxe	haxe	hx	dump
+hcl	hcl
+hjson	hjson
+hlsl	hlsl
+html	html
+html-derivative	html-derivative
+http	http	rest
+hurl	hurl
+hxml	hxml
+hy	hy
+imba	imba	imba2
+ini	ini	properties
+java	java
+javascript	javascript	js	cjs	mjs
+jinja	jinja
+jison	jison
+json	json
+json5	json5
+jsonc	jsonc
+jsonl	jsonl
+jsonnet	jsonnet
+jssm	jssm	fsl	jssm_state
+jsx	jsx
+julia	julia	jl
+just	just	justfile
+kdl	kdl
+kotlin	kotlin	kt	kts
+kusto	kusto	kql	csl
+latex	latex
+lean	lean	lean4
+less	less
+liquid	liquid
+llvm	llvm
+log	log
+logo	logo
+lua	lua
+luau	luau
+make	make	makefile
+markdown	markdown	md
+marko	marko
+matlab	matlab	m
+mdc	mdc
+mdx	mdx
+mermaid	mermaid	mmd
+mipsasm	mipsasm	mips	s	spim	asm
+mojo	mojo
+moonbit	moonbit	mbt	mbti
+move	move
+narrat	narrat	nar
+nextflow	nextflow	nf
+nextflow-groovy	nextflow-groovy
+nginx	nginx	conf	ngx	fastcgi_params	scgi_params	uwsgi_params
+nim	nim
+nix	nix
+nushell	nushell	nu
+objective-c	objective-c	objc	m
+objective-cpp	objective-cpp	mm
+ocaml	ocaml	ml	mli
+odin	odin
+openscad	openscad	scad
+pascal	pascal	pas	p	pp	dfm	fmx	dpr	dpk	lfm	lpr	ppr
+perl	perl
+php	php
+pkl	pkl	pcf
+plsql	plsql	sql	ddl	dml	pkh	pks	pkb	pck	pls	plb
+po	po	pot	potx
+polar	polar
+postcss	postcss	pcss
+powerquery	powerquery	pq	pqm
+powershell	powershell	ps	ps1
+prisma	prisma
+prolog	prolog	pl	pro
+proto	proto	protobuf
+pug	pug	jade
+puppet	puppet	pp
+purescript	purescript	purs
+python	python	py
+qml	qml
+qmldir	qmldir
+qss	qss
+r	r	rprofile
+racket	racket
+raku	raku	perl6
+razor	razor	cshtml
+reg	reg
+regexp	regexp	regex	re
+rel	rel
+riscv	riscv	s	asm
+ron	ron
+rosmsg	rosmsg	msg	srv	action
+rst	rst
+ruby	ruby	rb
+rust	rust	rs
+sas	sas
+sass	sass
+scala	scala
+scheme	scheme	scm	ss	sch	rkt
+scss	scss
+sdbl	sdbl	1c-query	query
+shaderlab	shaderlab	shader
+shellscript	shellscript	bash	sh	shell	zsh
+shellsession	shellsession	console	sh-session
+smalltalk	smalltalk	st
+solidity	solidity	sol
+soy	soy
+sparql	sparql	rq	sq
+splunk	splunk	spl
+sql	sql
+ssh-config	ssh-config	ssh_config	sshd_config
+stata	stata	do	ado	mata
+stylus	stylus	styl
+surrealql	surrealql	surql
+svelte	svelte
+swift	swift
+system-verilog	system-verilog	v	vh	sv	svh
+systemd	systemd
+talonscript	talonscript	talon
+tasl	tasl
+tcl	tcl
+templ	templ
+terraform	terraform	tf	tfvars
+tex	tex
+toml	toml
+ts-tags	ts-tags	lit
+tsv	tsv	tab
+tsx	tsx
+turtle	turtle	ttl	acl
+twig	twig
+typescript	typescript	ts	cts	mts
+typespec	typespec	tsp
+typst	typst	typ
+v	v	vh	vsh
+vala	vala	vapi	gs
+vb	vb	cmd
+verilog	verilog	v	vh
+vhdl	vhdl	vhd	vho	vht
+viml	viml	vim	vimscript
+vue	vue
+vue-html	vue-html
+vue-vine	vue-vine
+vyper	vyper	vy
+wasm	wasm
+wenyan	wenyan
+wgsl	wgsl
+wikitext	wikitext	mediawiki	wiki
+wit	wit
+wolfram	wolfram	wl	m	wls	wlt	mt
+xml	xml
+xsl	xsl
+yaml	yaml	yml	rviz	reek	clang-format	yaml-tmlanguage	syntax	sublime-syntax
+zenscript	zenscript	zs
+zig	zig	zon

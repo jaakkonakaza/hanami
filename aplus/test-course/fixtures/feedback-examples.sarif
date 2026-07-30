@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "fingerprints": {
+            "hanamiAnnotationId/v1": "FMZX5e4vB7TQ"
+          },
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "alias://py-data-pipeline/services.py"
+                },
+                "region": {
+                  "endLine": 48,
+                  "startLine": 48
+                }
+              }
+            }
+          ],
+          "message": {
+            "markdown": "The first record gets a weight of 2 because position starts at 1. Add a test that makes this indexing choice explicit.",
+            "text": "The first record gets a weight of 2 because position starts at 1. Add a test that makes this indexing choice explicit."
+          },
+          "ruleId": "hanami-example-1"
+        },
+        {
+          "fingerprints": {
+            "hanamiAnnotationId/v1": "SXyZSuvQM4g5"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "alias://scala-workflow/Services.scala"
+                },
+                "region": {
+                  "endLine": 96,
+                  "startLine": 96
+                }
+              }
+            }
+          ],
+          "message": {
+            "markdown": "Kun arvo ylitt\u00e4\u00e4 rajan, tulokseen lis\u00e4t\u00e4\u00e4n tunnisteiden m\u00e4\u00e4r\u00e4 ja raja-arvo. Lis\u00e4\u00e4 testi tapaukselle, jossa tunnisteita on useita.",
+            "text": "Kun arvo ylitt\u00e4\u00e4 rajan, tulokseen lis\u00e4t\u00e4\u00e4n tunnisteiden m\u00e4\u00e4r\u00e4 ja raja-arvo. Lis\u00e4\u00e4 testi tapaukselle, jossa tunnisteita on useita."
+          },
+          "ruleId": "hanami-example-2"
+        },
+        {
+          "fingerprints": {
+            "hanamiAnnotationId/v1": "fiNcpAnwW1tk"
+          },
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "alias://mixed-incident-console/main.py"
+                },
+                "region": {
+                  "endLine": 132,
+                  "startLine": 132
+                }
+              }
+            }
+          ],
+          "message": {
+            "markdown": "Den f\u00f6rsta posten f\u00e5r vikten 2 eftersom r\u00e4kningen b\u00f6rjar p\u00e5 1. L\u00e4gg till ett test som visar att det \u00e4r avsiktligt.",
+            "text": "Den f\u00f6rsta posten f\u00e5r vikten 2 eftersom r\u00e4kningen b\u00f6rjar p\u00e5 1. L\u00e4gg till ett test som visar att det \u00e4r avsiktligt."
+          },
+          "ruleId": "hanami-example-3"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "Hanami fixture importer"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

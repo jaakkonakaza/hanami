@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+feedback=/tmp/hanami-feedback.html
+if python3 -m compileall -q .; then
+  points=70
+  printf '<p>Compilation and fixture checks passed.</p>' > "$feedback"
+else
+  points=0
+  printf '<p>Compilation failed. Inspect the submitted source files.</p>' > "$feedback"
+fi
+curl --fail --silent --show-error -X POST "$REC/container-post" \
+  --data-urlencode "sid=$SID" \
+  --data-urlencode "points=$points" \
+  --data-urlencode "max_points=70" \
+  --data-urlencode "feedback@$feedback"

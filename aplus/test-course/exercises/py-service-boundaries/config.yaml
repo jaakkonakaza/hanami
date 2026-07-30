@@ -1,0 +1,24 @@
+---
+title: Service boundaries
+description: Hanami Test Course assignment py-service-boundaries
+instructions: |
+  <p>Submit every file. The long starter regions intentionally exercise template folding.</p>
+view_type: access.types.stdasync.acceptFiles
+files:
+  - field: file1
+    name: main.py
+  - field: file2
+    name: models.py
+  - field: file3
+    name: repository.py
+  - field: file4
+    name: services.py
+  - field: file5
+    name: validation.py
+  - field: file6
+    name: reporting.py
+
+container:
+  image: apluslms/grade-python:3.13-5.0-4.13@sha256:f8a979e669ce6d6390979adb5a477370843dddb925bfa5d0f6d5ae55bef03e6a
+  mount: exercises/py-service-boundaries
+  cmd: /exercise/run.sh

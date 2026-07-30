@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:18@sha256:3a82e1f56c8f0f5616a11103ac3d47e632c3938698946a7ad26da0df1334744a
+    environment:
+      POSTGRES_USER: benchmark
+      POSTGRES_PASSWORD: benchmark-only-password-change-me
+      POSTGRES_DB: hanami_benchmark
+    ports:
+      - "127.0.0.1:${BENCHMARK_POSTGRES_PORT:-55433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U benchmark -d hanami_benchmark"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+    volumes:
+      - benchmark-postgres:/var/lib/postgresql
+
+volumes:
+  benchmark-postgres:

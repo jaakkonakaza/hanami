@@ -1,0 +1,12 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"useTabs": true,
+	"singleQuote": true,
+	"trailingComma": "none",
+	"printWidth": 100,
+	"svelte": true,
+	"sortTailwindcss": {
+		"stylesheet": "./src/app.css"
+	},
+	"ignorePatterns": ["static/**"]
+}

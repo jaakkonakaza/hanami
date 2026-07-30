@@ -1,0 +1,39 @@
+{$HANAMI_HOST} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	@public_api path /api/v1 /api/v1/*
+	handle @public_api {
+		reverse_proxy backend:8088
+	}
+
+	@assess path /assess /assess/*
+	handle @assess {
+		# All A+ traffic shares one client address, so this is a whole-instance bound.
+		# An A+ mass regrade generates about two requests per second. The env override
+		# exists for the edge smoke, which proves a burst is limited without 600 requests.
+		rate_limit {
+			zone assess {
+				key {remote_host}
+				events {$ADAPTER_EDGE_RATE_LIMIT_EVENTS:600}
+				window 1m
+			}
+		}
+		request_body {
+			max_size {$ADAPTER_EDGE_MAX_BODY_BYTES}
+		}
+		reverse_proxy adapter:8090
+	}
+
+	handle {
+		reverse_proxy frontend:3000 {
+			header_up Accept-Encoding identity
+		}
+	}
+}

@@ -1,0 +1,38 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as EditorStories from '../lib/editor/Editor.stories.svelte';
+import * as EmailStories from '../lib/emails/Feedback.stories.svelte';
+import * as AssessmentStories from '../lib/grading/AssessmentFeedback.stories.svelte';
+
+<Meta title="Patterns/Feedback channels" tags={['pattern']} />
+
+# Feedback channels
+
+Hanami has separate components for editable comments, email, incoming A+ results, and grading assessments sent to A+. They may reuse renderers internally, but each has its own public component.
+
+## Editable comments
+
+Review and grading comments use the rich-text editor. Use the Test Course fixture to scan every supported format at once. Open a focused story when debugging one format.
+
+<Canvas of={EditorStories.AllFormatting} />
+
+## Feedback email
+
+The email story renders FeedbackContent, the same body used for sent messages. Renderer tests and Mailpit check the serialized HTML and email-client CSS.
+
+<Canvas of={EmailStories.CompleteReview} />
+
+## Incoming A+ submission feedback
+
+A+ or an exercise grader produces this feedback, which Hanami shows during review. Hanami sends the separate grading assessment below back to A+.
+
+This component opens a modal, which would cover the guide. Open its canvas separately.
+
+<a href="/?path=/story/review-a-submission-feedback--feedback" target="_top">
+	Open the rendered A+ submission feedback
+</a>
+
+## Assessment sent to A+
+
+The grading assessment combines rubric categories, comments, code excerpts, and points. Hanami sends the result to A+ for the student.
+
+<Canvas of={AssessmentStories.CompleteAssessment} />

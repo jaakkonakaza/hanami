@@ -1,0 +1,5 @@
+_build/
+_static/
+.generation-sha256
+.assets-sha256
+__pycache__/

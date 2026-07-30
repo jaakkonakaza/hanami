@@ -1,0 +1,21 @@
+{
+	"eagerChunkBytes": 512000,
+	"routes": {
+		"/": 490000,
+		"/courses/new": 470000,
+		"/privacy": 470000,
+		"/[courseCode=courseCode]": 510000,
+		"/[courseCode=courseCode]/code-questions": 570000,
+		"/[courseCode=courseCode]/code-questions/new": 520000,
+		"/[courseCode=courseCode]/code-questions/[requestId]": 1010000,
+		"/[courseCode=courseCode]/feedbacks": 940000,
+		"/[courseCode=courseCode]/feedbacks/new": 1400000,
+		"/[courseCode=courseCode]/feedbacks/[documentId]": 590000,
+		"/[courseCode=courseCode]/grading": 560000,
+		"/[courseCode=courseCode]/grading/rubrics": 550000,
+		"/[courseCode=courseCode]/grading/rubrics/[exerciseId=id]": 705000,
+		"/[courseCode=courseCode]/grading/submissions": 580000,
+		"/[courseCode=courseCode]/grading/[exerciseId=id]": 1250000,
+		"/[courseCode=courseCode]/settings": 615000
+	}
+}

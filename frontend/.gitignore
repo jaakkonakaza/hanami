@@ -1,0 +1,35 @@
+node_modules
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+/.svelte-kit
+/build
+/reports
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Vitest browser mode failure screenshots and attachments
+__screenshots__
+.vitest-attachments
+
+# Paraglide
+src/lib/paraglide
+
+# Storybook
+*storybook.log
+storybook-static

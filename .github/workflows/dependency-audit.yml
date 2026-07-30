@@ -1,0 +1,95 @@
+name: Release audit
+
+on:
+  schedule:
+    - cron: "17 2 * * 1"
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: .bun-version
+      - run: bun ci
+      - run: bun audit
+
+  frontend-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build and test the frontend image without cached layers
+        run: scripts/smoke-frontend-container.sh --no-cache
+      - name: Test the production edge
+        run: scripts/smoke-caddy-edge.sh
+
+  docs:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: .bun-version
+      - run: bun ci
+      - run: bun audit
+
+  docs-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the documentation image without cached layers
+        run: docker build --no-cache --file docs/Dockerfile --tag hanami-docs-audit .
+
+  backend-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build and test the backend image without cached layers
+        run: scripts/smoke-backend-container.sh --no-cache
+
+  image-vulnerabilities:
+    runs-on: ubuntu-latest
+    env:
+      COMPOSE_PROJECT_NAME: hanami-audit
+      FRONTEND_SERVICE_SECRET: audit-only-frontend-service-secret
+      FRONTEND_SESSION_ENCRYPTION_KEY: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      POSTGRES_PASSWORD: audit-only-postgres-password
+      PRIVACY_CONTROLLER_CONTACT: privacy@audit.invalid
+      PRIVACY_CONTROLLER_NAME: Hanami release audit
+      SCANNER_IMAGE: aquasec/trivy:0.72.0@sha256:cffe3f5161a47a6823fbd23d985795b3ed72a4c806da4c4df16266c02accdd6f
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Jobs may run on different workers, so this job materializes its own
+      # complete production image set from the canonical Compose definition.
+      - name: Materialize every production runtime image
+        run: |
+          docker compose --profile edge build
+          docker compose --profile edge pull --ignore-buildable --policy always
+      # Deriving the list from Compose keeps application builds and pinned
+      # third-party runtimes under the same release gate as services evolve.
+      - name: Scan every production runtime image
+        shell: bash
+        run: |
+          set -euo pipefail
+          images="$(docker compose --profile edge config --images | sort -u)"
+          test -n "$images"
+          while IFS= read -r image; do
+            docker run --rm \
+              --volume /var/run/docker.sock:/var/run/docker.sock \
+              --volume hanami-trivy-cache:/root/.cache/trivy \
+              "$SCANNER_IMAGE" image \
+              --scanners vuln \
+              --severity HIGH,CRITICAL \
+              --exit-code 1 \
+              "$image"
+          done <<< "$images"

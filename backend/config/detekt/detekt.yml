@@ -1,0 +1,104 @@
+complexity:
+  ComplexCondition:
+    active: true
+    allowedConditions: 5
+  CognitiveComplexMethod:
+    active: true
+    excludes: ['**/test/**', '**/integrationTest/**', '**/testFixtures/**']
+    allowedComplexity: 35
+  CyclomaticComplexMethod:
+    active: true
+    excludes: ['**/test/**', '**/integrationTest/**', '**/testFixtures/**']
+    allowedComplexity: 30
+  LargeClass:
+    active: true
+    excludes: ['**/test/**', '**/integrationTest/**', '**/testFixtures/**']
+    allowedLines: 400
+  LongParameterList:
+    active: true
+    excludes: ['**/test/**', '**/integrationTest/**', '**/testFixtures/**']
+    allowedFunctionParameters: 6
+    allowedConstructorParameters: 8
+    ignoreDefaultParameters: false
+  LongMethod:
+    active: true
+    excludes: ['**/test/**', '**/integrationTest/**', '**/testFixtures/**']
+    allowedLines: 170
+  TooManyFunctions:
+    active: true
+    excludes: ['**/test/**', '**/integrationTest/**', '**/testFixtures/**']
+    allowedFunctionsPerFile: 25
+    allowedFunctionsPerClass: 25
+    allowedFunctionsPerInterface: 25
+    allowedFunctionsPerObject: 25
+    allowedFunctionsPerEnum: 25
+
+comments:
+  DeprecatedBlockTag:
+    active: true
+  EndOfSentenceFormat:
+    active: true
+  KDocReferencesNonPublicProperty:
+    active: true
+  OutdatedDocumentation:
+    active: true
+    exhaustive: false
+  UndocumentedPublicClass:
+    active: true
+    includes:
+      - '**/auth/FrontendSessionService.kt'
+      - '**/auth/SessionService.kt'
+      - '**/courses/CourseService.kt'
+      - '**/courses/CourseSettingsService.kt'
+      - '**/feedback/FeedbackService.kt'
+      - '**/grading/GradingService.kt'
+      - '**/manualgrading/ManualGradingService.kt'
+      - '**/manualgrading/ManualGradingAdminService.kt'
+      - '**/preferences/PreferencesService.kt'
+      - '**/submissions/SubmissionContentService.kt'
+    searchInNestedClass: false
+    searchInInnerClass: false
+    searchInInnerObject: false
+    searchInInnerInterface: false
+    ignoreDefaultCompanionObject: true
+  UndocumentedPublicFunction:
+    active: true
+    includes:
+      - '**/auth/IdentitySource.kt'
+      - '**/courses/CourseSource.kt'
+      - '**/grading/GradePublisher.kt'
+      - '**/submissions/SubmissionSource.kt'
+
+exceptions:
+  TooGenericExceptionCaught:
+    active: true
+    excludes: ['**/test/**', '**/integrationTest/**', '**/testFixtures/**']
+
+naming:
+  FunctionNaming:
+    active: true
+    excludes: ['**/test/**', '**/integrationTest/**', '**/testFixtures/**']
+  InvalidPackageDeclaration:
+    active: true
+    rootPackage: 'fi.aalto.cs.hanami'
+  MatchingDeclarationName:
+    active: false
+
+coroutines:
+  InjectDispatcher:
+    active: true
+    excludes: ['**/test/**', '**/integrationTest/**', '**/testFixtures/**']
+
+style:
+  LoopWithTooManyJumpStatements:
+    active: false
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    active: false
+  ReturnCount:
+    active: false
+  ThrowsCount:
+    active: false
+  WildcardImport:
+    active: false

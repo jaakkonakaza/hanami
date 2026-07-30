@@ -1,0 +1,173 @@
+name: CI
+
+# Branch pushes are covered by their pull_request runs; unrestricted `push`
+# would double-run every PR commit.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  repository:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check committed diff
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BASE_SHA^{commit}"; then
+            git diff --check "$BASE_SHA...$HEAD_SHA"
+          else
+            git show --check --format= "$HEAD_SHA"
+          fi
+
+  frontend:
+    name: Frontend (${{ matrix.gate }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [quality, tests, builds]
+    # The Playwright image ships Chromium and its system libraries, so the
+    # browser-mode vitest tests run without any apt/playwright install step.
+    container:
+      image: mcr.microsoft.com/playwright:v1.61.1-noble@sha256:5b8f294aff9041b7191c34a4bab3ac270157a28774d4b0660e9743297b697e48
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      FRONTEND_SERVICE_SECRET: ci-frontend-service-secret-12345
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # setup-bun's installer needs unzip, which the Playwright image omits.
+      - run: apt-get update -qq && apt-get install -y -qq python3 unzip
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: .bun-version
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('frontend/bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      # bun ci == bun install --frozen-lockfile: fail if bun.lock is out of sync.
+      - run: bun ci
+      - if: matrix.gate == 'tests'
+        run: bun pm cache rm
+      # Vite's transform/dep-optimization caches: node_modules/.vite for the
+      # build, plus one isolated cache per Vitest project so browser engines
+      # cannot invalidate one another.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: matrix.gate != 'tests'
+        with:
+          path: |
+            frontend/node_modules/.vite
+            frontend/node_modules/.cache/vite-*
+          key: vite-v3-${{ runner.os }}-${{ hashFiles('frontend/bun.lock') }}
+          restore-keys: vite-v3-${{ runner.os }}-
+      - run: ../scripts/ci.sh frontend "${{ matrix.gate }}"
+      - name: Upload browser test diagnostics
+        if: failure() && matrix.gate == 'tests'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: frontend-browser-diagnostics-${{ matrix.gate }}
+          path: |
+            frontend/.vitest-attachments
+            frontend/**/__screenshots__
+          if-no-files-found: ignore
+          retention-days: 14
+
+  frontend-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Smoke-test edge behavior
+        run: scripts/smoke-caddy-edge.sh
+      - name: Validate immutable image and action references
+        run: python3 scripts/check-image-pins.py
+      - name: Validate runtime configuration and fixture credential boundaries
+        run: python3 scripts/check-runtime-boundaries.py
+      - name: Test frontend container lifecycle
+        run: scripts/smoke-frontend-container.sh
+
+  docs:
+    runs-on: ubuntu-latest
+    env:
+      DOCS_URL: https://docs.example.test
+    defaults:
+      run:
+        working-directory: docs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: .bun-version
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('docs/bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun ci
+      - run: ../scripts/ci.sh docs
+
+  adapter:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: adapter
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@03ad4de0992f5dab5e18fcb136590ce7c4a0ac95 # v5.6.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+      - name: Run adapter CI gate
+        run: ../scripts/ci.sh adapter
+
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18@sha256:3a82e1f56c8f0f5616a11103ac3d47e632c3938698946a7ad26da0df1334744a
+        env:
+          POSTGRES_USER: integration
+          POSTGRES_PASSWORD: integration-only-password
+          POSTGRES_DB: hanami_integration
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U integration -d hanami_integration"
+          --health-interval 1s
+          --health-timeout 3s
+          --health-retries 30
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@03ad4de0992f5dab5e18fcb136590ce7c4a0ac95 # v5.6.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+      - name: Run backend CI gate
+        run: ../scripts/ci.sh backend
+        env:
+          POSTGRES_URL: jdbc:postgresql://127.0.0.1:5432/hanami_integration
+          POSTGRES_USER: integration
+          POSTGRES_PASSWORD: integration-only-password
+          POSTGRES_POOL_SIZE: 8
+      - name: Upload backend API reference
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: backend-kdoc
+          path: backend/build/documentation/kdoc
+          if-no-files-found: error
+          retention-days: 14

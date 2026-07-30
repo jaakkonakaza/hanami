@@ -1,0 +1,218 @@
+name: hanami
+
+services:
+  db:
+    image: postgres:18@sha256:3a82e1f56c8f0f5616a11103ac3d47e632c3938698946a7ad26da0df1334744a
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hanami}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set a strong POSTGRES_PASSWORD in .env (see .env.example)}
+      POSTGRES_DB: ${POSTGRES_DB:-hanami}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks:
+      - database
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hanami} -d ${POSTGRES_DB:-hanami}"]
+      interval: ${POSTGRES_HEALTHCHECK_INTERVAL:-10s}
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      PORT: 8088
+      POSTGRES_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-hanami}
+      POSTGRES_USER: ${POSTGRES_USER:-hanami}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set a strong POSTGRES_PASSWORD in .env (see .env.example)}
+      POSTGRES_POOL_SIZE: ${POSTGRES_POOL_SIZE:-10}
+      ALLOW_PRIVATE_COURSE_CONFIG_URL: ${ALLOW_PRIVATE_COURSE_CONFIG_URL:-}
+      ALLOW_PUBLISHED_DEV_SECRETS: ${ALLOW_PUBLISHED_DEV_SECRETS:-}
+      CODE_QUESTION_COURSE_FILE_BYTES: ${CODE_QUESTION_COURSE_FILE_BYTES:-5368709120}
+      # The single A+ instance this deployment talks to. Requests use the
+      # calling user's encrypted server-side session token.
+      APLUS_BASE_URL: ${APLUS_BASE_URL:-https://plus.cs.aalto.fi/api/v2/}
+      APLUS_URL: ${APLUS_URL:-}
+      FRONTEND_SESSION_ENCRYPTION_KEY: ${FRONTEND_SESSION_ENCRYPTION_KEY:?Set FRONTEND_SESSION_ENCRYPTION_KEY to a base64-encoded 32-byte key}
+      FRONTEND_SESSION_KEY_VERSION: ${FRONTEND_SESSION_KEY_VERSION:-v1}
+      FRONTEND_SESSION_PREVIOUS_ENCRYPTION_KEYS: ${FRONTEND_SESSION_PREVIOUS_ENCRYPTION_KEYS:-}
+      FRONTEND_SERVICE_SECRET: ${FRONTEND_SERVICE_SECRET:?Set FRONTEND_SERVICE_SECRET to at least 32 visible ASCII characters}
+      FRONTEND_SESSION_STUDENT_IDLE_DAYS: ${FRONTEND_SESSION_STUDENT_IDLE_DAYS:-7}
+      FRONTEND_SESSION_STUDENT_ABSOLUTE_DAYS: ${FRONTEND_SESSION_STUDENT_ABSOLUTE_DAYS:-90}
+      FRONTEND_SESSION_STAFF_IDLE_DAYS: ${FRONTEND_SESSION_STAFF_IDLE_DAYS:-1}
+      FRONTEND_SESSION_STAFF_ABSOLUTE_DAYS: ${FRONTEND_SESSION_STAFF_ABSOLUTE_DAYS:-30}
+      FRONTEND_SESSION_CREATION_ENABLED: ${FRONTEND_SESSION_CREATION_ENABLED:-true}
+      # Label of Hanami's per-course A+ LTI menu item. The backend discovers
+      # each course's launch URL from its A+ course navigation.
+      # Optional: leave both empty to disable deferred manual grading.
+      MANUAL_GRADING_ENCRYPTION_KEY: ${MANUAL_GRADING_ENCRYPTION_KEY:-}
+      MANUAL_GRADING_PREVIOUS_ENCRYPTION_KEYS: ${MANUAL_GRADING_PREVIOUS_ENCRYPTION_KEYS:-}
+      MANUAL_GRADING_CAPABILITY_LIFETIME_DAYS: ${MANUAL_GRADING_CAPABILITY_LIFETIME_DAYS:-}
+      MANUAL_GRADING_REGISTRATION_SECRET: ${MANUAL_GRADING_REGISTRATION_SECRET:-}
+      MANUAL_GRADING_CALLBACK_ORIGINS: ${MANUAL_GRADING_CALLBACK_ORIGINS:-}
+      MANUAL_GRADING_COMPLETED_RETENTION_DAYS: ${MANUAL_GRADING_COMPLETED_RETENTION_DAYS:-90}
+      # Feedback email delivery. Unset SMTP_HOST disables sending.
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-}
+      ALLOW_INSECURE_SMTP_AUTH: ${ALLOW_INSECURE_SMTP_AUTH:-}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8088}:8088"
+    networks:
+      - default
+      - database
+    healthcheck:
+      test:
+        ["CMD", "java", "-cp", "/app/app.jar", "fi.aalto.cs.hanami.app.HealthProbe"]
+      interval: ${BACKEND_HEALTHCHECK_INTERVAL:-10s}
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      BODY_SIZE_LIMIT: ${BODY_SIZE_LIMIT:-3145728}
+      BACKEND_URL: http://backend:8088
+      FRONTEND_SERVICE_SECRET: ${FRONTEND_SERVICE_SECRET:?Set FRONTEND_SERVICE_SECRET to at least 32 visible ASCII characters}
+      PRIVACY_CONTROLLER_NAME: ${PRIVACY_CONTROLLER_NAME:?Set PRIVACY_CONTROLLER_NAME to the legal name of the party responsible for personal data}
+      PRIVACY_CONTROLLER_CONTACT: ${PRIVACY_CONTROLLER_CONTACT:?Set PRIVACY_CONTROLLER_CONTACT to an email address or URL for data requests}
+      GITHUB_URL: ${GITHUB_URL:-https://github.com/jaakkonakaza/hanami}
+      DOCS_URL: ${DOCS_URL:-}
+      LICENSE_URL: ${LICENSE_URL:-}
+      HANAMI_VERSION: ${HANAMI_VERSION:-}
+      PUBLIC_TIME_ZONE: ${PUBLIC_TIME_ZONE:-Europe/Helsinki}
+      APLUS_URL: ${APLUS_URL:-}
+      # SvelteKit needs the public origin for CSRF and form handling.
+      ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000}
+      # Force the session cookie's Secure flag behind a TLS-terminating proxy
+      # that forwards plain HTTP (so ORIGIN/url.protocol reads as http).
+      COOKIE_SECURE: ${COOKIE_SECURE:-}
+      ALLOW_INSECURE_HTTP: ${ALLOW_INSECURE_HTTP:-}
+      PROTOCOL_HEADER: ${PROTOCOL_HEADER:-}
+      HOST_HEADER: ${HOST_HEADER:-}
+      ADDRESS_HEADER: ${ADDRESS_HEADER:-}
+      XFF_DEPTH: ${XFF_DEPTH:-1}
+      # A+ LTI 1.1 auto-login. Empty key/secret leaves manual token sign-in.
+      LTI_CONSUMER_KEY: ${LTI_CONSUMER_KEY:-}
+      LTI_CONSUMER_SECRET: ${LTI_CONSUMER_SECRET:-}
+      LTI_LAUNCH_URL: ${LTI_LAUNCH_URL:-}
+      LTI_ALLOW_WEAK_SECRET: ${LTI_ALLOW_WEAK_SECRET:-}
+    ports:
+      - "${FRONTEND_BIND:-127.0.0.1}:${FRONTEND_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "bun", "-e", "const r=await fetch('http://127.0.0.1:3000/health');if(!r.ok)process.exit(1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  caddy:
+    build:
+      context: ./deploy/caddy
+    profiles: ["edge"]
+    restart: unless-stopped
+    environment:
+      HANAMI_HOST: ${HANAMI_HOST:-}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-}
+      CADDY_HEALTH_URL: ${CADDY_HEALTH_URL:-https://127.0.0.1/health}
+      CADDY_HEALTH_HOST: ${CADDY_HEALTH_HOST:-}
+      ADAPTER_EDGE_MAX_BODY_BYTES: ${ADAPTER_EDGE_MAX_BODY_BYTES:-22020096}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        : "$${HANAMI_HOST:?set HANAMI_HOST to your public hostname}"
+        : "$${FRONTEND_ORIGIN:?set FRONTEND_ORIGIN to the public HTTPS origin}"
+        case "$${FRONTEND_ORIGIN}" in
+          https://?*) ;;
+          *) echo "edge deployments require an HTTPS FRONTEND_ORIGIN" >&2; exit 1 ;;
+        esac
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          wget --no-check-certificate -q -O /dev/null
+          --header "Host: $${CADDY_HEALTH_HOST:-$${HANAMI_HOST}}"
+          "$${CADDY_HEALTH_URL}"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+
+  docs:
+    build:
+      context: .
+      dockerfile: docs/Dockerfile
+      args:
+        DOCS_URL: ${DOCS_URL:-http://localhost:3001}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${DOCS_PORT:-3001}:80"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "--quiet", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # A+ reaches this exercise service through the edge route, which caps and rate
+  # limits it; it is never published directly. The JRE runtime image carries no
+  # HTTP client, so GET /health/live serves external probes rather than a
+  # Compose health check.
+  adapter:
+    build:
+      context: ./adapter
+    profiles: ["adapter"]
+    restart: unless-stopped
+    environment:
+      PORT: 8090
+      ADAPTER_BACKEND_URL: http://backend:8088
+      ADAPTER_MANUAL_GRADING_REGISTRATION_SECRET: ${MANUAL_GRADING_REGISTRATION_SECRET:-}
+      ADAPTER_APLUS_PUBLIC_KEY: ${ADAPTER_APLUS_PUBLIC_KEY:-}
+      ADAPTER_APLUS_ORIGINS: ${ADAPTER_APLUS_ORIGINS:-}
+      ADAPTER_APLUS_UID: ${ADAPTER_APLUS_UID:-}
+      ADAPTER_AUDIENCE: ${ADAPTER_AUDIENCE:-}
+      ADAPTER_MAX_ARCHIVE_BYTES: ${ADAPTER_MAX_ARCHIVE_BYTES:-}
+      ADAPTER_CAPABILITY_LIFETIME_DAYS: ${ADAPTER_CAPABILITY_LIFETIME_DAYS:-}
+    networks:
+      - default
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  caddy-data:
+  caddy-config:
+
+networks:
+  database:
+    internal: true

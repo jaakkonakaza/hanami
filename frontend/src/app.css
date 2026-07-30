@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import './code.css';
+@import './lib/editor/tiptap.css';
+@import '@fontsource/dm-mono/400.css';
+@import '@fontsource/dm-mono/500.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@skeletonlabs/skeleton';
+@import '@skeletonlabs/skeleton-svelte';
+@import '../hanami.css';
+
+@plugin '@tailwindcss/typography';
+
+/* Self-hosted because the Google Fonts / fontsource builds strip the OpenType
+   figure features (`zero`, `tnum`). The file is the unmodified variable woff2
+   from the SpaceGrotesk-2.0.0 release; license in space-grotesk-OFL.txt. */
+@font-face {
+	font-family: 'Space Grotesk';
+	font-style: normal;
+	font-weight: 300 700;
+	font-display: swap;
+	src: url('./fonts/space-grotesk-wght.woff2') format('woff2-variations');
+}
+
+@theme {
+	--font-mono: 'DM Mono', ui-monospace, monospace;
+	--font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+	--font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Attribute-driven dark mode: <html data-mode> is set from the theme cookie
+   (SSR) or resolved from the system preference (app.html inline script), so
+   both Tailwind dark: utilities and Skeleton's dark tokens follow the user's
+   choice on the settings page. */
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
+
+@utility preset-tonal {
+	background-color: var(--color-surface-200-800);
+	color: var(--color-surface-950-50);
+}
+
+/* Skeleton's btn/btn-icon hover effect is filter: brightness(125%) (75% in dark).
+   The tonal presets are light enough that the brightness clips them to pure white,
+   which reads as a flash. Buttons on these presets hover by stepping down the color
+   ramp instead; filled presets keep the stock brightness hover. */
+@media (hover: hover) {
+	@layer utilities {
+		:is(.btn, .btn-icon):not(:disabled):hover {
+			&:is(
+				.preset-tonal,
+				.preset-tonal-error,
+				.preset-tonal-warning,
+				.preset-tonal-success,
+				.preset-outlined-surface-300-700,
+				.preset-outlined-primary-500,
+				.preset-outlined-error-500,
+				.hover\:preset-tonal
+			) {
+				filter: none;
+			}
+			&.preset-tonal {
+				background-color: var(--color-surface-300-700);
+			}
+			&.preset-tonal-error {
+				background-color: var(--color-error-100-900);
+			}
+			&.preset-tonal-warning {
+				background-color: var(--color-warning-100-900);
+			}
+			&.preset-tonal-success {
+				background-color: var(--color-success-100-900);
+			}
+			&:is(
+				.preset-outlined-surface-300-700,
+				.preset-outlined-primary-500,
+				.preset-outlined-error-500
+			) {
+				background-color: var(--color-surface-100-900);
+			}
+		}
+	}
+}
+
+@layer base {
+	html[data-mode='light'] {
+		color-scheme: light;
+	}
+
+	html[data-mode='dark'] {
+		color-scheme: dark;
+	}
+
+	[data-mode='light'] [data-assessment-feedback] {
+		color-scheme: light !important;
+	}
+
+	[data-mode='dark'] [data-assessment-feedback] {
+		color-scheme: dark !important;
+	}
+
+	/* Skeleton's --typo-heading--font-family is not applied to plain heading elements. */
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-display);
+	}
+
+	/* Only the self-hosted Space Grotesk carries these OpenType features; the
+	   fontsource builds of DM Sans and DM Mono do not, so the declaration only
+	   takes effect where font-display applies. */
+	body {
+		font-variant-numeric: slashed-zero tabular-nums;
+	}
+
+	/* Keyboard focus ring; components with their own focus-visible
+	   treatment opt out via outline-none. The radius only reaches elements
+	   without a rounded-* utility (utilities beat base). */
+	:focus-visible {
+		outline: 2px solid var(--color-focus-ring);
+		outline-offset: 2px;
+		border-radius: 0.375rem;
+	}
+
+	/* iOS zooms focused editable controls whose computed text is below 16px. The read-only editor
+	   fallback is not editable, but it has to match so hydration does not resize it. */
+	@media (width < 40rem) {
+		input,
+		textarea,
+		select,
+		[contenteditable='true'],
+		.editor-fallback {
+			font-size: 16px !important;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}
+
+@layer components {
+	/* Native select chevrons sit inside the control; reserve the same end space
+	   anywhere a select uses the shared input treatment. */
+	select.input {
+		padding-inline-end: --spacing(10) !important;
+	}
+
+	@media (width < 40rem), (pointer: coarse) {
+		.btn-sm,
+		.touch-target {
+			min-width: 40px;
+			min-height: 40px;
+		}
+	}
+}

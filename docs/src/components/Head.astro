@@ -1,0 +1,9 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro';
+import spaceMonoRegular from '@fontsource/space-mono/files/space-mono-latin-400-normal.woff2?url';
+import spaceMonoBold from '@fontsource/space-mono/files/space-mono-latin-700-normal.woff2?url';
+---
+
+<Default><slot /></Default>
+<link rel="preload" href={spaceMonoRegular} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={spaceMonoBold} as="font" type="font/woff2" crossorigin />

@@ -1,0 +1,12 @@
+:8088 {
+	@catalog {
+		path /internal/frontend/courses/all
+		header X-Hanami-Frontend-Secret smoke-frontend-service-secret-1234
+		header X-Request-ID frontend-smoke-request
+	}
+
+	header @catalog Content-Type application/json
+	header @catalog X-Request-ID frontend-smoke-request
+	respond @catalog `{"aplusUrl":"https://plus.example.test","courses":[{"id":321,"slug":"bff-smoke","name":"BFF smoke course","languages":["en"],"ltiLoginUrl":null}],"nextCursor":null}` 200
+	respond 401
+}

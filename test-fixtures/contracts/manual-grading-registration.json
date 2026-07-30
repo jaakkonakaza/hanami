@@ -1,0 +1,14 @@
+{
+  "registrationKey": "live:1:100:501",
+  "courseId": 1,
+  "courseRevision": 7,
+  "exerciseId": 100,
+  "submissionId": 501,
+  "callbackUrl": "https://plus.example/api/v2/submissions/501/grader",
+  "capability": "capability-token",
+  "archiveSha256": "622839f3658b88db3414954dc2c994ea34299f54cd05b7521c493b468e8cd32b",
+  "filename": "signal-lost.zip",
+  "submitterIds": [12, 13],
+  "origin": "LIVE",
+  "expiresAtMillis": 1793001600000
+}

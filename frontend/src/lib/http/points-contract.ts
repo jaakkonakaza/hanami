@@ -1,0 +1,1 @@
+export const MAX_GRADING_POINTS = 100_000;

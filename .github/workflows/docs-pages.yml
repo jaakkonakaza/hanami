@@ -1,0 +1,68 @@
+name: Deploy docs
+
+# Publishes the documentation site to GitHub Pages. The deployed site mirrors
+# the docs container image: the Astro build plus the Dokka Kotlin reference at
+# /reference/kotlin and the public OpenAPI schema at
+# /reference/openapi/public-v1.json.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Queue deployments instead of cancelling one that is already releasing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DOCS_URL: https://jaakkonakaza.github.io/hanami
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@03ad4de0992f5dab5e18fcb136590ce7c4a0ac95 # v5.6.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+      - name: Build the Kotlin API reference
+        working-directory: backend
+        run: ./gradlew --no-daemon --build-cache dokkaGeneratePublicationHtml
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: .bun-version
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('docs/bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun ci
+        working-directory: docs
+      - name: Build and validate the documentation site
+        working-directory: docs
+        run: ../scripts/ci.sh docs
+      - name: Assemble the published site
+        run: |
+          cp -R backend/build/documentation/kdoc docs/dist/reference/kotlin
+          mkdir -p docs/dist/reference/openapi
+          cp backend/openapi/public-v1.json docs/dist/reference/openapi/public-v1.json
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: docs/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0

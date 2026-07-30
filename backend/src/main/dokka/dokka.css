@@ -1,0 +1,14 @@
+:root {
+    --dokka-logo-image-url: url('../images/hanami-header-dark.svg');
+    --dokka-logo-height: 28px;
+    --dokka-logo-width: 104px;
+}
+
+.library-name--link {
+    font-size: 0;
+}
+
+.library-name--link::before {
+    background-size: contain;
+    margin-right: 0;
+}

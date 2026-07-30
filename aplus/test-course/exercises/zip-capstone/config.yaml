@@ -1,0 +1,7 @@
+---
+title: Signal Lost capstone
+url: http://adapter:8090/assess
+view_type: access.types.stdasync.acceptFiles
+files:
+  - field: archive
+    name: signal-lost.zip

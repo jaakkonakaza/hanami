@@ -1,0 +1,52 @@
+const unavailable = (name: string) => async (): Promise<never> => {
+	throw new Error(
+		`Storybook remote "${name}" is not configured. Inject a deterministic service in the story harness.`
+	);
+};
+
+export const addCodeQuestionFiles = unavailable('addCodeQuestionFiles');
+export const autoAssignExercise = unavailable('autoAssignExercise');
+export const createCodeQuestion = unavailable('createCodeQuestion');
+export const createCourseConfiguration = unavailable('createCourseConfiguration');
+export const deleteCodeQuestion = unavailable('deleteCodeQuestion');
+export const deleteCodeQuestionFile = unavailable('deleteCodeQuestionFile');
+export const deleteCourseConfiguration = unavailable('deleteCourseConfiguration');
+export const deleteRubric = unavailable('deleteRubric');
+export const deleteStudentDocument = unavailable('deleteStudentDocument');
+export const duplicateRubric = unavailable('duplicateRubric');
+export const getCourseDraftContext = unavailable('getCourseDraftContext');
+export const getCourseSettings = unavailable('getCourseSettings');
+export const getGraderProfile = unavailable('getGraderProfile');
+export const getGradersCsv = unavailable('getGradersCsv');
+export const getStudentPoints = unavailable('getStudentPoints');
+export const getSubmissionFiles = unavailable('getSubmissionFiles');
+export const importGradersCsv = unavailable('importGradersCsv');
+export const loadAssignmentOverviewPage = unavailable('loadAssignmentOverviewPage');
+export const loadCodeQuestionFile = unavailable('loadCodeQuestionFile');
+export const loadCodeQuestionPage = unavailable('loadCodeQuestionPage');
+export const loadCourseCatalogPage = unavailable('loadCourseCatalogPage');
+export const loadDocumentPage = unavailable('loadDocumentPage');
+export const loadGradingQueue = unavailable('loadGradingQueue');
+export const loadGradingQueueEntry = unavailable('loadGradingQueueEntry');
+export const loadMySubmissionFiles = unavailable('loadMySubmissionFiles');
+export const loadStudent = unavailable('loadStudent');
+export const newestDocumentId = unavailable('newestDocumentId');
+export const newestReviewDocumentId = unavailable('newestReviewDocumentId');
+export const previewAssessment = unavailable('previewAssessment');
+export const previewFeedbackEmail = unavailable('previewFeedbackEmail');
+export const refreshCourseTags = unavailable('refreshCourseTags');
+export const refreshCourseTemplates = unavailable('refreshCourseTemplates');
+export const replaceCourseSettings = unavailable('replaceCourseSettings');
+export const resolveGraderProfile = unavailable('resolveGraderProfile');
+export const saveAssessment = unavailable('saveAssessment');
+export const saveAssignments = unavailable('saveAssignments');
+export const saveCourseSettings = unavailable('saveCourseSettings');
+export const saveRubric = unavailable('saveRubric');
+export const saveStudentDocument = unavailable('saveStudentDocument');
+export const saveUserPreferences = unavailable('saveUserPreferences');
+export const searchReviewStudents = unavailable('searchReviewStudents');
+export const searchStudents = unavailable('searchStudents');
+export const sendAssessment = unavailable('sendAssessment');
+export const sendFeedbackEmail = unavailable('sendFeedbackEmail');
+export const sendReadyPage = unavailable('sendReadyPage');
+export const updateCodeQuestion = unavailable('updateCodeQuestion');

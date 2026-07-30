@@ -1,0 +1,26 @@
+diff --git a/dist/compiler/compile-annotation.js b/dist/compiler/compile-annotation.js
+index 128dabfee0f18e4b07f898302fe90afed85bd3aa..9c7dd90a7355ed73798e60affc6ee9b42dde0366 100644
+--- a/dist/compiler/compile-annotation.js
++++ b/dist/compiler/compile-annotation.js
+@@ -70,6 +70,9 @@ function compileOptionLiteralOrVarRef(annotationName, optionName, value) {
+         if (annotationName === "relativetime" && optionName === "unit") {
+             return `/** @type {import("../registry.js").RelativeTimeFormatUnit} */ (${compileInputAccess(value.name)})`;
+         }
++        if (annotationName === "datetime" && optionName === "timeZone") {
++            return `/** @type {string} */ (${compileInputAccess(value.name)})`;
++        }
+         return compileInputAccess(value.name);
+     }
+     if (annotationName === "relativetime" &&
+@@ -77,6 +80,11 @@ function compileOptionLiteralOrVarRef(annotationName, optionName, value) {
+         isDollarVariableReference(value.value)) {
+         return `/** @type {import("../registry.js").RelativeTimeFormatUnit} */ (${compileInputAccess(value.value.slice(1))})`;
+     }
++    if (annotationName === "datetime" &&
++        optionName === "timeZone" &&
++        isDollarVariableReference(value.value)) {
++        return `/** @type {string} */ (${compileInputAccess(value.value.slice(1))})`;
++    }
+     if (shouldEmitNumberLiteral(annotationName, optionName, value.value)) {
+         return value.value;
+     }

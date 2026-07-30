@@ -1,0 +1,4 @@
+:3000 {
+	header Content-Type text/html
+	respond "frontend:{http.request.uri}"
+}
