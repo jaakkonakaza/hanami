@@ -1,10 +1,11 @@
 package fi.aalto.cs.hanami.aplus
 
-import fi.aalto.cs.hanami.courseconfig.CourseConfig
+import fi.aalto.cs.aplus.courseconfig.ConfigVersion
+import fi.aalto.cs.aplus.courseconfig.CourseConfig
+import fi.aalto.cs.hanami.courseconfig.CourseConfigLoader
 import fi.aalto.cs.hanami.courseconfig.TemplateConfigValidation
 import fi.aalto.cs.hanami.courseconfig.TemplateConfigValidationError
 import fi.aalto.cs.hanami.courseconfig.TemplateConfigValidationException
-import fi.aalto.cs.hanami.courseconfig.Version
 import fi.aalto.cs.hanami.courses.CourseStructureLimits
 import fi.aalto.cs.hanami.outbound.OutboundResourceException
 import fi.aalto.cs.hanami.outbound.OutboundResourcePolicy
@@ -185,7 +186,7 @@ class CourseConfigTest {
                 }
 
             assertFailsWith<OutboundResourceException> {
-                CourseConfig.fetch(
+                CourseConfigLoader.fetch(
                     "https://courses.example/course.json",
                     ValidatingOutboundResourceFetcher(client = client),
                 )
@@ -211,7 +212,7 @@ class CourseConfigTest {
                 }
 
             assertFailsWith<OutboundResourceException> {
-                CourseConfig.fetch(
+                CourseConfigLoader.fetch(
                     "https://courses.example/course.json",
                     ValidatingOutboundResourceFetcher(client = client),
                 )
@@ -234,7 +235,7 @@ class CourseConfigTest {
                 }
 
             assertFailsWith<OutboundResourceException> {
-                CourseConfig.fetch(
+                CourseConfigLoader.fetch(
                     "https://courses.example/course.json",
                     ValidatingOutboundResourceFetcher(client = client),
                 )
@@ -260,7 +261,7 @@ class CourseConfigTest {
     @Test
     fun `deserializes an O1 style course config`() {
         val config =
-            CourseConfig.deserialize(
+            CourseConfigLoader.deserialize(
                 """
                 {
                   "id": "197",
@@ -286,7 +287,7 @@ class CourseConfigTest {
     fun `deserialize classifies malformed documents as validation failures`() {
         val error =
             assertFailsWith<TemplateConfigValidationException> {
-                CourseConfig.deserialize("""{"id":""")
+                CourseConfigLoader.deserialize("""{"id":""")
             }
 
         assertEquals(TemplateConfigValidationError.INVALID_DOCUMENT, error.validationError)
@@ -333,7 +334,7 @@ class CourseConfigTest {
         cases.forEach { (expected, invalid) ->
             val error =
                 assertFailsWith<TemplateConfigValidationException>(expected.code) {
-                    CourseConfig.deserialize(Json.encodeToString(invalid))
+                    CourseConfigLoader.deserialize(Json.encodeToString(invalid))
                 }
             assertEquals(expected, error.validationError)
         }
@@ -378,7 +379,7 @@ class CourseConfigTest {
         cases.forEach { (expected, invalid) ->
             val error =
                 assertFailsWith<TemplateConfigValidationException>(expected.code) {
-                    CourseConfig.deserialize(Json.encodeToString(invalid))
+                    CourseConfigLoader.deserialize(Json.encodeToString(invalid))
                 }
             assertEquals(expected, error.validationError)
         }
@@ -386,7 +387,7 @@ class CourseConfigTest {
 
     @Test
     fun `deserialize rejects malformed module versions before projection`() {
-        assertEquals("2147483647.2147483647", Version("2147483647.2147483647").toString())
+        assertEquals("2147483647.2147483647", ConfigVersion.parse("2147483647.2147483647").toString())
 
         listOf("-1.0", "2147483648.0", "${"1".repeat(22)}.0", "1.-1", "1.0.0").forEach { version ->
             val document =
@@ -405,10 +406,23 @@ class CourseConfigTest {
 
             val error =
                 assertFailsWith<TemplateConfigValidationException>(version) {
-                    CourseConfig.deserialize(document)
+                    CourseConfigLoader.deserialize(document)
                 }
             assertEquals(TemplateConfigValidationError.INVALID_DOCUMENT, error.validationError)
         }
+    }
+
+    @Test
+    fun `template reader accepts unused plugin settings without authoring validation`() {
+        val config =
+            CourseConfigLoader.deserialize(
+                """{
+                "id":"1","name":"Course","modules":[],"exerciseModules":{"42":{"en":"Ave"}},
+                "version":"not-a-plugin-version","autoInstall":["Missing"],
+                "grading":{"style":"o1","points":{"pass":{"A":-1}}}
+            }""",
+            )
+        assertEquals("Ave", config.exerciseModules[42L]?.get("en"))
     }
 
     private fun config(

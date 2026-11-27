@@ -1,6 +1,8 @@
 package fi.aalto.cs.hanami.templates
 
-import fi.aalto.cs.hanami.courseconfig.CourseConfig
+import fi.aalto.cs.aplus.courseconfig.ConfigVersion
+import fi.aalto.cs.aplus.courseconfig.CourseConfig
+import fi.aalto.cs.hanami.courseconfig.CourseConfigLoader
 import fi.aalto.cs.hanami.outbound.OutboundResourceFetcher
 import fi.aalto.cs.hanami.outbound.OutboundResourcePolicy
 import fi.aalto.cs.hanami.outbound.ValidatingOutboundResourceFetcher
@@ -35,10 +37,10 @@ internal class CourseConfigZipTemplateProvider(
         timeoutMillis: Long,
     ): TemplateManifest {
         val bytes = fetcher.fetch(sourceUrl, MAX_TEMPLATE_MANIFEST_BYTES, timeoutMillis)
-        val config = CourseConfig.deserialize(decodeUtf8(bytes))
+        val config = CourseConfigLoader.deserialize(decodeUtf8(bytes))
         return TemplateManifest(
             courseId = config.id,
-            modules = config.modules.map { TemplateModuleDescriptor(it.name, it.url, it.version.toString()) },
+            modules = config.modules.map { TemplateModuleDescriptor(it.name, it.url, ConfigVersion.parse(it.version).toString()) },
             exerciseModules = config.exerciseModules,
         )
     }

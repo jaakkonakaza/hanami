@@ -31,7 +31,7 @@ internal object TemplateConfigValidation {
     const val MAX_MODULES = 512
     const val MAX_MODULE_NAME_CHARS = 255
     const val MAX_MODULE_URL_CHARS = 2_048
-    const val MAX_MODULE_VERSION_CHARS = Version.MAX_CHARS
+    const val MAX_MODULE_VERSION_CHARS = 21 // "2147483647.2147483647"
     const val MAX_LANGUAGES = 20
     const val MAX_LANGUAGE_CHARS = 64
     const val MAX_EXERCISES = 2_048

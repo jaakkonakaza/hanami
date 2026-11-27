@@ -4,8 +4,9 @@ import fi.aalto.cs.aplus.client.dto.ExerciseDto
 import fi.aalto.cs.aplus.client.dto.ExerciseModuleDto
 import fi.aalto.cs.aplus.client.dto.StudentDto
 import fi.aalto.cs.aplus.client.dto.StudentField
+import fi.aalto.cs.aplus.courseconfig.CourseConfig
 import fi.aalto.cs.hanami.concurrency.mapConcurrent
-import fi.aalto.cs.hanami.courseconfig.CourseConfig
+import fi.aalto.cs.hanami.courseconfig.CourseConfigLoader
 import fi.aalto.cs.hanami.courses.CourseAssignment
 import fi.aalto.cs.hanami.courses.CourseEntry
 import fi.aalto.cs.hanami.courses.CourseExerciseSource
@@ -378,7 +379,7 @@ internal suspend fun buildCourseStructureBase(
 ): CourseStructureBase {
     val (config, courseModules) =
         coroutineScope {
-            val config = async { entry.courseConfigUrl?.let { CourseConfig.fetch(it, outboundResources) } }
+            val config = async { entry.courseConfigUrl?.let { CourseConfigLoader.fetch(it, outboundResources) } }
             val courseModules =
                 async { aplus.read(token) { it.exerciseModules(entry.id) } }
             config.await() to courseModules.await()

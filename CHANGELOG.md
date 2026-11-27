@@ -8,6 +8,18 @@ and this project uses [Calendar Versioning](https://calver.org/) in the form
 
 ## [Unreleased]
 
+### Changed
+
+- Use the published A+ client and course configuration libraries.
+
+### Fixed
+
+- Prevent duplicate grade publication after ambiguous delivery or cancellation.
+- Correct localized submission filenames and A+ file-field detection.
+- Prevent HTTP client limits from unnecessarily throttling A+ requests.
+
+## [2026.7.0]
+
 ### Added
 
 - A single application version shared by the frontend and backend.
@@ -16,13 +28,3 @@ and this project uses [Calendar Versioning](https://calver.org/) in the form
 - The public documentation site at https://jaakkonakaza.github.io/hanami/.
 - The release process description in `RELEASING.md` and this changelog.
 - A+ submission tags in grading queues, grading workspaces, and feedback file cards.
-
-### Changed
-
-- Use the published A+ client library.
-
-### Fixed
-
-- Prevent duplicate grade publication after ambiguous delivery or cancellation.
-- Correct localized submission filenames and A+ file-field detection.
-- Prevent HTTP client limits from unnecessarily throttling A+ requests.

@@ -16,8 +16,10 @@ jsoup = "1.22.2"
 swagger-parser = "2.1.45"
 caffeine = "3.2.4"
 aplusclient = "0.0.1"
+courseconfig = "0.0.1"
 
 [libraries]
+course-config = { module = "io.github.jaakkonakaza:course-config", version.ref = "courseconfig" }
 ktor-server-core = { module = "io.ktor:ktor-server-core", version.ref = "ktor" }
 ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
 ktor-server-content-negotiation = { module = "io.ktor:ktor-server-content-negotiation", version.ref = "ktor" }

@@ -1,6 +1,6 @@
 package fi.aalto.cs.hanami
 
-import fi.aalto.cs.hanami.courseconfig.CourseConfig
+import fi.aalto.cs.aplus.courseconfig.CourseConfig
 import fi.aalto.cs.hanami.courseconfig.TemplateConfigValidation
 import fi.aalto.cs.hanami.courseconfig.TemplateConfigValidationError
 import fi.aalto.cs.hanami.courses.*
@@ -21,6 +21,22 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class TemplateCatalogTest : DatabaseTestSupport() {
+    @Test
+    fun `shared manifest versions retain canonical descriptor strings`() =
+        runBlocking {
+            val json = """{
+            "id":"1","name":"Course","modules":[
+                {"name":"Pack","url":"https://templates.test/pack.zip","version":"01.02"}
+            ],"exerciseModules":{}
+        }"""
+            val provider =
+                CourseConfigZipTemplateProvider(
+                    fetcher = OutboundResourceFetcher { _, _, _ -> json.encodeToByteArray() },
+                )
+            val manifest = provider.manifest("https://templates.test/config.json", 1_000)
+            assertEquals("1.2", manifest.modules.single().version)
+        }
+
     @Test
     fun `parsed manifest over a structural limit leaves only the catalog error state`() =
         runBlocking {
