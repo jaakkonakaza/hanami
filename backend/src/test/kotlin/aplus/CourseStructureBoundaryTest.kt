@@ -1,7 +1,10 @@
 package fi.aalto.cs.hanami.aplus
 
-import fi.aalto.cs.hanami.aplus.internal.AplusCourseStructureApi
-import fi.aalto.cs.hanami.aplus.internal.AplusExercisesApi
+import fi.aalto.cs.aplus.client.dto.ExerciseBriefDto
+import fi.aalto.cs.aplus.client.dto.ExerciseDto
+import fi.aalto.cs.aplus.client.dto.ExerciseInfoDto
+import fi.aalto.cs.aplus.client.dto.ExerciseModuleDto
+import fi.aalto.cs.aplus.client.dto.FormSpecFieldDto
 import fi.aalto.cs.hanami.courses.CourseEntry
 import fi.aalto.cs.hanami.courses.CourseSnapshot
 import fi.aalto.cs.hanami.courses.CourseStructureLimits
@@ -118,13 +121,9 @@ class CourseStructureBoundaryTest {
                             """
                             {
                               "count": ${CourseStructureLimits.MAX_WEEKS + 1},
-                              "next": "https://aplus.test/api/v2/courses/1/exercises?page=2",
+                              "next": null,
                               "previous": null,
-                              "results": [{
-                                "id": 1,
-                                "display_name": "Week 1",
-                                "exercises": []
-                              }]
+                              "results": [${List(CourseStructureLimits.MAX_WEEKS + 1) { """{"id": ${it + 1}, "display_name": "Week ${it + 1}", "exercises": []}""" }.joinToString(",")}]
                             }
                             """.trimIndent(),
                         )
@@ -158,10 +157,9 @@ class CourseStructureBoundaryTest {
         val body =
             exerciseBody(
                 fields,
-                mapOf(
-                    "fi" to fields.associate { it.key to "src/fi-${it.key}.kt" },
-                    "sv" to fields.associate { it.key to "src/sv-${it.key}.kt" },
-                ),
+                fields.associate {
+                    it.title to mapOf("fi" to "src/fi-${it.key}.kt", "sv" to "src/sv-${it.key}.kt")
+                },
             )
 
         val projected = projectExerciseForm(body, setOf("en", "fi"))
@@ -182,6 +180,92 @@ class CourseStructureBoundaryTest {
     }
 
     @Test
+    fun `a localized form title resolves through the title-first form_i18n keying`() {
+        val translated =
+            projectExerciseForm(
+                exerciseBody(
+                    listOf(formField("file1", "hello.py")),
+                    mapOf("hello.py" to mapOf("fi" to "moikka.py")),
+                ),
+                setOf("en", "fi"),
+            ).fileFields
+                .single()
+
+        assertEquals("hello.py", translated.defaultFilename)
+        assertEquals(mapOf("fi" to "moikka.py"), translated.localizedFilenames)
+        assertEquals("moikka.py", translated.localized("fi").filename)
+        assertEquals("hello.py", translated.localized("en").filename)
+
+        // form_i18n maps untranslated titles to language maps.
+        val languageKeyed =
+            projectExerciseForm(
+                exerciseBody(
+                    listOf(formField("file1", "hello.py")),
+                    mapOf("fi" to mapOf("file1" to "moikka.py", "hello.py" to "moikka.py")),
+                ),
+                setOf("fi"),
+            ).fileFields
+                .single()
+
+        assertEquals(emptyMap(), languageKeyed.localizedFilenames)
+    }
+
+    @Test
+    fun `the i18n_ key prefix is stripped only where mooc-grader mints it`() {
+        val prefixed =
+            projectExerciseForm(
+                exerciseBody(listOf(formField("file1", "i18n_Solution.scala"))),
+                setOf("en"),
+            ).fileFields
+                .single()
+
+        assertEquals("Solution.scala", prefixed.defaultFilename)
+
+        // Only a leading i18n_ is removed. Filenames can contain i18n_ within a path.
+        val embedded =
+            projectExerciseForm(
+                exerciseBody(listOf(formField("file1", "src/i18n_strings.scala"))),
+                setOf("en"),
+            ).fileFields
+                .single()
+
+        assertEquals("src/i18n_strings.scala", embedded.defaultFilename)
+
+        // A translation is the exact filename A+ expects in that language, prefix and all.
+        val translated =
+            projectExerciseForm(
+                exerciseBody(
+                    listOf(formField("file1", "i18n_Solution.scala")),
+                    mapOf("i18n_Solution.scala" to mapOf("fi" to "src/i18n_strings.scala")),
+                ),
+                setOf("fi"),
+            ).fileFields
+                .single()
+
+        assertEquals("src/i18n_strings.scala", translated.localized("fi").filename)
+    }
+
+    @Test
+    fun `a form field type is matched the way A+ matches it`() {
+        assertEquals(
+            listOf("file1"),
+            projectExerciseForm(
+                exerciseBody(listOf(formField("file1", "main.kt"))),
+                setOf("en"),
+            ).fileFields.map { it.key },
+        )
+
+        // A+ stores form_spec verbatim and accepts only the exact lowercase type "file".
+        assertEquals(
+            emptyList(),
+            projectExerciseForm(
+                exerciseBody(listOf(formField("file1", "main.kt").copy(type = "File"))),
+                setOf("en"),
+            ).fileFields,
+        )
+    }
+
+    @Test
     fun `exercise form projection rejects ambiguous and unsafe fields`() {
         assertValidationError(CourseStructureValidationError.DUPLICATE_FILE_FIELD_KEY) {
             projectExerciseForm(
@@ -199,7 +283,10 @@ class CourseStructureBoundaryTest {
             projectExerciseForm(
                 exerciseBody(
                     listOf(formField("first", "first.kt"), formField("second", "second.kt")),
-                    mapOf("fi" to mapOf("first" to "same.kt", "second" to "same.kt")),
+                    mapOf(
+                        "first.kt" to mapOf("fi" to "same.kt"),
+                        "second.kt" to mapOf("fi" to "same.kt"),
+                    ),
                 ),
                 setOf("fi"),
             )
@@ -243,7 +330,7 @@ class CourseStructureBoundaryTest {
                     listOf(
                         formField(
                             "file",
-                            "x".repeat(CourseStructureLimits.MAX_FILENAME_CHARS + 1) + "i18n_main.kt",
+                            "i18n_" + "f".repeat(CourseStructureLimits.MAX_FILENAME_CHARS + 1),
                         ),
                     ),
                 ),
@@ -309,8 +396,8 @@ class CourseStructureBoundaryTest {
     private fun courseModule(
         id: Long,
         name: String = "Week $id",
-        exercises: List<AplusCourseStructureApi.Exercises.Exercise> = emptyList(),
-    ) = AplusCourseStructureApi.Exercises.CourseModule(
+        exercises: List<ExerciseBriefDto> = emptyList(),
+    ) = ExerciseModuleDto(
         id = id,
         displayName = name,
         exercises = exercises,
@@ -320,7 +407,7 @@ class CourseStructureBoundaryTest {
         id: Long,
         maxPoints: Int = 10,
         hasSubmittableFiles: Boolean = true,
-    ) = AplusCourseStructureApi.Exercises.Exercise(
+    ) = ExerciseBriefDto(
         id = id,
         displayName = "Exercise $id",
         maxPoints = maxPoints,
@@ -330,18 +417,20 @@ class CourseStructureBoundaryTest {
     private fun formField(
         key: String,
         title: String,
-    ) = AplusExercisesApi.Exercise.FormSpec(
+    ) = FormSpecFieldDto(
         type = "file",
         title = title,
         key = key,
     )
 
     private fun exerciseBody(
-        fields: List<AplusExercisesApi.Exercise.FormSpec>,
+        fields: List<FormSpecFieldDto>,
         translations: Map<String, Map<String, String>> = emptyMap(),
-    ) = AplusExercisesApi.Exercise.Body(
+    ) = ExerciseDto(
+        id = 1,
+        displayName = "Exercise",
         exerciseInfo =
-            AplusExercisesApi.Exercise.ExerciseInfo(
+            ExerciseInfoDto(
                 formSpec = fields,
                 formI18n = translations,
             ),

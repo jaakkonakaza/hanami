@@ -27,6 +27,7 @@ fun usersMeBody(
         {
           "id": $userId,
           "username": "$username",
+          "is_external": false,
           "full_name": "Full $username",
           "email": "$username@example.invalid",
           "student_id": null,

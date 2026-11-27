@@ -1,7 +1,10 @@
 package fi.aalto.cs.hanami.aplus
 
-import fi.aalto.cs.hanami.aplus.internal.AplusCoursesApi
-import fi.aalto.cs.hanami.aplus.internal.AplusSubmissionsApi
+import fi.aalto.cs.aplus.client.dto.SubmissionDataRowDto
+import fi.aalto.cs.aplus.client.dto.SubmissionDto
+import fi.aalto.cs.aplus.client.dto.SubmissionExerciseDto
+import fi.aalto.cs.aplus.client.dto.SubmittedFileDto
+import fi.aalto.cs.aplus.client.dto.UserBriefDto
 import fi.aalto.cs.hanami.grading.MAX_GRADING_POINTS
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
@@ -54,6 +57,25 @@ class AplusSubmissionProjectionTest {
     }
 
     @Test
+    fun `detail refuses to clamp a grade against a maximum of zero`() {
+        val zeroMaximum = detail().copy(exercise = exercise().copy(maxPoints = 0))
+
+        assertEquals(
+            0,
+            projectSubmissionDetail(
+                zeroMaximum.copy(grade = 0),
+                expectedSubmissionId = 1,
+                validateUrl = { it },
+            ).grade,
+        )
+        val error =
+            assertFailsWith<AplusSubmissionValidationException> {
+                projectSubmissionDetail(zeroMaximum, expectedSubmissionId = 1, validateUrl = { it })
+            }
+        assertEquals(AplusSubmissionValidationError.INVALID_SUBMISSION, error.validationError)
+    }
+
+    @Test
     fun `submission rows become a stable canonical group and inconsistent rows fail`() {
         val rows =
             listOf(
@@ -75,6 +97,19 @@ class AplusSubmissionProjectionTest {
                 ),
             )
         }
+    }
+
+    @Test
+    fun `the submission cap counts submissions rather than rows`() {
+        val group = listOf(row(submissionId = 1, submitterId = 12), row(submissionId = 1, submitterId = 13))
+
+        assertEquals(1, projectSubmissionData(group, maxSubmissions = 1).submissions.size)
+
+        val error =
+            assertFailsWith<AplusSubmissionValidationException> {
+                projectSubmissionData(group + row(submissionId = 2, submitterId = 12), maxSubmissions = 1)
+            }
+        assertEquals(AplusSubmissionValidationError.TOO_MANY_SUBMISSIONS, error.validationError)
     }
 
     @Test
@@ -109,7 +144,7 @@ class AplusSubmissionProjectionTest {
     }
 
     private fun detail() =
-        AplusSubmissionsApi.Submission.DetailBody(
+        SubmissionDto(
             id = 1,
             feedback = null,
             htmlUrl = "https://aplus.test/submissions/1",
@@ -119,7 +154,7 @@ class AplusSubmissionProjectionTest {
             exercise = exercise(),
             files =
                 listOf(
-                    AplusSubmissionsApi.Submission.SubmissionFile(
+                    SubmittedFileDto(
                         id = 10,
                         url = "https://aplus.test/files/10",
                         filename = "main.py",
@@ -130,7 +165,7 @@ class AplusSubmissionProjectionTest {
         )
 
     private fun confirmation(gradingData: JsonElement?) =
-        AplusSubmissionsApi.Submission.ConfirmationBody(
+        SubmissionDto(
             id = 1,
             status = "ready",
             grade = 8,
@@ -139,22 +174,24 @@ class AplusSubmissionProjectionTest {
         )
 
     private fun exercise() =
-        AplusSubmissionsApi.Submission.SubmissionExercise(
+        SubmissionExerciseDto(
             id = 100,
             maxPoints = 10,
         )
 
-    private fun submitter(id: Long) = AplusSubmissionsApi.Submission.Submitter(id)
+    private fun submitter(id: Long) = UserBriefDto(id, username = "user$id", isExternal = false)
 
     private fun row(
         submissionId: Long,
         submitterId: Long,
         grade: Int = 1,
         tags: String = "",
-    ) = AplusCoursesApi.Course.SubmissionData.Row(
+    ) = SubmissionDataRowDto(
         submissionId = submissionId,
-        submittedAt = "2026-01-01T00:00:00Z",
-        submitterId = submitterId,
+        exerciseId = 100,
+        userId = submitterId,
+        status = "ready",
+        time = "2026-01-01T00:00:00Z",
         grade = grade,
         graderEmail = "grader@example.test",
         tags = tags,

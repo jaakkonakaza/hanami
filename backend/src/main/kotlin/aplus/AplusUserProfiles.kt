@@ -1,6 +1,7 @@
 package fi.aalto.cs.hanami.aplus
 
-import fi.aalto.cs.hanami.aplus.internal.AplusUsersApi
+import fi.aalto.cs.aplus.client.dto.CourseBriefDto
+import fi.aalto.cs.aplus.client.dto.UserDto
 import fi.aalto.cs.hanami.auth.AuthorizationScopeId
 import fi.aalto.cs.hanami.auth.IdentityLimits
 import fi.aalto.cs.hanami.auth.IdentityValidationException
@@ -66,7 +67,7 @@ internal class AplusUserProfiles(
     ): UserProfile =
         profiles
             .get(CacheKey(userId, AuthorizationScopeId.fromToken(token))) {
-                val raw = AplusUsersApi.Users.ById(id = userId).get(aplus, token)
+                val raw = aplus.read(token) { it.user(userId) }
                 requireAplusProjection(raw.id == userId, "PROFILE_ID_MISMATCH")
                 raw.projected()
             }.value
@@ -84,9 +85,8 @@ internal class AplusUserProfiles(
             "email must contain at most ${IdentityLimits.MAX_EMAIL_CHARS} characters"
         }
         val matches =
-            AplusUsersApi
-                .Users(search = normalized)
-                .get(aplus, token, MAX_PROFILE_SEARCH_RESULTS)
+            aplus
+                .read(token) { it.userSearch(normalized, MAX_PROFILE_SEARCH_RESULTS) }
                 .onEach { candidate ->
                     requireAplusProjection(
                         candidate.id.isJavaScriptSafePositiveInteger() &&
@@ -120,7 +120,7 @@ internal class AplusUserProfiles(
     }
 }
 
-private fun AplusUsersApi.Users.UserProfile.projected(): UserProfile {
+private fun UserDto.projected(): UserProfile {
     val projected =
         UserProfile(
             id = id,
@@ -139,7 +139,7 @@ private fun AplusUsersApi.Users.UserProfile.projected(): UserProfile {
     }
 }
 
-private fun List<AplusUsersApi.Users.CourseIdRef>.projectedCourseIds(): Set<Long> {
+private fun List<CourseBriefDto>.projectedCourseIds(): Set<Long> {
     requireAplusProjection(size <= IdentityLimits.MAX_COURSES_PER_ROLE, "TOO_MANY_PROFILE_COURSES")
     val ids = map { it.id }
     requireAplusProjection(

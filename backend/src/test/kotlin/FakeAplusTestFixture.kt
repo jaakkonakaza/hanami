@@ -87,7 +87,7 @@ internal fun fakeAplus(
                     }
                 val results =
                     matches.joinToString(",") { (id, username) ->
-                        """{"id":$id,"username":"$username","full_name":"Full $username","email":"$username@example.invalid"}"""
+                        """{"id":$id,"username":"$username","is_external":false,"full_name":"Full $username","email":"$username@example.invalid"}"""
                     }
                 return@MockEngine jsonResponse(
                     """{"count":${matches.size},"next":null,"previous":null,"results":[$results]}""",
@@ -148,6 +148,8 @@ internal fun fakeAplus(
                                 """
                                 {
                                   "SubmissionID": $submissionId,
+                                  "ExerciseID": 100,
+                                  "Status": "ready",
                                   "Time": "2026-06-${(index % 28 + 1).toString().padStart(2, '0')}T10:00:00Z",
                                   "UserID": $studentId,
                                   "Grade": ${index % 11},
@@ -160,23 +162,28 @@ internal fun fakeAplus(
                             """
                             [
                               {
-                                "SubmissionID": 500, "Time": "2026-06-01T10:00:00Z", "UserID": 12,
+                                "SubmissionID": 500, "ExerciseID": 100, "Status": "ready",
+                                "Time": "2026-06-01T10:00:00Z", "UserID": 12,
                                 "Grade": 4, "GraderEmail": null, "Tags": "retry"
                               },
                               {
-                                "SubmissionID": 501, "Time": "2026-06-02T10:00:00Z", "UserID": 12,
+                                "SubmissionID": 501, "ExerciseID": 100, "Status": "ready",
+                                "Time": "2026-06-02T10:00:00Z", "UserID": 12,
                                 "Grade": 6, "GraderEmail": null, "Tags": "suspicious|needs-review"
                               },
                               {
-                                "SubmissionID": 502, "Time": "2026-06-03T10:00:00Z", "UserID": 13,
+                                "SubmissionID": 502, "ExerciseID": 100, "Status": "ready",
+                                "Time": "2026-06-03T10:00:00Z", "UserID": 13,
                                 "Grade": 0, "GraderEmail": null, "Tags": "group"
                               },
                               {
-                                "SubmissionID": 502, "Time": "2026-06-03T10:00:00Z", "UserID": 14,
+                                "SubmissionID": 502, "ExerciseID": 100, "Status": "ready",
+                                "Time": "2026-06-03T10:00:00Z", "UserID": 14,
                                 "Grade": 0, "GraderEmail": null, "Tags": "group"
                               },
                               {
-                                "SubmissionID": 505, "Time": "2026-06-04T10:00:00Z", "UserID": 12,
+                                "SubmissionID": 505, "ExerciseID": 100, "Status": "ready",
+                                "Time": "2026-06-04T10:00:00Z", "UserID": 12,
                                 "Grade": 8, "GraderEmail": "grader@example.invalid", "Tags": "graded"
                               }
                             ]
@@ -195,13 +202,13 @@ internal fun fakeAplus(
 
                 path.endsWith("/courses/1") -> {
                     jsonResponse(
-                        """{"html_url":"http://aplus.test/def/","ending_time":"2027-01-01T00:00:00Z","image":null}""",
+                        """{"id":1,"html_url":"http://aplus.test/def/","ending_time":"2027-01-01T00:00:00Z","image":null}""",
                     )
                 }
 
                 path.endsWith("/courses/2") -> {
                     jsonResponse(
-                        """{"html_url":"http://aplus.test/def/","ending_time":"2027-01-01T00:00:00Z","image":null}""",
+                        """{"id":2,"html_url":"http://aplus.test/def/","ending_time":"2027-01-01T00:00:00Z","image":null}""",
                     )
                 }
 
@@ -245,6 +252,7 @@ internal fun fakeAplus(
                     jsonResponse(
                         """
                         {
+                          "id": 100,
                           "display_name": "Hello",
                           "max_points": ${exercise100MaxPoints()},
                           "exercise_info": {
@@ -351,7 +359,7 @@ internal fun fakeAplus(
 
                 path.endsWith("/exercises/200") -> {
                     jsonResponse(
-                        """{"display_name": "Teacher graded", "max_points": 50, "exercise_info": null}""",
+                        """{"id": 200, "display_name": "Teacher graded", "max_points": 50, "exercise_info": null}""",
                     )
                 }
 

@@ -25,7 +25,7 @@ import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.put
 import io.ktor.server.routing.route
-import io.ktor.utils.io.readRemaining
+import io.ktor.utils.io.readBuffer
 import kotlinx.io.readByteArray
 import java.nio.ByteBuffer
 import java.nio.charset.CodingErrorAction
@@ -232,7 +232,7 @@ private suspend fun ApplicationCall.receiveCodeQuestionMultipart(): CodeQuestion
                     }
                     val path = normalizePath(part.originalFileName)
                     val bytes =
-                        part.provider().readRemaining((CodeQuestionLimits.MAX_FILE_BYTES + 1).toLong()).readByteArray()
+                        part.provider().readBuffer((CodeQuestionLimits.MAX_FILE_BYTES + 1).toLong()).readByteArray()
                     if (bytes.size > CodeQuestionLimits.MAX_FILE_BYTES) {
                         throw InputValidationException("$path exceeds the per-file limit")
                     }

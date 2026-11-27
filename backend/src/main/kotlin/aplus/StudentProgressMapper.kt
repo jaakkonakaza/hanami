@@ -1,7 +1,7 @@
 package fi.aalto.cs.hanami.aplus
 
-import fi.aalto.cs.hanami.aplus.internal.AplusCoursesApi
-import fi.aalto.cs.hanami.aplus.internal.AplusPointsApi
+import fi.aalto.cs.aplus.client.dto.PointsDto
+import fi.aalto.cs.aplus.client.dto.PointsExerciseDto
 import fi.aalto.cs.hanami.courses.AssignmentPoints
 import fi.aalto.cs.hanami.courses.AssignmentProgress
 import fi.aalto.cs.hanami.courses.CourseEntry
@@ -51,10 +51,14 @@ internal suspend fun pointsData(
     studentId: String,
 ): CoursePoints =
     projectCoursePoints(
-        AplusPointsApi.Points(AplusCoursesApi.Course(courseId), studentId).getProgress(aplus, token),
+        aplus.read(token) { it.points(courseId, studentId) },
     )
 
-internal fun projectCoursePoints(points: AplusPointsApi.Points.ProgressBody): CoursePoints {
+/**
+ * Missing counts decode as zero and missing lists decode as empty.
+ * Zero totals and empty modules are legal. Earned points require a positive maximum.
+ */
+internal fun projectCoursePoints(points: PointsDto): CoursePoints {
     requireValidCourseProgress(
         points.modules.size <= CourseStructureLimits.MAX_WEEKS,
         CourseProgressValidationError.TOO_MANY_MODULES,
@@ -70,7 +74,8 @@ internal fun projectCoursePoints(points: AplusPointsApi.Points.ProgressBody): Co
         requireValidCourseProgress(
             module.id.isJavaScriptSafePositiveInteger() &&
                 module.points.isValidAggregatePoints() &&
-                module.maxPoints.isValidAggregatePoints(),
+                module.maxPoints.isValidAggregatePoints() &&
+                (module.maxPoints > 0 || module.points == 0),
             CourseProgressValidationError.INVALID_MODULE,
         )
         requireValidCourseProgress(
@@ -87,7 +92,8 @@ internal fun projectCoursePoints(points: AplusPointsApi.Points.ProgressBody): Co
             requireValidCourseProgress(
                 exercise.id.isJavaScriptSafePositiveInteger() &&
                     exercise.points in 0..MAX_GRADING_POINTS &&
-                    exercise.maxPoints in 0..MAX_GRADING_POINTS,
+                    exercise.maxPoints in 0..MAX_GRADING_POINTS &&
+                    (exercise.maxPoints > 0 || exercise.points == 0),
                 CourseProgressValidationError.INVALID_EXERCISE,
             )
             requireValidCourseProgress(
@@ -105,9 +111,11 @@ internal fun projectCoursePoints(points: AplusPointsApi.Points.ProgressBody): Co
             )
             val submissions =
                 exercise.submissionsWithPoints.map { submission ->
+                    // A+ omits submission_time on some deployments. Blank values fail submission validation.
+                    val submittedAt = submission.submissionTime.orEmpty()
                     requireValidCourseProgress(
                         submission.id.isJavaScriptSafePositiveInteger() &&
-                            submission.submissionTime.isValidProgressText(
+                            submittedAt.isValidProgressText(
                                 CourseStructureLimits.MAX_SUBMISSION_TIMESTAMP_CHARS,
                             ) &&
                             submission.grade in 0..MAX_GRADING_POINTS,
@@ -117,9 +125,9 @@ internal fun projectCoursePoints(points: AplusPointsApi.Points.ProgressBody): Co
                         submissionIds.add(submission.id),
                         CourseProgressValidationError.DUPLICATE_SUBMISSION_ID,
                     )
-                    SubmissionPoints(submission.id, submission.submissionTime, submission.grade)
+                    SubmissionPoints(submission.id, submittedAt, submission.grade)
                 }
-            val bestSubmissionId = validatedBestSubmissionId(exercise.bestSubmission)
+            val bestSubmissionId = validatedBestSubmissionId(exercise)
             requireValidCourseProgress(
                 bestSubmissionId == null || submissions.any { it.id == bestSubmissionId },
                 CourseProgressValidationError.INVALID_SUBMISSION,
@@ -146,12 +154,15 @@ internal suspend fun fetchStudentPointsSummary(
     studentId: String,
 ): StudentPointsSummary =
     projectStudentPointsSummary(
-        AplusPointsApi.Points(AplusCoursesApi.Course(courseId), studentId).getSummary(aplus, token),
+        aplus.read(token) { it.points(courseId, studentId) },
     )
 
-internal fun projectStudentPointsSummary(points: AplusPointsApi.Points.SummaryBody): StudentPointsSummary {
+internal fun projectStudentPointsSummary(points: PointsDto): StudentPointsSummary {
+    // Zero totals are legal before grading. Earned points require a positive maximum.
     requireValidCourseProgress(
-        points.points.isValidAggregatePoints() && points.maxPoints.isValidAggregatePoints(),
+        points.points.isValidAggregatePoints() &&
+            points.maxPoints.isValidAggregatePoints() &&
+            (points.maxPoints > 0 || points.points == 0),
         CourseProgressValidationError.INVALID_POINTS_SUMMARY,
     )
     val difficulties =
@@ -247,13 +258,13 @@ internal fun requireStudentBestSnapshotFits(snapshot: StudentBestSnapshot) {
     )
 }
 
-private fun validatedBestSubmissionId(value: String?): Long? {
-    if (value == null) return null
+private fun validatedBestSubmissionId(exercise: PointsExerciseDto): Long? {
+    val value = exercise.bestSubmission ?: return null
     requireValidCourseProgress(
         value.isValidProgressText(CourseStructureLimits.MAX_UPSTREAM_REFERENCE_CHARS),
         CourseProgressValidationError.INVALID_SUBMISSION,
     )
-    val id = value.trimEnd('/').substringAfterLast('/').toLongOrNull()
+    val id = exercise.resolvedBestSubmissionId
     requireValidCourseProgress(
         id?.isJavaScriptSafePositiveInteger() == true,
         CourseProgressValidationError.INVALID_SUBMISSION,

@@ -1,9 +1,5 @@
 package fi.aalto.cs.hanami.submissions
 
-import io.ktor.client.statement.HttpResponse
-import io.ktor.client.statement.bodyAsChannel
-import io.ktor.http.contentLength
-import io.ktor.utils.io.readAvailable
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.nio.file.InvalidPathException
@@ -24,34 +20,6 @@ internal fun boundInlineContent(
             file.copy(bytes = null, previewReason = SubmissionFilePreviewReason.TOO_LARGE)
         }
     }
-}
-
-internal suspend fun readSubmissionFile(
-    response: HttpResponse,
-    limit: Int,
-    budget: SubmissionContentBudget? = null,
-): ByteArray {
-    val input = response.bodyAsChannel()
-    response.contentLength()?.let {
-        if (it > limit) {
-            input.cancel(null)
-            throw IllegalArgumentException("submission file is too large")
-        }
-    }
-    val output = ByteArrayOutputStream()
-    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-    while (true) {
-        val count = input.readAvailable(buffer)
-        if (count < 0) break
-        if (count == 0) continue
-        if (output.size() + count > limit) {
-            input.cancel(null)
-            throw IllegalArgumentException("submission file is too large")
-        }
-        budget?.reserve(count)
-        output.write(buffer, 0, count)
-    }
-    return output.toByteArray()
 }
 
 internal data class ExpandedArchive(

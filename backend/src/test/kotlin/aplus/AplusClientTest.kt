@@ -1,12 +1,12 @@
 package fi.aalto.cs.hanami.aplus
 
-import fi.aalto.cs.hanami.aplus.internal.AplusCoursesApi
-import io.ktor.client.HttpClient
+import fi.aalto.cs.aplus.client.dto.GradeSubmissionRequest
+import fi.aalto.cs.aplus.client.dto.StudentField
 import io.ktor.client.engine.mock.*
-import io.ktor.client.request.get
-import io.ktor.client.statement.bodyAsText
 import io.ktor.http.*
 import io.ktor.utils.io.*
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -21,6 +21,31 @@ import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 
 class AplusClientTest {
+    @Test
+    fun `same-origin pagination outside the API is mapped as an upstream failure`() =
+        runBlocking {
+            var requests = 0
+            val engine =
+                MockEngine {
+                    requests++
+                    respond(
+                        pageJson("https://aplus.test/admin", 1),
+                        headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
+                    )
+                }
+            AplusClient("https://aplus.test/api/v2/", engine).use { client ->
+                val failure =
+                    assertFailsWith<AplusException> {
+                        client.read("token") { it.students(42) }
+                    }
+                assertTrue(failure.cause is fi.aalto.cs.aplus.client.AplusUrlException)
+                assertEquals(1, requests)
+                assertFailsWith<IllegalArgumentException> {
+                    client.read("token") { it.students(42, maxResults = 0) }
+                }
+            }
+        }
+
     @Test
     fun `parses production style https url`() {
         val parsed = AplusClient.parseBaseUrl("https://plus.cs.aalto.fi/api/v2/")
@@ -101,7 +126,7 @@ class AplusClientTest {
                 }
             val client = AplusClient("https://aplus.test/api/v2/", engine)
 
-            val students = AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
+            val students = client.read("token") { it.students(42) }
 
             assertEquals(listOf(1L, 2L), students.map { it.id })
             assertEquals(2, requests.size)
@@ -124,12 +149,7 @@ class AplusClientTest {
             val client = AplusClient("https://aplus.test/api/v2/", engine)
 
             val students =
-                AplusCoursesApi.Course
-                    .Students(
-                        parent = AplusCoursesApi.Course(42),
-                        field = "id",
-                        values = "12,14",
-                    ).get(client, "token", maxResults = 2)
+                client.read("token") { it.students(42, StudentField.ID, listOf("12", "14"), maxResults = 2) }
 
             assertEquals(listOf(12L), students.map { it.id })
             assertEquals(1, requests.size)
@@ -156,7 +176,7 @@ class AplusClientTest {
             val publicUrl = "http://localhost:8100/api/v2/submissions/42/files/7"
 
             assertEquals(publicUrl, client.validateAplusUrl(publicUrl))
-            assertEquals("file", client.readBodyAsText(client.get(publicUrl, "token"), 16))
+            assertEquals("file", client.downloadFile(publicUrl, "token", 16).decodeToString())
         }
 
     @Test
@@ -180,7 +200,7 @@ class AplusClientTest {
                     webUrl = "http://localhost:8100",
                 )
 
-            val students = AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
+            val students = client.read("token") { it.students(42) }
 
             assertEquals(listOf(1L, 2L), students.map { it.id })
             assertEquals(listOf("plus", "plus"), engine.requestHistory.map { it.url.host })
@@ -192,12 +212,12 @@ class AplusClientTest {
             val headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString())
             val resourceClient = AplusClient("https://aplus.test/api/v2/", MockEngine { respond("{", headers = headers) })
             assertFailsWith<AplusException> {
-                AplusCoursesApi.Course(42).get(resourceClient, "token")
+                resourceClient.read("token") { it.course(42) }
             }
 
             val pagedClient = AplusClient("https://aplus.test/api/v2/", MockEngine { respond("{", headers = headers) })
             assertFailsWith<AplusException> {
-                AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(pagedClient, "token")
+                pagedClient.read("token") { it.students(42) }
             }
         }
     }
@@ -217,7 +237,7 @@ class AplusClientTest {
 
             val error =
                 assertFailsWith<AplusException> {
-                    AplusCoursesApi.Course(42).get(client, "token")
+                    client.read("token") { it.course(42) }
                 }
 
             assertEquals("A+ response body is too large", error.message)
@@ -248,7 +268,7 @@ class AplusClientTest {
 
             val error =
                 assertFailsWith<AplusException> {
-                    AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
+                    client.read("token") { it.students(42) }
                 }
 
             assertEquals("A+ pagination response is too large", error.message)
@@ -268,46 +288,7 @@ class AplusClientTest {
             val client = AplusClient("https://aplus.test/api/v2/", engine)
 
             assertFailsWith<AplusException> {
-                AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
-            }
-            assertEquals(1, engine.requestHistory.size)
-        }
-
-    @Test
-    fun `sequential cursor pagination rejects repeated next urls`() =
-        runBlocking {
-            val next = "https://aplus.test/api/v2/courses/42/students?cursor=repeat"
-            val engine =
-                MockEngine {
-                    respond(
-                        pageJson(next, if (it.url.parameters["cursor"] == null) 1 else 2),
-                        headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
-                    )
-                }
-            val client = AplusClient("https://aplus.test/api/v2/", engine)
-
-            assertFailsWith<AplusException> {
-                AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
-            }
-            assertEquals(2, engine.requestHistory.size)
-            assertEquals("/api/v2/courses/42/students", engine.requestHistory[1].url.encodedPath)
-        }
-
-    @Test
-    fun `sequential pagination rejects a next url that cycles to the first page before fetching`() =
-        runBlocking {
-            val firstUrl = "https://aplus.test/api/v2/courses/42/students?page=1"
-            val engine =
-                MockEngine {
-                    respond(
-                        pageJson(firstUrl, 1),
-                        headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
-                    )
-                }
-            val client = AplusClient("https://aplus.test/api/v2/", engine)
-
-            assertFailsWith<AplusException> {
-                AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
+                client.read("token") { it.students(42) }
             }
             assertEquals(1, engine.requestHistory.size)
         }
@@ -331,249 +312,11 @@ class AplusClientTest {
 
             val error =
                 assertFailsWith<AplusException> {
-                    AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
+                    client.read("token") { it.students(42) }
                 }
 
             assertEquals("A+ pagination returned an incomplete result set", error.message)
             assertEquals(2, engine.requestHistory.size)
-        }
-
-    @Test
-    fun `a non-second numbered next url stays sequential without inventing pages`() =
-        runBlocking {
-            val engine =
-                MockEngine { request ->
-                    val page = request.url.parameters["page"]?.toIntOrNull() ?: 1
-                    respond(
-                        pagedJson(
-                            count = 3,
-                            next = if (page < 4) "?page=${if (page == 1) 3 else 4}" else null,
-                            studentId = page.toLong(),
-                        ),
-                        headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
-                    )
-                }
-            val client = AplusClient("https://aplus.test/api/v2/", engine)
-
-            val students = AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
-
-            assertEquals(listOf(1L, 3L, 4L), students.map { it.id })
-            assertEquals(listOf("1", "3", "4"), engine.requestHistory.map { it.url.parameters["page"] })
-        }
-
-    @Test
-    fun `sequential cursor pagination enforces its page limit`() =
-        runBlocking {
-            val engine =
-                MockEngine { request ->
-                    val cursor = request.url.parameters["cursor"]?.toLongOrNull() ?: 0
-                    respond(
-                        pageJson("https://aplus.test/api/v2/courses/42/students?cursor=${cursor + 1}", cursor),
-                        headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
-                    )
-                }
-            val client =
-                AplusClient(
-                    "https://aplus.test/api/v2/",
-                    engine,
-                    settings = AplusClientSettings(maxPaginationPages = 2),
-                )
-
-            assertFailsWith<AplusException> {
-                AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
-            }
-            assertEquals(2, engine.requestHistory.size)
-        }
-
-    @Test
-    fun `sequential cursor pagination enforces its reported result limit before fetching`() =
-        runBlocking {
-            var requests = 0
-            val engine =
-                MockEngine {
-                    val second = ++requests > 1
-                    respond(
-                        pageJson(if (second) null else "?cursor=next", if (second) 2 else 1),
-                        headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
-                    )
-                }
-            val client =
-                AplusClient(
-                    "https://aplus.test/api/v2/",
-                    engine,
-                    settings = AplusClientSettings(maxPaginationResults = 1),
-                )
-
-            assertFailsWith<AplusException> {
-                AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
-            }
-            assertEquals(1, engine.requestHistory.size)
-            assertEquals(
-                "/api/v2/courses/42/students",
-                engine.requestHistory
-                    .single()
-                    .url.encodedPath,
-            )
-        }
-
-    @Test
-    fun `page-number pagination fetches remaining pages concurrently`() =
-        runBlocking {
-            val engine =
-                MockEngine { request ->
-                    val page = request.url.parameters["page"]?.toIntOrNull() ?: 1
-                    respond(
-                        pagedJson(
-                            count = 5,
-                            next = if (page < 5) "https://aplus.test/api/v2/courses/42/students?page=${page + 1}" else null,
-                            studentId = page.toLong(),
-                        ),
-                        headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
-                    )
-                }
-            val client = AplusClient("https://aplus.test/api/v2/", engine)
-
-            val students = AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
-
-            assertEquals(listOf(1L, 2L, 3L, 4L, 5L), students.map { it.id })
-            assertEquals(5, engine.requestHistory.size)
-            assertEquals(
-                setOf("1", "2", "3", "4", "5"),
-                engine.requestHistory.mapNotNull { it.url.parameters["page"] }.toSet(),
-            )
-        }
-
-    @Test
-    fun `page-number pagination enforces its page limit before fetching`() =
-        runBlocking {
-            val engine =
-                MockEngine {
-                    respond(
-                        pagedJson(count = 500, next = "https://aplus.test/api/v2/courses/42/students?page=2", studentId = 1),
-                        headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
-                    )
-                }
-            val client =
-                AplusClient(
-                    "https://aplus.test/api/v2/",
-                    engine,
-                    settings = AplusClientSettings(maxPaginationPages = 3),
-                )
-
-            assertFailsWith<AplusException> {
-                AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
-            }
-            assertEquals(1, engine.requestHistory.size)
-        }
-
-    @Test
-    fun `page-number pagination enforces its result limit before fetching`() =
-        runBlocking {
-            val engine =
-                MockEngine {
-                    respond(
-                        pagedJson(count = 5, next = "https://aplus.test/api/v2/courses/42/students?page=2", studentId = 1),
-                        headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
-                    )
-                }
-            val client =
-                AplusClient(
-                    "https://aplus.test/api/v2/",
-                    engine,
-                    settings = AplusClientSettings(maxPaginationResults = 3),
-                )
-
-            assertFailsWith<AplusException> {
-                AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
-            }
-            assertEquals(1, engine.requestHistory.size)
-        }
-
-    @Test
-    fun `page-number pagination rejects a short intermediate page`() =
-        runBlocking {
-            val engine =
-                MockEngine { request ->
-                    val page = request.url.parameters["page"]?.toIntOrNull() ?: 1
-                    val ids =
-                        when (page) {
-                            1 -> listOf(1L, 2L)
-                            2 -> listOf(3L)
-                            else -> listOf(4L)
-                        }
-                    respond(
-                        pagedJson(
-                            count = 5,
-                            next = if (page < 3) "?page=${page + 1}" else null,
-                            studentIds = ids,
-                        ),
-                        headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
-                    )
-                }
-            val client = AplusClient("https://aplus.test/api/v2/", engine)
-
-            assertFailsWith<AplusException> {
-                AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
-            }
-        }
-
-    @Test
-    fun `per-call pagination result limit rejects the reported count before fetching more pages`() =
-        runBlocking {
-            val engine =
-                MockEngine {
-                    respond(
-                        """
-                        {
-                          "count": 257,
-                          "next": "https://aplus.test/api/v2/courses/42/usertags?page=2",
-                          "previous": null,
-                          "results": [
-                            {
-                              "slug": "tag",
-                              "name": "Tag",
-                              "description": "",
-                              "color": "#fff",
-                              "font_white": false
-                            }
-                          ]
-                        }
-                        """.trimIndent(),
-                        headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
-                    )
-                }
-            val client = AplusClient("https://aplus.test/api/v2/", engine)
-
-            assertFailsWith<AplusException> {
-                AplusCoursesApi.Course.UserTags(AplusCoursesApi.Course(42)).get(client, "token", maxResults = 256)
-            }
-            assertEquals(1, engine.requestHistory.size)
-        }
-
-    @Test
-    fun `page-number pagination rejects a trailing page that disappeared`() =
-        runBlocking {
-            val engine =
-                MockEngine { request ->
-                    val page = request.url.parameters["page"]?.toIntOrNull() ?: 1
-                    if (page >= 3) {
-                        respond("not found", HttpStatusCode.NotFound)
-                    } else {
-                        respond(
-                            pagedJson(
-                                count = 5,
-                                next = "https://aplus.test/api/v2/courses/42/students?page=${page + 1}",
-                                studentId = page.toLong(),
-                            ),
-                            headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
-                        )
-                    }
-                }
-            val client = AplusClient("https://aplus.test/api/v2/", engine)
-
-            assertFailsWith<AplusNotFoundException> {
-                AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
-            }
         }
 
     @Test
@@ -598,36 +341,9 @@ class AplusClientTest {
             val client = AplusClient("https://aplus.test/api/v2/", engine)
 
             assertFailsWith<AplusNotFoundException> {
-                AplusCoursesApi.Course.Students(AplusCoursesApi.Course(42)).get(client, "token")
+                client.read("token") { it.students(42) }
             }
         }
-
-    @Test
-    fun `pagination path checks use segment boundaries and normalized paths`() {
-        val base = AplusClient.parseBaseUrl("https://aplus.test/api/v2/")
-        val urls = AplusUrlPolicy(base, base.webUrl)
-
-        assertFailsWith<AplusException> {
-            urls.resolvePageUrl("https://aplus.test/api/v20/courses/42/students")
-        }
-        assertFailsWith<AplusException> {
-            urls.resolvePageUrl("https://aplus.test/api/v2/../admin")
-        }
-        assertFailsWith<AplusException> {
-            urls.resolvePageUrl("https://aplus.test/api/v2/courses/%2e%2e/admin")
-        }
-    }
-
-    @Test
-    fun `pagination accepts an explicit default port on the configured origin`() {
-        val base = AplusClient.parseBaseUrl("https://aplus.test/api/v2/")
-        val urls = AplusUrlPolicy(base, base.webUrl)
-
-        assertEquals(
-            "https://aplus.test:443/api/v2/courses/42/students?page=2",
-            urls.resolvePageUrl("https://aplus.test:443/api/v2/courses/42/students?page=2"),
-        )
-    }
 
     @Test
     fun `authenticated absolute URLs must use the configured origin`() =
@@ -636,7 +352,7 @@ class AplusClientTest {
             val client = AplusClient("https://aplus.test/api/v2/", engine)
 
             assertFailsWith<AplusException> {
-                client.get("https://attacker.test/files/submission.zip", "secret-token")
+                client.downloadFile("https://attacker.test/files/submission.zip", "secret-token", 32)
             }
             assertEquals(0, engine.requestHistory.size)
         }
@@ -654,7 +370,7 @@ class AplusClientTest {
                 }
             val client = AplusClient("https://aplus.test/api/v2/", engine)
 
-            assertFailsWith<AplusException> { client.get("https://aplus.test/course/one") }
+            assertFailsWith<AplusException> { client.readText("https://aplus.test/course/one", 256) }
 
             assertEquals(1, engine.requestHistory.size)
         }
@@ -685,7 +401,7 @@ class AplusClientTest {
                 }
             val client = AplusClient("https://aplus.test/api/v2/", engine)
 
-            assertEquals("ok", client.get("https://aplus.test/files/start", "secret-token").bodyAsText())
+            assertEquals("ok", client.downloadFile("https://aplus.test/files/start", "secret-token", 32).decodeToString())
             assertEquals(2, engine.requestHistory.size)
         }
 
@@ -704,7 +420,7 @@ class AplusClientTest {
             val client = AplusClient("https://aplus.test/api/v2/", engine)
 
             assertFailsWith<AplusException> {
-                client.get("https://aplus.test/files/evil", "secret-token")
+                client.downloadFile("https://aplus.test/files/evil", "secret-token", 32)
             }
             assertEquals(1, engine.requestHistory.size)
         }
@@ -713,12 +429,16 @@ class AplusClientTest {
     fun `write error diagnostics are read with a hard byte bound`() =
         runBlocking {
             val body = ByteReadChannel("x".repeat(10_000))
-            val client = HttpClient(MockEngine { respond(body, HttpStatusCode.BadRequest) })
-            val response = client.get("https://aplus.test/write")
+            val client =
+                AplusClient(
+                    "https://aplus.test/api/v2/",
+                    MockEngine { respond(body, HttpStatusCode.BadRequest) },
+                    settings = AplusClientSettings(maxErrorBodyBytes = 256),
+                )
 
             val error =
                 assertFailsWith<AplusWriteException> {
-                    AplusResponseDecoder(256) {}.verifyWrite(response)
+                    client.write("token") { it.createGradedSubmission(42, GradeSubmissionRequest(listOf(1), 1)) }
                 }
 
             assertEquals(256, error.detail.length)
@@ -739,12 +459,16 @@ class AplusClientTest {
                     body.writeStringUtf8("diagnostic")
                     body.close()
                 }
-            val client = HttpClient(MockEngine { respond(body, HttpStatusCode.BadGateway) })
-            val response = client.get("https://aplus.test/write")
+            val client =
+                AplusClient(
+                    "https://aplus.test/api/v2/",
+                    MockEngine { respond(body, HttpStatusCode.BadGateway) },
+                    settings = AplusClientSettings(maxErrorBodyBytes = 256),
+                )
 
             val error =
                 assertFailsWith<AplusWriteException> {
-                    AplusResponseDecoder(256) {}.verifyWrite(response)
+                    client.write("token") { it.createGradedSubmission(42, GradeSubmissionRequest(listOf(1), 1)) }
                 }
 
             assertEquals("delayed diagnostic", error.detail)
@@ -756,51 +480,85 @@ class AplusClientTest {
     fun `request duration is recorded after the response body is consumed`() =
         runBlocking {
             val body = ByteChannel(autoFlush = true)
+            val entered = CompletableDeferred<Unit>()
+            val release = CompletableDeferred<Unit>()
             val durations = mutableListOf<Long>()
             val producer =
                 launch {
-                    delay(20.milliseconds)
+                    release.await()
                     body.writeStringUtf8("complete")
                     body.close()
                 }
             val client =
                 AplusClient(
                     "https://aplus.test/api/v2/",
-                    MockEngine { respond(body) },
+                    MockEngine {
+                        entered.complete(Unit)
+                        respond(body)
+                    },
                     settings = AplusClientSettings(onRequestDurationMillis = durations::add),
                 )
 
-            val response = client.get("https://aplus.test/file")
+            val response = async { client.readText("https://aplus.test/file", 32) }
+            entered.await()
             assertTrue(durations.isEmpty())
-
-            assertEquals("complete", client.readBodyAsText(response, 32))
+            release.complete(Unit)
+            assertEquals("complete", response.await().value)
             assertEquals(1, durations.size)
             producer.join()
+            client.close()
+        }
+
+    @Test
+    fun `every page of a listing is admitted and timed on its own`() =
+        runBlocking {
+            val durations = mutableListOf<Long>()
+            val engine =
+                MockEngine { request ->
+                    val page = request.url.parameters["page"]?.toIntOrNull() ?: 1
+                    respond(
+                        pagedJson(count = 3, next = if (page < 3) "?page=${page + 1}" else null, studentId = page.toLong()),
+                        headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
+                    )
+                }
+            val settings = AplusClientSettings(maxConcurrentRequests = 1, onRequestDurationMillis = { synchronized(durations) { durations += it } })
+            val client = AplusClient("https://aplus.test/api/v2/", engine, settings = settings)
+
+            assertEquals(listOf(1L, 2L, 3L), client.read("token") { it.students(42) }.map { it.id })
+            assertEquals(3, durations.size)
         }
 
     @Test
     fun `request concurrency is held until the response body is completed`() =
         runBlocking {
             var requests = 0
+            val firstBody = ByteChannel(autoFlush = true)
+            val entered = CompletableDeferred<Unit>()
             val client =
                 AplusClient(
                     "https://aplus.test/api/v2/",
                     MockEngine {
                         requests++
-                        respond("ok")
+                        if (requests == 1) {
+                            entered.complete(Unit)
+                            respond(firstBody)
+                        } else {
+                            respond("second")
+                        }
                     },
                     settings = AplusClientSettings(maxConcurrentRequests = 1),
                 )
 
-            val first = client.get("https://aplus.test/first")
-            val second = async { client.get("https://aplus.test/second") }
-            delay(20.milliseconds)
-
+            val first = async { client.readText("https://aplus.test/first", 32) }
+            entered.await()
+            val second = async(start = CoroutineStart.UNDISPATCHED) { client.readText("https://aplus.test/second", 32) }
             assertEquals(1, requests)
-            client.complete(first)
-            val response = second.await()
+            firstBody.writeStringUtf8("first")
+            firstBody.close()
+            assertEquals("first", first.await().value)
+            assertEquals("second", second.await().value)
             assertEquals(2, requests)
-            client.complete(response)
+            client.close()
         }
 
     private fun pageJson(

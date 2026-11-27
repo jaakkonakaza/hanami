@@ -92,6 +92,14 @@ class StudentRosterBoundaryTest {
         }
     }
 
+    @Test
+    fun `a student without an email is kept`() {
+        // A+ sends blank email addresses for accounts created from configurations or clones.
+        val roster = projectStudentRoster(listOf(student(1, email = ""), student(2, email = null)))
+
+        assertEquals(listOf("", null), roster.map { it.email })
+    }
+
     private fun student(
         id: Long,
         username: String? = "student-$id",

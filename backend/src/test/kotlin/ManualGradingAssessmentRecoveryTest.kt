@@ -246,7 +246,7 @@ class ManualGradingAssessmentRecoveryTest : ManualGradingTestSupport() {
                     "http://aplus.test/api/v2/",
                     MockEngine { request ->
                         if (request.url.encodedPath.endsWith("/exercises/100")) {
-                            jsonResponse("""{"display_name":"Manual","max_points":200,"exercise_info":null}""")
+                            jsonResponse("""{"id":100,"display_name":"Manual","max_points":200,"exercise_info":null}""")
                         } else {
                             jsonResponse(submissionJson())
                         }

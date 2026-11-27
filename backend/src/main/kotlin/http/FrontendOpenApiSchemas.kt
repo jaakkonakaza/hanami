@@ -79,10 +79,10 @@ private fun refineFrontendSchemas(schemas: MutableMap<String, JsonElement>) {
         "StudentDocumentSummary" to listOf("id"),
         "StaffDocumentResponse" to listOf("id"),
         "StudentDocumentResponse" to listOf("id"),
-        "Category" to listOf("id"),
-        "Phrase" to listOf("id"),
-        "CategoryView" to listOf("id"),
-        "ItemView" to listOf("id"),
+        "Rubric.Category" to listOf("id"),
+        "Rubric.Phrase" to listOf("id"),
+        "StudentAssessmentView.CategoryView" to listOf("id"),
+        "StudentAssessmentView.ItemView" to listOf("id"),
         "CreatedCodeQuestion" to listOf("id"),
         "CodeQuestionSummary" to listOf("id"),
         "CodeQuestionFileManifest" to listOf("id"),
@@ -107,7 +107,7 @@ private fun refineFrontendSchemas(schemas: MutableMap<String, JsonElement>) {
         ),
     )
     replaceProperties(
-        "GeneralItem",
+        "Assessment.GeneralItem",
         mapOf(
             "id" to generatedIdSchema(),
             "phraseId" to nullableGeneratedIdSchema(),

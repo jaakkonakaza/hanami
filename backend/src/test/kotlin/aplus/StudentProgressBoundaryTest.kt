@@ -1,6 +1,9 @@
 package fi.aalto.cs.hanami.aplus
 
-import fi.aalto.cs.hanami.aplus.internal.AplusPointsApi
+import fi.aalto.cs.aplus.client.dto.PointsDto
+import fi.aalto.cs.aplus.client.dto.PointsExerciseDto
+import fi.aalto.cs.aplus.client.dto.PointsModuleDto
+import fi.aalto.cs.aplus.client.dto.SubmissionBriefDto
 import fi.aalto.cs.hanami.courses.CourseStructureLimits
 import fi.aalto.cs.hanami.courses.DataFreshness
 import fi.aalto.cs.hanami.courses.ProgressWeek
@@ -281,6 +284,27 @@ class StudentProgressBoundaryTest {
     }
 
     @Test
+    fun `points earned against a maximum of zero are rejected at every level`() {
+        val zeroMaximumModule = module(1).copy(maxPoints = 0)
+
+        projectCoursePoints(progressBody(listOf(zeroMaximumModule)))
+        assertProgressError(CourseProgressValidationError.INVALID_MODULE) {
+            projectCoursePoints(progressBody(listOf(zeroMaximumModule.copy(points = 1))))
+        }
+        assertProgressError(CourseProgressValidationError.INVALID_EXERCISE) {
+            projectCoursePoints(
+                progressBody(
+                    listOf(module(1, exercises = listOf(exercise(1, points = 1).copy(maxPoints = 0)))),
+                ),
+            )
+        }
+        projectStudentPointsSummary(pointsBody())
+        assertProgressError(CourseProgressValidationError.INVALID_POINTS_SUMMARY) {
+            projectStudentPointsSummary(pointsBody().copy(points = 1))
+        }
+    }
+
+    @Test
     fun `serialized student snapshot accepts the byte ceiling and rejects one more byte`() {
         val empty = snapshotWithWeekName("")
         val fixedBytes = Json.encodeToString(empty).encodeToByteArray().size
@@ -297,25 +321,24 @@ class StudentProgressBoundaryTest {
         assertEquals(CourseProgressValidationError.SNAPSHOT_TOO_LARGE, error.validationError)
     }
 
-    private fun progressBody(
-        modules: List<AplusPointsApi.Points.Module>,
-    ) = AplusPointsApi.Points.ProgressBody(modules)
+    private fun progressBody(modules: List<PointsModuleDto>) = pointsBody().copy(modules = modules)
 
     private fun summaryBody(
         pointsByDifficulty: Map<String, Int> = emptyMap(),
         maxPointsByDifficulty: Map<String, Int> = emptyMap(),
-    ) = AplusPointsApi.Points.SummaryBody(
-        points = 0,
-        maxPoints = 0,
+    ) = pointsBody().copy(
         pointsByDifficulty = pointsByDifficulty,
         maxPointsByDifficulty = maxPointsByDifficulty,
     )
 
+    private fun pointsBody() = PointsDto(id = 1, username = "student", isExternal = false)
+
     private fun module(
         id: Long,
-        exercises: List<AplusPointsApi.Points.Exercise> = emptyList(),
-    ) = AplusPointsApi.Points.Module(
+        exercises: List<PointsExerciseDto> = emptyList(),
+    ) = PointsModuleDto(
         id = id,
+        name = "Week $id",
         maxPoints = 10,
         points = 0,
         exercises = exercises,
@@ -324,12 +347,13 @@ class StudentProgressBoundaryTest {
     private fun exercise(
         id: Long,
         points: Int = 0,
-        submissions: List<AplusPointsApi.Points.SubmissionWithPoints> = emptyList(),
+        submissions: List<SubmissionBriefDto> = emptyList(),
         bestSubmission: String? = submissions.lastOrNull()?.let { "https://aplus.test/api/v2/submissions/${it.id}/" },
-    ) = AplusPointsApi.Points.Exercise(
+    ) = PointsExerciseDto(
+        id = id,
+        name = "Exercise $id",
         bestSubmission = bestSubmission,
         submissionsWithPoints = submissions,
-        id = id,
         maxPoints = 10,
         points = points,
     )
@@ -338,7 +362,7 @@ class StudentProgressBoundaryTest {
         id: Long,
         time: String = "2027-01-01T00:00:00Z",
         grade: Int = 0,
-    ) = AplusPointsApi.Points.SubmissionWithPoints(
+    ) = SubmissionBriefDto(
         id = id,
         submissionTime = time,
         grade = grade,

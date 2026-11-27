@@ -92,11 +92,11 @@ class AplusStructureCacheTest {
                     }
 
                     request.url.encodedPath.endsWith("/exercises/100") -> {
-                        json("""{"display_name":"Visible","max_points":10,"exercise_info":null}""")
+                        json("""{"id":100,"display_name":"Visible","max_points":10,"exercise_info":null}""")
                     }
 
                     request.url.encodedPath.endsWith("/exercises/200") -> {
-                        json("""{"display_name":"Staff only","max_points":10,"exercise_info":null}""")
+                        json("""{"id":200,"display_name":"Staff only","max_points":10,"exercise_info":null}""")
                     }
 
                     else -> {

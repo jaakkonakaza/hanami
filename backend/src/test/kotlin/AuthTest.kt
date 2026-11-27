@@ -571,7 +571,7 @@ class AuthTest {
 
                 revoked = true
                 assertFailsWith<AplusUnauthorizedException> {
-                    aplus.get("http://aplus.test/api/v2/anything", TEACHER_TOKEN)
+                    aplus.readText("http://aplus.test/api/v2/anything", 1024, TEACHER_TOKEN)
                 }
                 assertFailsWith<InvalidTokenException> { tokens.identify(TEACHER_TOKEN) }
                 assertEquals(3, counter.get(), "the evicted token must be checked again immediately")

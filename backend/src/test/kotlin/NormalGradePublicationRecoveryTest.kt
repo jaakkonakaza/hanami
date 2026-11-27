@@ -1,5 +1,7 @@
 package fi.aalto.cs.hanami
 
+import fi.aalto.cs.hanami.aplus.AplusClient
+import fi.aalto.cs.hanami.aplus.AplusGateway
 import fi.aalto.cs.hanami.app.OperationalMetrics
 import fi.aalto.cs.hanami.courses.CourseEntry
 import fi.aalto.cs.hanami.grading.Assessment
@@ -26,6 +28,11 @@ import fi.aalto.cs.hanami.submissions.SubmissionContentService
 import fi.aalto.cs.hanami.submissions.SubmissionFileReference
 import fi.aalto.cs.hanami.submissions.SubmissionRecord
 import fi.aalto.cs.hanami.submissions.SubmissionSource
+import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.respond
+import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
+import io.ktor.http.headersOf
 import io.micrometer.prometheusmetrics.PrometheusConfig
 import io.micrometer.prometheusmetrics.PrometheusMeterRegistry
 import kotlinx.coroutines.CompletableDeferred
@@ -753,6 +760,74 @@ class NormalGradePublicationRecoveryTest : DatabaseTestSupport() {
         }
 
     @Test
+    fun `cancelled publish keeps the claim when A+ answers with an unreadable confirmation`() =
+        runBlocking {
+            val db = databaseWithCourse("publication-cancel-unreadable-${UUID.randomUUID()}")
+            val assessments = AssessmentStore(db)
+            val initiallyClaimed = claimedAssessment(db, assessments)
+            assertTrue(
+                assessments.releaseSendClaim(
+                    courseId = 1,
+                    exerciseId = 100,
+                    studentId = 12,
+                    expectedRevision = initiallyClaimed.revision,
+                    owner = "original-owner",
+                ),
+            )
+            val row = requireNotNull(assessments.get(1, 100, 12))
+            val source = readySubmissionSource()
+            val publishStarted = CompletableDeferred<Unit>()
+            val gateway =
+                AplusGateway(AplusClient("https://aplus.test/api/v2/", confirmationMissingExerciseMaximum()))
+            val publisher =
+                object : GradePublisher {
+                    override suspend fun publish(
+                        token: String,
+                        grade: GradePublication,
+                    ) {
+                        publishStarted.complete(Unit)
+                        awaitCancellation()
+                    }
+
+                    override suspend fun confirmation(
+                        token: String,
+                        grade: GradePublication,
+                    ) = gateway.confirmation(token, grade)
+                }
+            val submissionContent = SubmissionContentService(source)
+            val publication =
+                testGradePublicationService(
+                    publisher,
+                    source,
+                    assessments,
+                    submissionContent,
+                    null,
+                    ExposedAssessmentPublicationRecorder(db, testDatabaseDispatcher(db)),
+                    testDatabaseDispatcher(db),
+                )
+            val send =
+                launch {
+                    publication.send(
+                        request = teacherRequest(CourseEntry(testCourseConfiguration(), 1)),
+                        exerciseId = 100,
+                        row = row,
+                        rubric = normalRubric(),
+                        command = SendAssessmentCommand("<p>Feedback</p>", row.revision),
+                    )
+                }
+
+            withTimeout(5_000) { publishStarted.await() }
+            send.cancelAndJoin()
+
+            assertTrue(
+                requireNotNull(assessments.get(1, 100, 12)).sending,
+                "a confirmation Hanami cannot read leaves the delivery ambiguous and keeps its claim",
+            )
+            gateway.close()
+            submissionContent.close()
+        }
+
+    @Test
     fun `a claim lost after publishing surfaces reconciliation without recording`() =
         runBlocking {
             val db = databaseWithCourse("publication-lost-claim-${UUID.randomUUID()}")
@@ -1035,6 +1110,38 @@ private fun claimedAssessment(
     )
     return requireNotNull(assessments.get(1, 100, 12))
 }
+
+/**
+ * A landed publication can have an unreadable confirmation response.
+ * Missing exercise maxima must leave the send claim retained.
+ */
+private fun confirmationMissingExerciseMaximum() =
+    MockEngine { request ->
+        val body =
+            when (request.url.encodedPath) {
+                "/api/v2/exercises/100/submissions/12" -> {
+                    """{"count": 1, "next": null, "previous": null, "results": [{"id": 900, "grade": 8}]}"""
+                }
+
+                "/api/v2/submissions/900" -> {
+                    """
+                    {
+                      "id": 900, "feedback": "", "html_url": "https://aplus.test/submissions/900",
+                      "status": "ready", "grade": 8, "exercise": {"id": 100}, "files": [],
+                      "submitters": [{"id": 12, "username": "u12", "is_external": false}], "grading_data": {}
+                    }
+                    """.trimIndent()
+                }
+
+                else -> {
+                    error("Unexpected A+ request: ${request.url}")
+                }
+            }
+        respond(
+            content = body,
+            headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
+        )
+    }
 
 private fun normalRubric() =
     Rubric(

@@ -1,8 +1,9 @@
 package fi.aalto.cs.hanami.aplus
 
-import fi.aalto.cs.hanami.aplus.internal.AplusCourseStructureApi
-import fi.aalto.cs.hanami.aplus.internal.AplusCoursesApi
-import fi.aalto.cs.hanami.aplus.internal.AplusExercisesApi
+import fi.aalto.cs.aplus.client.dto.ExerciseDto
+import fi.aalto.cs.aplus.client.dto.ExerciseModuleDto
+import fi.aalto.cs.aplus.client.dto.StudentDto
+import fi.aalto.cs.aplus.client.dto.StudentField
 import fi.aalto.cs.hanami.concurrency.mapConcurrent
 import fi.aalto.cs.hanami.courseconfig.CourseConfig
 import fi.aalto.cs.hanami.courses.CourseAssignment
@@ -37,7 +38,7 @@ private suspend fun fetchExerciseForms(
 ): Map<Long, ProjectedExerciseForm> {
     val forms =
         mapConcurrent(exercises, concurrency) { exercise ->
-            val body = AplusExercisesApi.Exercise(exercise.id).get(aplus, token)
+            val body = aplus.read(token) { it.exercise(exercise.id) }
             exercise.id to projectExerciseForm(body, languages)
         }.toMap()
     requireExerciseFormTotalWithinLimit(forms)
@@ -140,9 +141,7 @@ internal data class CourseStructureBase(
     }
 }
 
-internal fun validatedCourseModules(
-    modules: List<AplusCourseStructureApi.Exercises.CourseModule>,
-): List<ProjectedCourseModule> {
+internal fun validatedCourseModules(modules: List<ExerciseModuleDto>): List<ProjectedCourseModule> {
     requireValidCourseStructure(
         modules.size <= CourseStructureLimits.MAX_WEEKS,
         CourseStructureValidationError.TOO_MANY_WEEKS,
@@ -167,7 +166,10 @@ internal fun validatedCourseModules(
         )
         val exercises =
             module.exercises.mapNotNull { exercise ->
+                // A+ sends false, null, or [] for exercises with no submittable files.
+                // An omitted value also decodes as false.
                 if (!exercise.hasSubmittableFiles) return@mapNotNull null
+                // Zero max_points is legal in listings. GradePublicationPreparer rejects it before publishing.
                 requireValidCourseStructure(
                     exercise.id.isJavaScriptSafePositiveInteger() &&
                         exercise.displayName.isValidBoundedText(CourseStructureLimits.MAX_EXERCISE_NAME_CHARS) &&
@@ -215,53 +217,47 @@ private fun buildWeeks(
     }
 
 internal fun projectExerciseForm(
-    body: AplusExercisesApi.Exercise.Body,
+    body: ExerciseDto,
     languages: Set<String>,
 ): ProjectedExerciseForm {
     val info = body.exerciseInfo ?: return ProjectedExerciseForm(emptyList())
-    val specs = info.formSpec.orEmpty()
+    val specs = info.formSpec
     requireValidCourseStructure(
         specs.size <= CourseStructureLimits.MAX_FORM_FIELDS_PER_EXERCISE,
         CourseStructureValidationError.TOO_MANY_FORM_FIELDS,
     )
-    languages.forEach { language ->
+    // form_i18n maps untranslated titles to language maps, with one entry per field.
+    requireValidCourseStructure(
+        info.formI18n.size <= CourseStructureLimits.MAX_FORM_FIELDS_PER_EXERCISE,
+        CourseStructureValidationError.TOO_MANY_FORM_FIELDS,
+    )
+    specs.forEach { spec ->
         requireValidCourseStructure(
-            info.formI18n
-                ?.get(language)
-                .orEmpty()
-                .size <= CourseStructureLimits.MAX_FORM_FIELDS_PER_EXERCISE,
-            CourseStructureValidationError.TOO_MANY_FORM_FIELDS,
+            spec.type.isValidBoundedText(CourseStructureLimits.MAX_FORM_FIELD_TYPE_CHARS),
+            CourseStructureValidationError.INVALID_FILE_FIELD,
         )
     }
     val keys = HashSet<String>()
+    // A+ accepts only the exact lowercase type "file". Treating "File" as a file would offer an invalid upload.
     val fields =
-        specs
-            .onEach { spec ->
-                requireValidCourseStructure(
-                    spec.type.isValidBoundedText(CourseStructureLimits.MAX_FORM_FIELD_TYPE_CHARS),
-                    CourseStructureValidationError.INVALID_FILE_FIELD,
-                )
-            }.filter { it.type.equals("file", ignoreCase = true) }
-            .map { spec ->
-                requireValidCourseStructure(
-                    spec.key.isValidBoundedText(CourseStructureLimits.MAX_FILE_FIELD_KEY_CHARS),
-                    CourseStructureValidationError.INVALID_FILE_FIELD,
-                )
-                requireValidCourseStructure(
-                    keys.add(spec.key),
-                    CourseStructureValidationError.DUPLICATE_FILE_FIELD_KEY,
-                )
-                val defaultFilename = validatedFilename(spec.title)
-                val localized =
-                    languages
-                        .mapNotNull { language ->
-                            info.formI18n
-                                ?.get(language)
-                                ?.get(spec.key)
-                                ?.let { language to validatedFilename(it) }
-                        }.toMap()
-                ProjectedFileField(spec.key, defaultFilename, localized)
-            }
+        info.fileFields().map { spec ->
+            requireValidCourseStructure(
+                spec.key.isValidBoundedText(CourseStructureLimits.MAX_FILE_FIELD_KEY_CHARS),
+                CourseStructureValidationError.INVALID_FILE_FIELD,
+            )
+            requireValidCourseStructure(
+                keys.add(spec.key),
+                CourseStructureValidationError.DUPLICATE_FILE_FIELD_KEY,
+            )
+            // Translations are exact filenames. Only fallback titles can carry the mooc-grader i18n_ prefix.
+            val translations = info.formI18n[spec.title].orEmpty()
+            val localized =
+                languages
+                    .mapNotNull { language ->
+                        translations[language]?.let { language to validatedFilename(it) }
+                    }.toMap()
+            ProjectedFileField(spec.key, validatedFilename(spec.filename), localized)
+        }
     validateUniqueFilenames(fields, languages)
     return ProjectedExerciseForm(fields)
 }
@@ -311,9 +307,8 @@ internal suspend fun fetchStudents(
     entry: CourseEntry,
 ): List<StudentView> =
     timedSnapshotOperation("Fetch students") {
-        AplusCoursesApi.Course
-            .Students(AplusCoursesApi.Course(entry.id))
-            .get(aplus, token, maxResults = StudentRosterLimits.MAX_STUDENTS)
+        aplus
+            .read(token) { it.students(entry.id, maxResults = StudentRosterLimits.MAX_STUDENTS) }
             .let { projectAplusStudents(it, aplus) }
     }
 
@@ -325,18 +320,15 @@ internal suspend fun fetchStudentsByIds(
 ): List<StudentView> {
     if (studentIds.isEmpty()) return emptyList()
     return timedSnapshotOperation("Fetch selected students") {
-        AplusCoursesApi.Course
-            .Students(
-                parent = AplusCoursesApi.Course(entry.id),
-                field = "id",
-                values = studentIds.sorted().joinToString(","),
-            ).get(aplus, token, maxResults = studentIds.size)
-            .let { projectAplusStudents(it, aplus, studentIds) }
+        aplus
+            .read(token) {
+                it.students(entry.id, StudentField.ID, studentIds.sorted().map(Long::toString), maxResults = studentIds.size)
+            }.let { projectAplusStudents(it, aplus, studentIds) }
     }
 }
 
 private fun projectAplusStudents(
-    raw: List<AplusCoursesApi.Course.Students.Student>,
+    raw: List<StudentDto>,
     aplus: AplusClient,
     requestedIds: Set<Long>? = null,
 ): List<StudentView> {
@@ -352,12 +344,17 @@ private fun projectAplusStudents(
     }
 }
 
-private fun AplusCoursesApi.Course.Students.Student.toStudentView(aplus: AplusClient): StudentView {
+/**
+ * [StudentDto.email] can be blank for accounts created from course configurations or clones.
+ * Roster identity uses the student ID.
+ */
+private fun StudentDto.toStudentView(aplus: AplusClient): StudentView {
+    val participantPage = summaryHtml
     requireAplusProjection(
-        summaryHtml == null ||
+        participantPage == null ||
             (
-                summaryHtml.length <= StudentRosterLimits.MAX_PARTICIPANT_URL_CHARS &&
-                    summaryHtml.none(Char::isISOControl)
+                participantPage.length <= StudentRosterLimits.MAX_PARTICIPANT_URL_CHARS &&
+                    participantPage.none(Char::isISOControl)
             ),
         "INVALID_STUDENT_PARTICIPANT_URL",
     )
@@ -368,7 +365,7 @@ private fun AplusCoursesApi.Course.Students.Student.toStudentView(aplus: AplusCl
         email = email,
         studentId = studentId,
         tagSlugs = tagSlugs,
-        participantPageUrl = summaryHtml?.let(aplus::validateAplusUrl),
+        participantPageUrl = participantPage?.let(aplus::validateAplusUrl),
     )
 }
 
@@ -383,11 +380,7 @@ internal suspend fun buildCourseStructureBase(
         coroutineScope {
             val config = async { entry.courseConfigUrl?.let { CourseConfig.fetch(it, outboundResources) } }
             val courseModules =
-                async {
-                    AplusCourseStructureApi
-                        .Exercises(AplusCoursesApi.Course(entry.id))
-                        .get(aplus, token, CourseStructureLimits.MAX_WEEKS)
-                }
+                async { aplus.read(token) { it.exerciseModules(entry.id) } }
             config.await() to courseModules.await()
         }
     val modules = validatedCourseModules(courseModules)
@@ -465,12 +458,7 @@ internal fun requireCourseSnapshotFits(snapshot: CourseSnapshot) {
     )
 }
 
-private fun validatedFilename(value: String): String {
-    requireValidCourseStructure(
-        value.isValidBoundedText(CourseStructureLimits.MAX_FILENAME_CHARS + I18N_FILENAME_PREFIX.length),
-        CourseStructureValidationError.INVALID_FILE_FIELD,
-    )
-    val filename = value.substringAfterLast(I18N_FILENAME_PREFIX)
+private fun validatedFilename(filename: String): String {
     val segments = filename.split('/')
     requireValidCourseStructure(
         filename.isValidBoundedText(CourseStructureLimits.MAX_FILENAME_CHARS) &&
@@ -492,5 +480,3 @@ private fun requireValidCourseStructure(
 ) {
     if (!condition) throw CourseStructureValidationException(error)
 }
-
-private const val I18N_FILENAME_PREFIX = "i18n_"

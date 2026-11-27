@@ -1,6 +1,7 @@
 package fi.aalto.cs.hanami.aplus
 
-import fi.aalto.cs.hanami.aplus.internal.AplusCourseStructureApi
+import fi.aalto.cs.aplus.client.dto.ExerciseBriefDto
+import fi.aalto.cs.aplus.client.dto.ExerciseModuleDto
 import fi.aalto.cs.hanami.courses.CourseSnapshot
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
@@ -11,14 +12,14 @@ class CourseStructureMapperTest {
     @Test
     fun `course structure rejects duplicate upstream identities`() {
         val exercise =
-            AplusCourseStructureApi.Exercises.Exercise(
+            ExerciseBriefDto(
                 id = 100,
                 displayName = "Exercise",
                 maxPoints = 10,
                 hasSubmittableFiles = true,
             )
         val module =
-            AplusCourseStructureApi.Exercises.CourseModule(
+            ExerciseModuleDto(
                 id = 10,
                 displayName = "Week 1",
                 exercises =

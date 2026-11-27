@@ -26,7 +26,7 @@ internal fun submissionBody(
     time: String,
     metadata: SubmissionBodyMetadata = SubmissionBodyMetadata(),
 ): String {
-    val submitterJson = submitters.joinToString(",", "[", "]") { """{"id":$it,"url":"u"}""" }
+    val submitterJson = submitters.joinToString(",", "[", "]") { """{"id":$it,"url":"u","username":"u$it","is_external":false}""" }
     val files =
         when (id) {
             501L -> {
@@ -48,7 +48,7 @@ internal fun submissionBody(
           "submission_time": "$time",
           "exercise": {"id": 100, "max_points": 10},
           "files": $files, "submitters": $submitterJson,
-          "grader": ${metadata.graderId?.let { """{"id":$it}""" } ?: "null"},
+          "grader": ${metadata.graderId?.let { """{"id":$it,"username":"u$it","is_external":false}""" } ?: "null"},
           "grading_data": ${metadata.gradingData ?: "null"}
         }
         """.trimIndent()

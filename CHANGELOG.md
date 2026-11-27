@@ -17,6 +17,11 @@ and this project uses [Calendar Versioning](https://calver.org/) in the form
 - The release process description in `RELEASING.md` and this changelog.
 - A+ submission tags in grading queues, grading workspaces, and feedback file cards.
 
+### Changed
+
+- Use the published A+ client library.
+
 ### Fixed
 
+- Correct localized submission filenames and A+ file-field detection.
 - Prevent HTTP client limits from unnecessarily throttling A+ requests.

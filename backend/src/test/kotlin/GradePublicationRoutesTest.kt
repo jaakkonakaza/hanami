@@ -3,9 +3,6 @@ package fi.aalto.cs.hanami
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
 import java.io.IOException
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -123,7 +120,7 @@ class GradePublicationRoutesTest : GradingRouteTestSupport() {
             assertTrue(""""students_by_user_id":[12]""" in payload)
             assertTrue(""""points":8""" in payload)
             assertTrue("Rendered feedback" in payload)
-            assertTrue("grading_data" in payload)
+            assertFalse("grading_data" in payload)
 
             val get = client.get("/internal/frontend/courses/1/grading/100/assessments/12") { tokenHeader(ASSISTANT_TOKEN) }
             assertTrue(""""status":"SENT"""" in get.bodyAsText())
@@ -201,30 +198,7 @@ class GradePublicationRoutesTest : GradingRouteTestSupport() {
             assertFalse("assistant_feedback" in payload, payload)
             assertFalse("Internal grader note" in payload, payload)
             assertFalse("Private annotation" in payload, payload)
-            assertTrue("Student-visible annotation" in payload, payload)
-            val gradingData =
-                Json
-                    .parseToJsonElement(
-                        Json
-                            .parseToJsonElement(payload)
-                            .jsonObject
-                            .getValue("grading_data")
-                            .jsonPrimitive.content,
-                    ).jsonObject
-            val published = gradingData.getValue("hanami").jsonObject
-            assertEquals("1", published.getValue("schemaVersion").jsonPrimitive.content)
-            listOf(
-                "submissionId",
-                "memberIds",
-                "rubricRevision",
-                "rubricStructureHash",
-                "rubricSnapshot",
-                "staffNotes",
-                "authorUserId",
-            ).forEach { field ->
-                assertFalse(field in published, "$field leaked in $gradingData")
-            }
-            assertTrue("Nice work" in published.getValue("generalFeedback").jsonPrimitive.content)
+            assertFalse("grading_data" in payload, payload)
             val stored =
                 client
                     .get("/internal/frontend/courses/1/grading/100/assessments/12") {

@@ -9,8 +9,19 @@ export type ClientOptions = {
  */
 export type AllCoursesResponse = {
 	aplusUrl: string;
-	courses: Array<Entry>;
+	courses: Array<AllCoursesResponseEntry>;
 	nextCursor?: string | null;
+};
+
+/**
+ * AllCoursesResponse.Entry
+ */
+export type AllCoursesResponseEntry = {
+	id: number;
+	languages: Array<string>;
+	ltiLoginUrl?: string | null;
+	name: string;
+	slug: string;
 };
 
 /**
@@ -35,10 +46,10 @@ export type Assessment = {
 	generalFeedback?: string;
 	memberIds?: Array<number>;
 	rubricRevision?: number | null;
-	rubricSnapshot?: Rubric;
+	rubricSnapshot?: Rubric2;
 	rubricStructureHash?: string | null;
 	selections?: {
-		[key: string]: CategorySelection;
+		[key: string]: AssessmentCategorySelection;
 	};
 	sourceExcerpts?: {
 		[key: string]: SourceExcerpt;
@@ -46,6 +57,44 @@ export type Assessment = {
 	staffNotes?: string;
 	submissionId?: number | null;
 };
+
+/**
+ * Assessment.CategorySelection
+ */
+export type AssessmentCategorySelection = {
+	comment?: string;
+	grade?: number | null;
+	items?: Array<AssessmentGeneralItem>;
+	pointsOverride?: number | null;
+	rating?: AssessmentRatingSnapshot;
+	ratingId?: string | null;
+	reviewed?: boolean;
+};
+
+/**
+ * Assessment.GeneralItem
+ */
+export type AssessmentGeneralItem = {
+	authorUserId?: number | null;
+	content?: string;
+	id: string;
+	phraseId?: string | null;
+	tone?: string;
+};
+
+/**
+ * Assessment.RatingSnapshot
+ */
+export type AssessmentRatingSnapshot = {
+	descriptor: {
+		[key: string]: string;
+	};
+	maxPoints: number;
+	points: number;
+	title: {
+		[key: string]: string;
+	};
+} | null;
 
 /**
  * AssessmentDraft
@@ -182,53 +231,6 @@ export type AutoAssignResult = {
 };
 
 /**
- * Category
- */
-export type Category = {
-	gradeScale?: GradeScale;
-	id: string;
-	levels?: Array<Level>;
-	maxPoints?: number;
-	phrases?: Array<Phrase>;
-	title: {
-		[key: string]: string;
-	};
-};
-
-/**
- * CategorySelection
- */
-export type CategorySelection = {
-	comment?: string;
-	grade?: number | null;
-	items?: Array<GeneralItem>;
-	pointsOverride?: number | null;
-	rating?: RatingSnapshot;
-	ratingId?: string | null;
-	reviewed?: boolean;
-};
-
-/**
- * CategoryView
- */
-export type CategoryView = {
-	comment: string;
-	id: string;
-	items: Array<ItemView>;
-	maxPoints: number;
-	phraseTexts: {
-		[key: string]: {
-			[key: string]: string;
-		};
-	};
-	points?: number | null;
-	rating?: RatingSnapshot;
-	title: {
-		[key: string]: string;
-	};
-};
-
-/**
  * CodeQuestionAnnotation
  */
 export type CodeQuestionAnnotation = {
@@ -310,17 +312,6 @@ export type CodeQuestionSummary = {
 	studentUsername: string | null;
 	title: string;
 	updatedAtMillis: number;
-};
-
-/**
- * Column
- */
-export type Column = {
-	fraction: number;
-	id: string;
-	title: {
-		[key: string]: string;
-	};
 };
 
 /**
@@ -438,7 +429,7 @@ export type CourseRefreshJob = {
  */
 export type CourseResponse = {
 	aplusUrl: string;
-	course: FiAaltoCsHanamiCoursesCoursesResponseEntry;
+	course: CoursesResponseEntry;
 };
 
 /**
@@ -488,8 +479,21 @@ export type CourseWeek = {
  */
 export type CoursesResponse = {
 	aplusUrl: string;
-	courses: Array<FiAaltoCsHanamiCoursesCoursesResponseEntry>;
+	courses: Array<CoursesResponseEntry>;
 	nextCursor?: string | null;
+};
+
+/**
+ * CoursesResponse.Entry
+ */
+export type CoursesResponseEntry = {
+	available: boolean;
+	highlightLanguages: Array<string>;
+	id: number;
+	languages: Array<string>;
+	name: string;
+	role: 'NONE' | 'STUDENT' | 'ASSISTANT' | 'TEACHER';
+	slug: string;
 };
 
 /**
@@ -547,17 +551,6 @@ export type EmailResult = {
 	recipients: Array<string>;
 	sent: boolean;
 	updatedAtMillis: number;
-};
-
-/**
- * Entry
- */
-export type Entry = {
-	id: number;
-	languages: Array<string>;
-	ltiLoginUrl?: string | null;
-	name: string;
-	slug: string;
 };
 
 /**
@@ -627,25 +620,6 @@ export type FileAnnotationDraft = {
 	staffOnly: boolean;
 	tone: 'good' | 'improve' | 'info' | 'note';
 };
-
-/**
- * GeneralItem
- */
-export type GeneralItem = {
-	authorUserId?: number | null;
-	content?: string;
-	id: string;
-	phraseId?: string | null;
-	tone?: string;
-};
-
-/**
- * GradeScale
- */
-export type GradeScale = {
-	max: number;
-	step: number;
-} | null;
 
 /**
  * GraderExerciseWorkload
@@ -743,11 +717,19 @@ export type GradingQueueEntry = {
 	graderUserId: number | null;
 	gradingMode: 'AUTOMATIC' | 'MANUAL';
 	languageTags: Array<string>;
-	members: Array<Member>;
+	members: Array<GradingQueueEntryMember>;
 	studentId: number;
 	submissionId: number | null;
 	submissionTags: Array<string>;
 	submissionTime: string | null;
+};
+
+/**
+ * GradingQueueEntry.Member
+ */
+export type GradingQueueEntryMember = {
+	fullName: string | null;
+	id: number;
 };
 
 /**
@@ -762,27 +744,6 @@ export type GradingQueueSummary = {
 };
 
 /**
- * ItemView
- */
-export type ItemView = {
-	content: string;
-	id: string;
-	phraseId?: string | null;
-	tone: string;
-};
-
-/**
- * Level
- */
-export type Level = {
-	columnId: string;
-	descriptor: {
-		[key: string]: string;
-	};
-	id: string;
-};
-
-/**
  * MeResponse
  */
 export type MeResponse = {
@@ -794,35 +755,12 @@ export type MeResponse = {
 };
 
 /**
- * Member
- */
-export type Member = {
-	fullName: string | null;
-	id: number;
-};
-
-/**
  * ModuleFileLatest
  */
 export type ModuleFileLatest = {
 	filename: string;
 	latestBestSubmissionExerciseId?: number | null;
 	latestBestSubmissionId?: number | null;
-};
-
-/**
- * Phrase
- */
-export type Phrase = {
-	group?: {
-		[key: string]: string;
-	} | null;
-	id: string;
-	points?: number | null;
-	text: {
-		[key: string]: string;
-	};
-	tone?: string;
 };
 
 /**
@@ -850,22 +788,8 @@ export type ProgressWeek = {
  */
 export type PublicCourseResponse = {
 	aplusUrl: string;
-	course: Entry;
+	course: AllCoursesResponseEntry;
 };
-
-/**
- * RatingSnapshot
- */
-export type RatingSnapshot = {
-	descriptor: {
-		[key: string]: string;
-	};
-	maxPoints: number;
-	points: number;
-	title: {
-		[key: string]: string;
-	};
-} | null;
 
 /**
  * ReadyAssessmentPage
@@ -895,8 +819,79 @@ export type RevisionBody = {
  */
 export type Rubric = {
 	aggregation: 'sum' | 'average';
-	categories: Array<Category>;
-	columns?: Array<Column>;
+	categories: Array<RubricCategory>;
+	columns?: Array<RubricColumn>;
+	outputMaxPoints?: number | null;
+	title: string;
+	type: 'matrix' | 'points' | 'scale';
+};
+
+/**
+ * Rubric.Category
+ */
+export type RubricCategory = {
+	gradeScale?: RubricGradeScale;
+	id: string;
+	levels?: Array<RubricLevel>;
+	maxPoints?: number;
+	phrases?: Array<RubricPhrase>;
+	title: {
+		[key: string]: string;
+	};
+};
+
+/**
+ * Rubric.Column
+ */
+export type RubricColumn = {
+	fraction: number;
+	id: string;
+	title: {
+		[key: string]: string;
+	};
+};
+
+/**
+ * Rubric.GradeScale
+ */
+export type RubricGradeScale = {
+	max: number;
+	step: number;
+} | null;
+
+/**
+ * Rubric.Level
+ */
+export type RubricLevel = {
+	columnId: string;
+	descriptor: {
+		[key: string]: string;
+	};
+	id: string;
+};
+
+/**
+ * Rubric.Phrase
+ */
+export type RubricPhrase = {
+	group?: {
+		[key: string]: string;
+	} | null;
+	id: string;
+	points?: number | null;
+	text: {
+		[key: string]: string;
+	};
+	tone?: string;
+};
+
+/**
+ * Rubric2
+ */
+export type Rubric2 = {
+	aggregation: 'sum' | 'average';
+	categories: Array<RubricCategory>;
+	columns?: Array<RubricColumn>;
 	outputMaxPoints?: number | null;
 	title: string;
 	type: 'matrix' | 'points' | 'scale';
@@ -1006,6 +1001,7 @@ export type StoredCommentBlock = {
 	content: string;
 	id: string;
 	staffOnly?: boolean;
+	type: 'comment';
 };
 
 /**
@@ -1015,6 +1011,7 @@ export type StoredCommentBlockDraft = {
 	content: string;
 	id: string;
 	staffOnly?: boolean;
+	type: 'comment';
 };
 
 /**
@@ -1073,6 +1070,7 @@ export type StoredDocumentDraftBlock =
 export type StoredFileBlock = {
 	id: string;
 	ref: StoredFileReference;
+	type: 'file';
 };
 
 /**
@@ -1081,6 +1079,7 @@ export type StoredFileBlock = {
 export type StoredFileBlockDraft = {
 	id: string;
 	ref: StoredFileReference;
+	type: 'file';
 };
 
 /**
@@ -1131,7 +1130,7 @@ export type StudentAssessmentSummaryPage = {
  */
 export type StudentAssessmentView = {
 	aggregation: 'sum' | 'average';
-	categories: Array<CategoryView>;
+	categories: Array<StudentAssessmentViewCategoryView>;
 	exerciseId: number;
 	feedbackLanguage: string;
 	fileAnnotations: {
@@ -1148,6 +1147,36 @@ export type StudentAssessmentView = {
 	totalPoints: number;
 	type: 'matrix' | 'points' | 'scale';
 	unroundedTotal: number;
+};
+
+/**
+ * StudentAssessmentView.CategoryView
+ */
+export type StudentAssessmentViewCategoryView = {
+	comment: string;
+	id: string;
+	items: Array<StudentAssessmentViewItemView>;
+	maxPoints: number;
+	phraseTexts: {
+		[key: string]: {
+			[key: string]: string;
+		};
+	};
+	points?: number | null;
+	rating?: AssessmentRatingSnapshot;
+	title: {
+		[key: string]: string;
+	};
+};
+
+/**
+ * StudentAssessmentView.ItemView
+ */
+export type StudentAssessmentViewItemView = {
+	content: string;
+	id: string;
+	phraseId?: string | null;
+	tone: string;
 };
 
 /**
@@ -1205,6 +1234,7 @@ export type StudentPointsSummary = {
 export type StudentStoredCommentBlock = {
 	content: string;
 	id: string;
+	type: 'comment';
 };
 
 /**
@@ -1238,6 +1268,7 @@ export type StudentStoredDocumentContract = {
 export type StudentStoredFileBlock = {
 	id: string;
 	ref: StoredFileReference;
+	type: 'file';
 };
 
 /**
@@ -1376,19 +1407,6 @@ export type VersionedCourseConfiguration = {
 	tags?: Array<CourseTag>;
 	templates: CourseTemplateSettings;
 	visibleTagSlugs?: Array<string>;
-};
-
-/**
- * fi.aalto.cs.hanami.courses.CoursesResponse.Entry
- */
-export type FiAaltoCsHanamiCoursesCoursesResponseEntry = {
-	available: boolean;
-	highlightLanguages: Array<string>;
-	id: number;
-	languages: Array<string>;
-	name: string;
-	role: 'NONE' | 'STUDENT' | 'ASSISTANT' | 'TEACHER';
-	slug: string;
 };
 
 export type GetCourseConfigurationsData = {

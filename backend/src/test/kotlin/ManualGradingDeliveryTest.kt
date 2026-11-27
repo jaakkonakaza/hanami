@@ -280,7 +280,7 @@ class ManualGradingDeliveryTest : ManualGradingTestSupport() {
                     MockEngine { request ->
                         if (request.url.encodedPath.endsWith("/exercises/100")) {
                             return@MockEngine jsonResponse(
-                                """{"display_name":"Manual","max_points":200,"exercise_info":null}""",
+                                """{"id":100,"display_name":"Manual","max_points":200,"exercise_info":null}""",
                             )
                         }
                         submissionCalls += 1
@@ -472,7 +472,7 @@ class ManualGradingDeliveryTest : ManualGradingTestSupport() {
                     MockEngine { request ->
                         if (request.url.encodedPath.endsWith("/exercises/100")) {
                             return@MockEngine jsonResponse(
-                                """{"display_name":"Manual","max_points":6,"exercise_info":null}""",
+                                """{"id":100,"display_name":"Manual","max_points":6,"exercise_info":null}""",
                             )
                         }
                         submissionCalls += 1

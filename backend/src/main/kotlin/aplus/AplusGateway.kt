@@ -1,9 +1,6 @@
 package fi.aalto.cs.hanami.aplus
 
-import fi.aalto.cs.hanami.aplus.internal.AplusCoursesApi
-import fi.aalto.cs.hanami.aplus.internal.AplusExercisesApi
-import fi.aalto.cs.hanami.aplus.internal.AplusSubmissionsApi
-import fi.aalto.cs.hanami.aplus.internal.AplusUsersApi
+import fi.aalto.cs.aplus.client.dto.GradeSubmissionRequest
 import fi.aalto.cs.hanami.auth.AuthorizationScopeId
 import fi.aalto.cs.hanami.auth.Identity
 import fi.aalto.cs.hanami.auth.IdentitySource
@@ -36,7 +33,11 @@ import fi.aalto.cs.hanami.submissions.GradingSubmissionSummary
 import fi.aalto.cs.hanami.submissions.SubmissionFileReference
 import fi.aalto.cs.hanami.submissions.SubmissionRecord
 import fi.aalto.cs.hanami.submissions.SubmissionSource
-import fi.aalto.cs.hanami.submissions.readSubmissionFile
+import java.util.HexFormat
+
+private const val MAX_SUBMISSION_BODY_BYTES = 4 * 1024 * 1024
+private const val MAX_EXERCISE_SUMMARY_BODY_BYTES = 64 * 1024
+private const val MAX_CONFIRMATION_CANDIDATES = 100
 
 internal class AplusGateway(
     private val client: AplusClient,
@@ -129,7 +130,7 @@ internal class AplusGateway(
 
     override suspend fun currentIdentity(token: String): Identity =
         authenticatedRead(token) {
-            projectIdentity(AplusUsersApi.Users.Me().get(client, token), client)
+            projectIdentity(client.read(token, notifyUnauthorizedListeners = false) { it.me() }, client)
         }
 
     override suspend fun profile(
@@ -151,7 +152,7 @@ internal class AplusGateway(
                 .get(MetadataKey(courseId, AuthorizationScopeId.fromToken(token))) {
                     projectExternalCourse(
                         courseId,
-                        AplusCoursesApi.Course(courseId).get(client, token),
+                        client.read(token) { it.course(courseId) },
                         client,
                     )
                 }.value
@@ -164,9 +165,8 @@ internal class AplusGateway(
         authenticatedRead(token) {
             courseTags
                 .get(MetadataKey(courseId, AuthorizationScopeId.fromToken(token))) {
-                    AplusCoursesApi.Course
-                        .UserTags(AplusCoursesApi.Course(courseId))
-                        .get(client, token, CourseConfigurationValidator.MAX_TAGS)
+                    client
+                        .read(token) { it.usertags(courseId, CourseConfigurationValidator.MAX_TAGS) }
                         .let(::projectExternalCourseTags)
                 }.value
         }
@@ -266,7 +266,7 @@ internal class AplusGateway(
     ): SubmissionRecord =
         authenticatedRead(token) {
             projectSubmissionDetail(
-                body = AplusSubmissionsApi.Submission(submissionId).getDetail(client, token),
+                body = client.read(token, maxBytes = MAX_SUBMISSION_BODY_BYTES) { it.submission(submissionId) },
                 expectedSubmissionId = submissionId,
                 validateUrl = client::validateAplusUrl,
             )
@@ -279,7 +279,7 @@ internal class AplusGateway(
         authenticatedRead(token) {
             projectExerciseSummary(
                 exerciseId,
-                AplusExercisesApi.Exercise(exerciseId).getSummary(client, token),
+                client.read(token, maxBytes = MAX_EXERCISE_SUMMARY_BODY_BYTES) { it.exercise(exerciseId) },
             )
         }
 
@@ -289,12 +289,7 @@ internal class AplusGateway(
         maxBytes: Int,
     ): ByteArray =
         authenticatedRead(token) {
-            val response = client.get(file.url, token)
-            try {
-                readSubmissionFile(response, maxBytes)
-            } finally {
-                client.complete(response)
-            }
+            client.downloadFile(file.url, token, maxBytes)
         }
 
     override suspend fun gradingSubmissions(
@@ -304,9 +299,7 @@ internal class AplusGateway(
     ): List<GradingSubmissionSummary> =
         authenticatedRead(token) {
             projectSubmissionData(
-                AplusCoursesApi.Course
-                    .SubmissionData(AplusCoursesApi.Course(courseId), exerciseId)
-                    .get(client, token),
+                client.read(token) { it.exerciseSubmissionData(courseId, exerciseId) },
             ).submissions
         }
 
@@ -317,9 +310,7 @@ internal class AplusGateway(
     ): Map<Long, List<String>> =
         authenticatedRead(token) {
             projectSubmissionData(
-                AplusCoursesApi.Course
-                    .SubmissionData(AplusCoursesApi.Course(courseId), exerciseId)
-                    .get(client, token),
+                client.read(token) { it.exerciseSubmissionData(courseId, exerciseId) },
             ).tagsBySubmission
         }
 
@@ -327,16 +318,16 @@ internal class AplusGateway(
         token: String,
         grade: GradePublication,
     ) {
-        AplusExercisesApi.Exercise.Submissions(AplusExercisesApi.Exercise(grade.exerciseId)).postGrade(
-            client,
-            token,
-            AplusExercisesApi.Exercise.Submissions.GradePayload(
-                studentsByUserId = grade.submitterIds,
-                points = grade.points,
-                feedback = grade.feedbackHtml,
-                gradingData = grade.gradingData,
-            ),
-        )
+        client.write(token) {
+            it.createGradedSubmission(
+                grade.exerciseId,
+                GradeSubmissionRequest(
+                    grade.submitterIds,
+                    grade.points,
+                    grade.feedbackHtml + "\n" + publicationMarker(grade.publicationId),
+                ),
+            )
+        }
     }
 
     override suspend fun confirmation(
@@ -347,17 +338,15 @@ internal class AplusGateway(
             val submitterId = grade.submitterIds.firstOrNull() ?: return@authenticatedRead null
             val submissions =
                 projectConfirmationBriefs(
-                    AplusExercisesApi.Exercise.Submissions
-                        .ByUser(
-                            AplusExercisesApi.Exercise.Submissions(AplusExercisesApi.Exercise(grade.exerciseId)),
-                            submitterId,
-                        ).firstPage(client, token),
+                    client.read(token) {
+                        it.latestExerciseSubmissions(grade.exerciseId, submitterId.toString(), MAX_CONFIRMATION_CANDIDATES)
+                    },
                 )
             for (brief in submissions) {
                 if (brief.grade != grade.points) continue
                 val body =
                     try {
-                        AplusSubmissionsApi.Submission(brief.id).getConfirmation(client, token)
+                        client.read(token, maxBytes = MAX_SUBMISSION_BODY_BYTES) { it.submission(brief.id) }
                     } catch (_: AplusNotFoundException) {
                         continue
                     }
@@ -369,14 +358,21 @@ internal class AplusGateway(
                             expectedExerciseId = grade.exerciseId,
                         )
                     } catch (_: AplusSubmissionValidationException) {
-                        // Sibling submissions can carry foreign or malformed grading data, so a
-                        // candidate that fails projection cannot be the sought publication.
+                        // Invalid sibling grading data cannot identify this publication.
+                        // Unreadable confirmations propagate so the caller retains its send claim.
                         continue
                     }
                 // A concurrent regrade can change the grade between the listing and the detail
-                // fetch, which makes the candidate a non-match rather than invalid data.
+                // fetch. The candidate no longer matches the publication.
                 if (submission.grade != brief.grade) continue
-                if (submission.publicationId != grade.publicationId) continue
+                val identityMatches =
+                    submission.publicationId == grade.publicationId ||
+                        body.feedback?.endsWith(publicationMarker(grade.publicationId)) == true
+                if (!identityMatches || body.grader == null ||
+                    body.submitters.map { it.id }.toSet() != grade.submitterIds.toSet()
+                ) {
+                    continue
+                }
                 return@authenticatedRead GradeConfirmation(
                     submission.submissionId,
                     submission.status,
@@ -435,3 +431,6 @@ private fun cacheRuntime(
     sharedRefreshQueue = refreshQueue,
     events = CacheEventListener { cacheEvents(name, it) },
 )
+
+// SubmissionCreateAndReviewForm accepts feedback and omits grading_data.
+private fun publicationMarker(publicationId: String): String = "<!--hanami-publication:${HexFormat.of().formatHex(publicationId.toByteArray(Charsets.UTF_8))}-->"

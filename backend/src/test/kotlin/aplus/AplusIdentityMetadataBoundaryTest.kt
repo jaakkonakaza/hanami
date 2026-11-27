@@ -1,7 +1,9 @@
 package fi.aalto.cs.hanami.aplus
 
-import fi.aalto.cs.hanami.aplus.internal.AplusCoursesApi
-import fi.aalto.cs.hanami.aplus.internal.AplusUsersApi
+import fi.aalto.cs.aplus.client.dto.CourseBriefDto
+import fi.aalto.cs.aplus.client.dto.CourseDto
+import fi.aalto.cs.aplus.client.dto.UserDto
+import fi.aalto.cs.aplus.client.dto.UserTagDto
 import fi.aalto.cs.hanami.auth.IdentityLimits
 import fi.aalto.cs.hanami.courses.CourseConfigurationValidator
 import io.ktor.client.engine.mock.MockEngine
@@ -24,7 +26,7 @@ class AplusIdentityMetadataBoundaryTest {
                     username = "u".repeat(IdentityLimits.MAX_USERNAME_CHARS),
                     assistantCourses =
                         List(IdentityLimits.MAX_COURSES_PER_ROLE) {
-                            AplusUsersApi.Users.CourseIdRef(it + 1L)
+                            CourseBriefDto(it + 1L)
                         },
                 )
 
@@ -44,14 +46,14 @@ class AplusIdentityMetadataBoundaryTest {
                     identityBody(
                         assistantCourses =
                             listOf(
-                                AplusUsersApi.Users.CourseIdRef(1),
-                                AplusUsersApi.Users.CourseIdRef(1),
+                                CourseBriefDto(1),
+                                CourseBriefDto(1),
                             ),
                     ),
                     identityBody(
                         assistantCourses =
                             List(IdentityLimits.MAX_COURSES_PER_ROLE + 1) {
-                                AplusUsersApi.Users.CourseIdRef(it + 1L)
+                                CourseBriefDto(it + 1L)
                             },
                     ),
                 )
@@ -90,7 +92,7 @@ class AplusIdentityMetadataBoundaryTest {
     fun `course tags accept exact aggregate and field boundaries then reject overflow and duplicates`() {
         val exact =
             List(CourseConfigurationValidator.MAX_TAGS) { index ->
-                AplusCoursesApi.Course.UserTags.UserTag(
+                UserTagDto(
                     slug = "tag-$index",
                     name = "n".repeat(CourseConfigurationValidator.MAX_TAG_NAME_CHARS),
                     description = "d".repeat(CourseConfigurationValidator.MAX_TAG_DESCRIPTION_CHARS),
@@ -103,12 +105,9 @@ class AplusIdentityMetadataBoundaryTest {
         assertFailsWith<AplusProjectionException> {
             projectExternalCourseTags(
                 exact +
-                    AplusCoursesApi.Course.UserTags.UserTag(
-                        "overflow",
-                        "Overflow",
-                        "",
-                        "",
-                        false,
+                    UserTagDto(
+                        slug = "overflow",
+                        name = "Overflow",
                     ),
             )
         }
@@ -172,23 +171,24 @@ class AplusIdentityMetadataBoundaryTest {
 
     private fun identityBody(
         username: String = "teacher",
-        assistantCourses: List<AplusUsersApi.Users.CourseIdRef> = emptyList(),
-    ) = AplusUsersApi.Users.Me.UserBody(
+        assistantCourses: List<CourseBriefDto> = emptyList(),
+    ) = UserDto(
         id = 1,
         username = username,
         fullName = "Teacher",
         email = "teacher@example.invalid",
+        isExternal = false,
         assistantCourses = assistantCourses,
     )
 
     private fun courseBody(
-        id: Long? = 1,
+        id: Long = 1,
         name: String? = "Course",
         code: String? = "CS",
         instanceName: String? = "2026",
         htmlUrl: String = "https://aplus.test/def/current/",
         endingTime: String = "2027-01-01T00:00:00Z",
-    ) = AplusCoursesApi.Course.CourseBody(
+    ) = CourseDto(
         id = id,
         name = name,
         code = code,

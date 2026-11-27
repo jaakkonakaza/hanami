@@ -14,15 +14,14 @@ internal suspend fun discoverLtiLoginUrl(
 ): String? {
     val publicCourseUri = requireHttpUrl(aplus.validateAplusUrl(courseHtmlUrl))
     val fetchUrl = internalAplusUrl(aplus, publicCourseUri)
-    val response = aplus.get(fetchUrl)
+    val response = aplus.readText(fetchUrl, MAX_COURSE_MENU_HTML_BYTES)
     val resolvedUrl =
-        response.call.request.url
-            .toString()
+        response.requestUrl
     requireSameOrigin(aplus.base.webUrl, resolvedUrl)
     if (URI(resolvedUrl).path.trimEnd('/') != publicCourseUri.path.trimEnd('/')) {
         throw AplusException("A+ course menu is not publicly readable: $courseHtmlUrl")
     }
-    val document = Jsoup.parse(aplus.readBodyAsText(response, MAX_COURSE_MENU_HTML_BYTES), courseHtmlUrl)
+    val document = Jsoup.parse(response.value, courseHtmlUrl)
     val launchUri =
         document
             .select("a[href]")

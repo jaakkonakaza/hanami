@@ -1,7 +1,9 @@
 package fi.aalto.cs.hanami.aplus
 
-import fi.aalto.cs.hanami.aplus.internal.AplusCoursesApi
-import fi.aalto.cs.hanami.aplus.internal.AplusUsersApi
+import fi.aalto.cs.aplus.client.dto.CourseBriefDto
+import fi.aalto.cs.aplus.client.dto.CourseDto
+import fi.aalto.cs.aplus.client.dto.UserDto
+import fi.aalto.cs.aplus.client.dto.UserTagDto
 import fi.aalto.cs.hanami.auth.CourseReference
 import fi.aalto.cs.hanami.auth.Identity
 import fi.aalto.cs.hanami.auth.IdentityLimits
@@ -18,7 +20,7 @@ internal data class LtiMetadata(
 )
 
 internal fun projectIdentity(
-    raw: AplusUsersApi.Users.Me.UserBody,
+    raw: UserDto,
     client: AplusClient,
 ): Identity {
     val teacherReferences = raw.teacherCourses.projectTeacherCourses(client)
@@ -43,35 +45,38 @@ internal fun projectIdentity(
 
 internal fun projectExternalCourse(
     expectedCourseId: Long,
-    raw: AplusCoursesApi.Course.CourseBody,
+    raw: CourseDto,
     client: AplusClient,
 ): ExternalCourse {
-    requireAplusProjection(
-        raw.id == null ||
-            (raw.id == expectedCourseId && raw.id.isJavaScriptSafePositiveInteger()),
-        "COURSE_ID_MISMATCH",
-    )
+    val id = raw.id
+    val htmlUrl = raw.htmlUrl.orEmpty()
+    val endingTime = raw.endingTime.orEmpty()
+    requireAplusProjection(id == expectedCourseId && id.isJavaScriptSafePositiveInteger(), "COURSE_ID_MISMATCH")
     requireAplusProjection(
         raw.name.isValidOptionalText(IdentityLimits.MAX_COURSE_NAME_CHARS) &&
             raw.code.isValidOptionalText(IdentityLimits.MAX_COURSE_CODE_CHARS) &&
             raw.instanceName.isValidOptionalText(IdentityLimits.MAX_COURSE_INSTANCE_NAME_CHARS) &&
-            raw.htmlUrl.isValidRequiredText(IdentityLimits.MAX_URL_CHARS) &&
-            raw.endingTime.isValidRequiredText(MAX_COURSE_TIMESTAMP_CHARS) &&
+            htmlUrl.isValidRequiredText(IdentityLimits.MAX_URL_CHARS) &&
+            endingTime.isValidRequiredText(MAX_COURSE_TIMESTAMP_CHARS) &&
             raw.image.isValidOptionalText(IdentityLimits.MAX_URL_CHARS),
         "INVALID_COURSE_METADATA",
     )
     return ExternalCourse(
-        id = raw.id,
+        id = id,
         name = raw.name,
         code = raw.code,
         instanceName = raw.instanceName,
-        htmlUrl = client.validateAplusUrl(raw.htmlUrl),
-        endingTime = raw.endingTime,
+        htmlUrl = client.validateAplusUrl(htmlUrl),
+        endingTime = endingTime,
         imageUrl = raw.image?.let(client::validateAplusUrl),
     )
 }
 
-internal fun projectExternalCourseTags(raw: List<AplusCoursesApi.Course.UserTags.UserTag>): List<ExternalCourseTag> {
+/**
+ * [UserTagDto.color] is nullable for tags embedded in the points tree.
+ * An absent colour in the course tag listing is accepted as no colour.
+ */
+internal fun projectExternalCourseTags(raw: List<UserTagDto>): List<ExternalCourseTag> {
     requireAplusProjection(
         raw.size <= CourseConfigurationValidator.MAX_TAGS,
         "TOO_MANY_COURSE_TAGS",
@@ -86,7 +91,7 @@ internal fun projectExternalCourseTags(raw: List<AplusCoursesApi.Course.UserTags
                 tag.color.isValidOptionalText(CourseConfigurationValidator.MAX_TAG_COLOR_CHARS),
             "INVALID_COURSE_TAG",
         )
-        ExternalCourseTag(tag.slug, tag.name, tag.description, tag.color, tag.fontWhite)
+        ExternalCourseTag(tag.slug, tag.name, tag.description, tag.color.orEmpty(), tag.fontWhite)
     }
 }
 
@@ -134,9 +139,9 @@ internal fun List<ExternalCourseTag>.retainedTagWeightBytes(): Long =
 
 internal fun LtiMetadata.retainedWeightBytes(): Long = 64L + courseHtmlUrl.utf8Bytes() + loginUrl.utf8Bytes()
 
-private fun List<AplusUsersApi.Users.CourseIdRef>.projectCourseIds(role: String): Set<Long> {
+private fun List<CourseBriefDto>.projectCourseIds(role: String): Set<Long> {
     requireAplusProjection(size <= IdentityLimits.MAX_COURSES_PER_ROLE, "TOO_MANY_${role}_COURSES")
-    val ids = map(AplusUsersApi.Users.CourseIdRef::id)
+    val ids = map(CourseBriefDto::id)
     requireAplusProjection(
         ids.all(Long::isJavaScriptSafePositiveInteger) && ids.distinct().size == ids.size,
         "INVALID_${role}_COURSE_IDS",
@@ -144,9 +149,7 @@ private fun List<AplusUsersApi.Users.CourseIdRef>.projectCourseIds(role: String)
     return ids.toSet()
 }
 
-private fun List<AplusUsersApi.Users.Me.CourseRef>.projectTeacherCourses(
-    client: AplusClient,
-): Map<Long, CourseReference> {
+private fun List<CourseBriefDto>.projectTeacherCourses(client: AplusClient): Map<Long, CourseReference> {
     requireAplusProjection(size <= IdentityLimits.MAX_COURSES_PER_ROLE, "TOO_MANY_TEACHER_COURSES")
     val ids = HashSet<Long>(size)
     return associate { reference ->

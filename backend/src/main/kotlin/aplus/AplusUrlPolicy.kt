@@ -9,31 +9,6 @@ internal class AplusUrlPolicy(
     private val internalOrigin = URI(base.webUrl)
     private val publicOrigin = URI(webUrl)
 
-    fun resolvePageUrl(
-        next: String,
-        currentUrl: String? = null,
-    ): String {
-        val apiPath = "${base.apiPath.trim('/')}/"
-        val apiUrl = URI("${base.webUrl}/$apiPath")
-        val current = currentUrl?.let { normalize(URI(it), "A+ returned an invalid pagination URL") } ?: apiUrl
-        if (!isConfiguredOrigin(current) || !withinPath(current.path, apiUrl.path)) {
-            throw AplusException("A+ returned an invalid pagination URL")
-        }
-        val resolved =
-            runCatching {
-                if (next.startsWith('?')) {
-                    URI("${current.scheme}://${current.rawAuthority}${current.rawPath}$next")
-                } else {
-                    current.resolve(next)
-                }
-            }.getOrElse { throw AplusException("A+ returned an invalid pagination URL") }
-        val normalized = normalize(resolved, "A+ returned an invalid pagination URL")
-        if (!isConfiguredOrigin(normalized) || !withinPath(normalized.path, apiUrl.path)) {
-            throw AplusException("A+ returned an invalid pagination URL")
-        }
-        return internalUrl(normalized).toString()
-    }
-
     fun validateAplusUrl(raw: String): String {
         val resolved =
             runCatching { URI("${base.webUrl}/${base.apiPath.trimStart('/')}").resolve(raw) }
@@ -44,13 +19,6 @@ internal class AplusUrlPolicy(
     }
 
     fun resolveRequestUrl(raw: String): String = internalUrl(URI(validateAplusUrl(raw))).toString()
-
-    fun resolveRedirect(
-        currentUrl: String,
-        location: String,
-    ): String =
-        runCatching { URI(currentUrl).resolve(location).toString() }
-            .getOrElse { throw AplusException("A+ returned an invalid redirect URL") }
 
     private fun requireConfiguredOrigin(uri: URI) {
         val scheme = uri.scheme?.lowercase()
@@ -87,14 +55,6 @@ internal class AplusUrlPolicy(
             uri.scheme.equals("https", ignoreCase = true) -> 443
             else -> 80
         }
-
-    private fun withinPath(
-        candidate: String,
-        root: String,
-    ): Boolean {
-        val normalizedRoot = root.trimEnd('/')
-        return candidate == normalizedRoot || candidate.startsWith("$normalizedRoot/")
-    }
 
     private fun normalize(
         uri: URI,

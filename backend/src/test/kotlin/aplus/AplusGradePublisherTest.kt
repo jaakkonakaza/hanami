@@ -8,8 +8,11 @@ import io.ktor.client.engine.mock.respond
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.content.OutgoingContent
 import io.ktor.http.headersOf
+import io.ktor.utils.io.toByteArray
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -17,6 +20,88 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class AplusGradePublisherTest {
+    @Test
+    fun `stock A plus feedback round trips the publication marker without grading data`() =
+        runBlocking {
+            var storedFeedback: String? = null
+            val engine =
+                MockEngine { request ->
+                    when (request.url.encodedPath) {
+                        "/api/v2/exercises/100/submissions" -> {
+                            val body = (request.body as OutgoingContent.ReadChannelContent).readFrom().toByteArray().decodeToString()
+                            val payload = Json.parseToJsonElement(body).jsonObject
+                            assertTrue("grading_data" !in payload)
+                            storedFeedback = payload.getValue("feedback").jsonPrimitive.content
+                            jsonResponse("", HttpStatusCode.Created)
+                        }
+
+                        "/api/v2/exercises/100/submissions/12" -> {
+                            jsonResponse(
+                                """{"count":1,"results":[{"id":900,"grade":8}]}""",
+                            )
+                        }
+
+                        "/api/v2/submissions/900" -> {
+                            val body = Json.parseToJsonElement(submission(900, null, gradingData = "null")).jsonObject
+                            jsonResponse(JsonObject(body + ("feedback" to JsonPrimitive(requireNotNull(storedFeedback)))).toString())
+                        }
+
+                        else -> {
+                            error("Unexpected A+ request: ${request.url}")
+                        }
+                    }
+                }
+            val gateway = AplusGateway(AplusClient("https://aplus.test/api/v2/", engine))
+            try {
+                gateway.publish("token", publication())
+                assertTrue(requireNotNull(storedFeedback).startsWith(publication().feedbackHtml))
+                assertEquals(900, requireNotNull(gateway.confirmation("token", publication())).submissionId)
+            } finally {
+                gateway.close()
+            }
+        }
+
+    @Test
+    fun `confirmation finds no match when feedback and grading data are hidden`() =
+        runBlocking {
+            val engine =
+                MockEngine { request ->
+                    when (request.url.encodedPath) {
+                        "/api/v2/exercises/100/submissions/12" -> {
+                            jsonResponse(
+                                """{"count":1,"results":[{"id":900,"grade":8}]}""",
+                            )
+                        }
+
+                        "/api/v2/submissions/900" -> {
+                            val body = Json.parseToJsonElement(submission(900, null, gradingData = "null")).jsonObject
+                            jsonResponse(JsonObject(body + ("feedback" to JsonNull)).toString())
+                        }
+
+                        else -> {
+                            error("Unexpected A+ request: ${request.url}")
+                        }
+                    }
+                }
+            val gateway = AplusGateway(AplusClient("https://aplus.test/api/v2/", engine))
+            try {
+                assertNull(gateway.confirmation("token", publication()))
+            } finally {
+                gateway.close()
+            }
+        }
+
+    @Test
+    fun `empty confirmation scan finds no match`() =
+        runBlocking {
+            val gateway = gateway(emptyList())
+            try {
+                assertNull(gateway.confirmation("token", publication()))
+            } finally {
+                gateway.close()
+            }
+        }
+
     @Test
     fun `confirmation ignores an old student submission with matching points`() =
         runBlocking {
@@ -80,6 +165,18 @@ class AplusGradePublisherTest {
         }
 
     @Test
+    fun `confirmation raises instead of reporting a non-match when a candidate body is unreadable`() =
+        runBlocking {
+            listOf(950L, 951L, 952L).forEach { id ->
+                val gateway = gateway(listOf(id))
+
+                assertFailsWith<AplusConfirmationAmbiguityException> {
+                    gateway.confirmation("token", publication())
+                }
+            }
+        }
+
+    @Test
     fun `confirmation preserves invalid credentials as an authentication failure`() =
         runBlocking {
             val gateway =
@@ -106,9 +203,7 @@ class AplusGradePublisherTest {
                 requests?.add(request.url.toString())
                 when (request.url.encodedPath) {
                     "/api/v2/exercises/100/submissions/12" -> {
-                        assertEquals("-id", request.url.parameters["ordering"])
-                        assertEquals("1", request.url.parameters["page"])
-                        assertEquals("100", request.url.parameters["page_size"])
+                        assertTrue(request.url.parameters.isEmpty())
                         jsonResponse(
                             """
                             {
@@ -141,6 +236,18 @@ class AplusGradePublisherTest {
                         jsonResponse(submission(800, "publication-1", grade = 5))
                     }
 
+                    "/api/v2/submissions/950" -> {
+                        jsonResponse(submission(950, "publication-1", exercise = """{"id": 100}"""))
+                    }
+
+                    "/api/v2/submissions/951" -> {
+                        jsonResponse(submission(951, "publication-1", exercise = null))
+                    }
+
+                    "/api/v2/submissions/952" -> {
+                        jsonResponse(submission(952, "publication-1", status = null))
+                    }
+
                     else -> {
                         error("Unexpected A+ request: ${request.url}")
                     }
@@ -164,22 +271,25 @@ class AplusGradePublisherTest {
         publicationId: String?,
         grade: Int = 8,
         gradingData: String = """{"publicationId": ${publicationId?.let { "\"$it\"" } ?: "{}"}}""",
-    ): String =
-        """
-        {
-          "id": $id,
-          "feedback": "",
-          "html_url": "https://aplus.test/submissions/$id",
-          "status": "ready",
-          "grade": $grade,
-          "late_penalty_applied": null,
-          "exercise": {"id": 100, "max_points": 10},
-          "files": [],
-          "submitters": [{"id": 12}],
-          "grader": ${if (id == 900L) "{\"id\":10}" else "null"},
-          "grading_data": $gradingData
-        }
-        """.trimIndent()
+        status: String? = "ready",
+        exercise: String? = """{"id": 100, "max_points": 10}""",
+    ): String {
+        val fields =
+            listOfNotNull(
+                """"id": $id""",
+                """"feedback": """"",
+                """"html_url": "https://aplus.test/submissions/$id"""",
+                status?.let { """"status": "$it"""" },
+                """"grade": $grade""",
+                """"late_penalty_applied": null""",
+                exercise?.let { """"exercise": $it""" },
+                """"files": []""",
+                """"submitters": [{"id": 12, "username": "u12", "is_external": false}]""",
+                """"grader": ${if (id == 900L) "{\"id\":10,\"username\":\"u10\",\"is_external\":false}" else "null"}""",
+                """"grading_data": $gradingData""",
+            )
+        return fields.joinToString(prefix = "{", postfix = "}", separator = ",")
+    }
 
     private fun MockRequestHandleScope.jsonResponse(
         body: String,

@@ -182,7 +182,9 @@ private const val OKHTTP_MAX_REQUESTS_PER_HOST = 32
 /**
  * OkHttp's five-request per-host limit queues requests already admitted by Hanami.
  * Higher dispatcher limits let Hanami control concurrency.
+ *
  * Connection retries are disabled because grade POSTs can be replayed.
+ * The shared A+ client uses one-shot bodies to prevent HTTP status-based retries.
  */
 internal fun OkHttpClient.Builder.applyHanamiOkHttpDefaults() {
     dispatcher(

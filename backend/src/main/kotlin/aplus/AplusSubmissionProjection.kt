@@ -1,8 +1,11 @@
 package fi.aalto.cs.hanami.aplus
 
-import fi.aalto.cs.hanami.aplus.internal.AplusCoursesApi
-import fi.aalto.cs.hanami.aplus.internal.AplusExercisesApi
-import fi.aalto.cs.hanami.aplus.internal.AplusSubmissionsApi
+import fi.aalto.cs.aplus.client.dto.ExerciseDto
+import fi.aalto.cs.aplus.client.dto.SubmissionBriefDto
+import fi.aalto.cs.aplus.client.dto.SubmissionDataRowDto
+import fi.aalto.cs.aplus.client.dto.SubmissionDto
+import fi.aalto.cs.aplus.client.dto.SubmissionStatusDto
+import fi.aalto.cs.aplus.client.dto.groupedBySubmission
 import fi.aalto.cs.hanami.courses.CourseConfigurationValidator
 import fi.aalto.cs.hanami.courses.CourseStructureLimits
 import fi.aalto.cs.hanami.grading.MAX_GRADING_POINTS
@@ -22,7 +25,6 @@ import kotlinx.serialization.json.jsonObject
 
 internal object AplusSubmissionLimits {
     const val MAX_FEEDBACK_UTF8_BYTES = 1_750_000
-    const val MAX_STATUS_CHARS = 32
     const val MAX_FILES = 500
     const val MAX_FILENAME_CHARS = CourseStructureLimits.MAX_FILENAME_CHARS
     const val MAX_PARAMETER_NAME_CHARS = CourseStructureLimits.MAX_FILE_FIELD_KEY_CHARS
@@ -36,8 +38,6 @@ internal object AplusSubmissionLimits {
     const val MAX_GRADER_EMAIL_CHARS = CourseConfigurationValidator.MAX_GRADER_EMAIL_CHARS
     const val MAX_GRADING_DATA_UTF8_BYTES = MAX_PUBLICATION_GRADING_DATA_BYTES
     const val MAX_PUBLICATION_ID_CHARS = 128
-
-    val statuses = setOf("initialized", "waiting", "ready", "error", "rejected", "unofficial")
 }
 
 internal enum class AplusSubmissionValidationError(
@@ -65,6 +65,15 @@ internal class AplusSubmissionValidationException(
     val validationError: AplusSubmissionValidationError,
 ) : AplusException("A+ submission data is invalid: ${validationError.code}")
 
+/**
+ * An unreadable confirmation leaves delivery unknown.
+ * This exception bypasses the scan's [AplusSubmissionValidationException] catch
+ * so the caller retains the send claim and avoids publishing the grade twice.
+ */
+internal class AplusConfirmationAmbiguityException(
+    field: String,
+) : AplusException("A+ grade confirmation is missing $field")
+
 internal data class ProjectedGradeConfirmation(
     val submissionId: Long,
     val exerciseId: Long,
@@ -80,19 +89,22 @@ internal data class ProjectedSubmissionData(
 }
 
 internal fun projectSubmissionDetail(
-    body: AplusSubmissionsApi.Submission.DetailBody,
+    body: SubmissionDto,
     expectedSubmissionId: Long,
     validateUrl: (String) -> String,
 ): SubmissionRecord {
+    val exercise = body.exercise.orInvalid(AplusSubmissionValidationError.INVALID_SUBMISSION)
+    val status = body.status.orEmpty()
+    val htmlUrl = body.htmlUrl.orEmpty()
     requireValidSubmission(
         body.id == expectedSubmissionId &&
             body.id.isJavaScriptSafePositiveInteger() &&
-            body.status in AplusSubmissionLimits.statuses &&
+            SubmissionStatusDto.isKnown(status) &&
             body.grade in 0..MAX_GRADING_POINTS &&
-            body.exercise.id.isJavaScriptSafePositiveInteger() &&
-            body.exercise.maxPoints in 0..MAX_GRADING_POINTS &&
+            exercise.id.isJavaScriptSafePositiveInteger() &&
+            exercise.maxPoints in 0..MAX_GRADING_POINTS &&
             body.feedback.orEmpty().isValidUpstreamContent(AplusSubmissionLimits.MAX_FEEDBACK_UTF8_BYTES) &&
-            body.htmlUrl.isValidUpstreamText(AplusSubmissionLimits.MAX_URL_CHARS) &&
+            htmlUrl.isValidUpstreamText(AplusSubmissionLimits.MAX_URL_CHARS) &&
             body.submissionTime.isNullOrValidUpstreamText(AplusSubmissionLimits.MAX_TIMESTAMP_CHARS) &&
             body.latePenaltyApplied?.let { it.isFinite() && it in 0.0..1.0 } != false,
         AplusSubmissionValidationError.INVALID_SUBMISSION,
@@ -106,24 +118,26 @@ internal fun projectSubmissionDetail(
     val filenames = HashSet<String>(body.files.size)
     val files =
         body.files.map { file ->
+            val url = file.url.orEmpty()
+            val paramName = file.paramName.orEmpty()
             requireValidSubmission(
                 file.id.isJavaScriptSafePositiveInteger() &&
-                    file.url.isValidUpstreamText(AplusSubmissionLimits.MAX_URL_CHARS) &&
+                    url.isValidUpstreamText(AplusSubmissionLimits.MAX_URL_CHARS) &&
                     file.filename.isValidSubmissionPath() &&
-                    file.paramName.isValidUpstreamText(AplusSubmissionLimits.MAX_PARAMETER_NAME_CHARS),
+                    paramName.isValidUpstreamText(AplusSubmissionLimits.MAX_PARAMETER_NAME_CHARS),
                 AplusSubmissionValidationError.INVALID_FILE,
             )
             requireValidSubmission(
                 fileIds.add(file.id) &&
-                    parameterNames.add(file.paramName) &&
+                    parameterNames.add(paramName) &&
                     filenames.add(file.filename),
                 AplusSubmissionValidationError.DUPLICATE_FILE,
             )
             SubmissionFileReference(
                 id = file.id,
-                url = validateUrl(file.url),
+                url = validateUrl(url),
                 filename = file.filename,
-                parameterName = file.paramName,
+                parameterName = paramName,
             )
         }
     requireValidSubmission(
@@ -145,16 +159,21 @@ internal fun projectSubmissionDetail(
         body.grader?.id?.isJavaScriptSafePositiveInteger() != false,
         AplusSubmissionValidationError.INVALID_SUBMISSION,
     )
+    // A missing max_points decodes as zero. Clamping to that value would erase a real grade.
+    requireValidSubmission(
+        exercise.maxPoints > 0 || body.grade == 0,
+        AplusSubmissionValidationError.INVALID_SUBMISSION,
+    )
     return SubmissionRecord(
         id = body.id,
         feedbackHtml = body.feedback.orEmpty(),
-        htmlUrl = validateUrl(body.htmlUrl),
-        status = body.status,
+        htmlUrl = validateUrl(htmlUrl),
+        status = status,
         // A+ keeps a stored grade when a teacher lowers max_points, so the projection clamps it.
-        grade = body.grade.coerceAtMost(body.exercise.maxPoints),
+        grade = body.grade.coerceAtMost(exercise.maxPoints),
         latePenaltyApplied = body.latePenaltyApplied,
-        exerciseId = body.exercise.id,
-        maxPoints = body.exercise.maxPoints,
+        exerciseId = exercise.id,
+        maxPoints = exercise.maxPoints,
         files = files,
         submitterIds = submitterIds.sorted(),
         submittedAt = body.submissionTime,
@@ -162,9 +181,13 @@ internal fun projectSubmissionDetail(
     )
 }
 
+/**
+ * Zero [ExerciseDto.maxPoints] is legal in A+ and is also the decoder default.
+ * `GradePublicationPreparer` rejects non-positive maxima before publishing.
+ */
 internal fun projectExerciseSummary(
     exerciseId: Long,
-    body: AplusExercisesApi.Exercise.SummaryBody,
+    body: ExerciseDto,
 ): ExerciseRecord {
     requireValidSubmission(
         exerciseId.isJavaScriptSafePositiveInteger() &&
@@ -176,7 +199,7 @@ internal fun projectExerciseSummary(
 }
 
 internal fun projectSubmissionData(
-    rows: List<AplusCoursesApi.Course.SubmissionData.Row>,
+    rows: List<SubmissionDataRowDto>,
     maxSubmissions: Int = AplusSubmissionLimits.MAX_GRADING_SUBMISSIONS,
 ): ProjectedSubmissionData {
     require(maxSubmissions > 0) { "submission projection limit must be positive" }
@@ -184,46 +207,50 @@ internal fun projectSubmissionData(
         rows.size <= AplusSubmissionLimits.MAX_SUBMISSION_DATA_ROWS,
         AplusSubmissionValidationError.TOO_MANY_SUBMISSION_ROWS,
     )
-    val grouped = LinkedHashMap<Long, MutableList<AplusCoursesApi.Course.SubmissionData.Row>>()
     rows.forEach { row ->
         requireValidSubmission(
             row.submissionId.isJavaScriptSafePositiveInteger() &&
-                row.submitterId.isJavaScriptSafePositiveInteger() &&
+                row.userId.isJavaScriptSafePositiveInteger() &&
                 row.grade in 0..MAX_GRADING_POINTS &&
-                row.submittedAt.isNullOrValidUpstreamText(AplusSubmissionLimits.MAX_TIMESTAMP_CHARS) &&
+                row.time.isNullOrValidUpstreamText(AplusSubmissionLimits.MAX_TIMESTAMP_CHARS) &&
                 row.graderEmail.isNullOrBlankOrValidUpstreamText(AplusSubmissionLimits.MAX_GRADER_EMAIL_CHARS) &&
-                row.tags.length <= AplusSubmissionLimits.MAX_TAG_TEXT_CHARS &&
-                row.tags.hasOnlySupportedControls(),
+                row.tagText.length <= AplusSubmissionLimits.MAX_TAG_TEXT_CHARS &&
+                row.tagText.hasOnlySupportedControls(),
             AplusSubmissionValidationError.INVALID_SUBMISSION,
         )
-        grouped.getOrPut(row.submissionId, ::mutableListOf).add(row)
-        requireValidSubmission(
-            grouped.size <= maxSubmissions,
-            AplusSubmissionValidationError.TOO_MANY_SUBMISSIONS,
-        )
     }
+    val grouped = rows.groupedBySubmission()
+    requireValidSubmission(
+        grouped.size <= maxSubmissions,
+        AplusSubmissionValidationError.TOO_MANY_SUBMISSIONS,
+    )
+    val submitterIds = grouped.mapValues { (_, submissionRows) -> submissionRows.map { it.userId } }
     val projected =
         grouped.entries
             .sortedBy(Map.Entry<Long, *>::key)
             .map { (submissionId, submissionRows) ->
-                projectSubmissionRows(submissionId, submissionRows)
+                projectSubmissionRows(submissionId, submissionRows, submitterIds.getValue(submissionId))
             }
     return ProjectedSubmissionData(projected)
 }
 
 internal fun projectGradeConfirmation(
-    body: AplusSubmissionsApi.Submission.ConfirmationBody,
+    body: SubmissionDto,
     expectedSubmissionId: Long,
     expectedExerciseId: Long,
 ): ProjectedGradeConfirmation {
+    // Missing publication fields or a non-positive maximum make delivery unknown.
+    val exercise = body.exercise ?: throw AplusConfirmationAmbiguityException("exercise")
+    if (exercise.maxPoints <= 0) throw AplusConfirmationAmbiguityException("exercise.max_points")
+    val status = body.status ?: throw AplusConfirmationAmbiguityException("status")
     requireValidSubmission(
         body.id == expectedSubmissionId &&
             body.id.isJavaScriptSafePositiveInteger() &&
-            body.exercise.id == expectedExerciseId &&
-            body.exercise.id.isJavaScriptSafePositiveInteger() &&
-            body.exercise.maxPoints in 0..MAX_GRADING_POINTS &&
-            body.grade in 0..body.exercise.maxPoints &&
-            body.status in AplusSubmissionLimits.statuses &&
+            exercise.id == expectedExerciseId &&
+            exercise.id.isJavaScriptSafePositiveInteger() &&
+            exercise.maxPoints <= MAX_GRADING_POINTS &&
+            body.grade in 0..exercise.maxPoints &&
+            SubmissionStatusDto.isKnown(status) &&
             body.gradingData.encodedUtf8Bytes() <= AplusSubmissionLimits.MAX_GRADING_DATA_UTF8_BYTES,
         AplusSubmissionValidationError.INVALID_CONFIRMATION,
     )
@@ -233,12 +260,12 @@ internal fun projectGradeConfirmation(
             publicationId.isValidUpstreamText(AplusSubmissionLimits.MAX_PUBLICATION_ID_CHARS),
         AplusSubmissionValidationError.INVALID_CONFIRMATION,
     )
-    return ProjectedGradeConfirmation(body.id, body.exercise.id, body.status, body.grade, publicationId)
+    return ProjectedGradeConfirmation(body.id, exercise.id, status, body.grade, publicationId)
 }
 
 internal fun projectConfirmationBriefs(
-    briefs: List<AplusExercisesApi.Exercise.Submissions.Brief>,
-): List<AplusExercisesApi.Exercise.Submissions.Brief> {
+    briefs: List<SubmissionBriefDto>,
+): List<SubmissionBriefDto> {
     val ids = HashSet<Long>(briefs.size)
     briefs.forEach { brief ->
         requireValidSubmission(
@@ -251,28 +278,32 @@ internal fun projectConfirmationBriefs(
     return briefs
 }
 
+/**
+ * A+ repeats submission columns for each submitter row.
+ * Rows in a group must agree on grade, timestamp, and graded state.
+ */
 private fun projectSubmissionRows(
     submissionId: Long,
-    rows: List<AplusCoursesApi.Course.SubmissionData.Row>,
+    rows: List<SubmissionDataRowDto>,
+    submitterIds: List<Long>,
 ): GradingSubmissionSummary {
     requireValidSubmission(
         rows.size in 1..AplusSubmissionLimits.MAX_SUBMITTERS,
         AplusSubmissionValidationError.TOO_MANY_SUBMITTERS,
     )
-    val submitters = HashSet<Long>(rows.size)
+    requireValidSubmission(
+        submitterIds.distinct().size == submitterIds.size,
+        AplusSubmissionValidationError.DUPLICATE_SUBMITTER,
+    )
     val grades = HashSet<Int>()
     val timestamps = HashSet<String?>()
     val gradedStates = HashSet<Boolean>()
     val tags = linkedSetOf<String>()
     rows.forEach { row ->
-        requireValidSubmission(
-            submitters.add(row.submitterId),
-            AplusSubmissionValidationError.DUPLICATE_SUBMITTER,
-        )
         grades += row.grade
-        timestamps += row.submittedAt
+        timestamps += row.time
         gradedStates += !row.graderEmail.isNullOrBlank()
-        row.tags
+        row.tagText
             .split('|')
             .asSequence()
             .map(String::trim)
@@ -296,12 +327,19 @@ private fun projectSubmissionRows(
     return GradingSubmissionSummary(
         id = submissionId,
         grade = grades.single(),
-        submitterIds = submitters.sorted(),
+        submitterIds = submitterIds.sorted(),
         submittedAt = timestamps.single(),
         graded = gradedStates.single(),
         tags = tags.sorted(),
     )
 }
+
+/**
+ * A+ omits `Tags` for students with no tags. An absent or empty column means no tags.
+ */
+private val SubmissionDataRowDto.tagText: String get() = tags.orEmpty()
+
+private fun <T : Any> T?.orInvalid(error: AplusSubmissionValidationError): T = this ?: throw AplusSubmissionValidationException(error)
 
 private fun String.isValidSubmissionPath(): Boolean {
     if (!isValidUpstreamText(AplusSubmissionLimits.MAX_FILENAME_CHARS) || startsWith('/') || '\\' in this) return false

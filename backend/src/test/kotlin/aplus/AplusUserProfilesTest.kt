@@ -204,9 +204,9 @@ class AplusUserProfilesTest {
         runBlocking {
             val invalidBodies =
                 listOf(
-                    """{"id":12,"username":"user"}""",
-                    """{"id":11,"username":"${"u".repeat(256)}"}""",
-                    """{"id":11,"username":"user","staff_courses":[{"id":1},{"id":1}]}""",
+                    """{"id":12,"username":"user","is_external":false}""",
+                    """{"id":11,"username":"${"u".repeat(256)}","is_external":false}""",
+                    """{"id":11,"username":"user","is_external":false,"staff_courses":[{"id":1},{"id":1}]}""",
                 )
             invalidBodies.forEach { body ->
                 val profiles = AplusUserProfiles(clientReturning(body))
@@ -228,11 +228,11 @@ class AplusUserProfilesTest {
                             .endsWith("/users")
                     ) {
                         respondJson(
-                            """{"count":1,"next":null,"previous":null,"results":[{"id":11,"email":"User@Example.invalid"}]}""",
+                            """{"count":1,"next":null,"previous":null,"results":[{"id":11,"username":"user","is_external":false,"email":"User@Example.invalid"}]}""",
                         )
                     } else {
                         respondJson(
-                            """{"id":11,"username":"user","email":"user@example.invalid","staff_courses":[{"id":1}]}""",
+                            """{"id":11,"username":"user","is_external":false,"email":"user@example.invalid","staff_courses":[{"id":1}]}""",
                         )
                     }
                 }
@@ -256,11 +256,11 @@ class AplusUserProfilesTest {
                             .endsWith("/users")
                     ) {
                         respondJson(
-                            """{"count":1,"next":null,"previous":null,"results":[{"id":11,"email":"new@example.invalid"}]}""",
+                            """{"count":1,"next":null,"previous":null,"results":[{"id":11,"username":"user","is_external":false,"email":"new@example.invalid"}]}""",
                         )
                     } else {
                         respondJson(
-                            """{"id":11,"username":"user","email":"old@example.invalid","staff_courses":[{"id":1}]}""",
+                            """{"id":11,"username":"user","is_external":false,"email":"old@example.invalid","staff_courses":[{"id":1}]}""",
                         )
                     }
                 }
@@ -282,7 +282,7 @@ class AplusUserProfilesTest {
                         .substringAfterLast('/')
                         .toLong()
                 respond(
-                    content = """{"id":$id,"username":"user$id","full_name":"User $id","email":"user$id@example.invalid"}""",
+                    content = """{"id":$id,"username":"user$id","is_external":false,"full_name":"User $id","email":"user$id@example.invalid"}""",
                     headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
                 )
             }

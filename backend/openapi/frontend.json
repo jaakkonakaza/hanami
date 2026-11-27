@@ -8,7 +8,7 @@
                     },
                     "courses": {
                         "items": {
-                            "$ref": "#/components/schemas/Entry"
+                            "$ref": "#/components/schemas/AllCoursesResponse.Entry"
                         },
                         "type": "array"
                     },
@@ -24,6 +24,39 @@
                     "courses"
                 ],
                 "title": "AllCoursesResponse",
+                "type": "object"
+            },
+            "AllCoursesResponse.Entry": {
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "languages": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "ltiLoginUrl": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "slug": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "slug",
+                    "name",
+                    "languages"
+                ],
+                "title": "AllCoursesResponse.Entry",
                 "type": "object"
             },
             "AnnotationRegion": {
@@ -103,7 +136,7 @@
                         ]
                     },
                     "rubricSnapshot": {
-                        "$ref": "#/components/schemas/Rubric"
+                        "$ref": "#/components/schemas/Rubric2"
                     },
                     "rubricStructureHash": {
                         "type": [
@@ -113,7 +146,7 @@
                     },
                     "selections": {
                         "additionalProperties": {
-                            "$ref": "#/components/schemas/CategorySelection"
+                            "$ref": "#/components/schemas/Assessment.CategorySelection"
                         },
                         "propertyNames": {
                             "maxLength": 12,
@@ -147,6 +180,114 @@
                 },
                 "title": "Assessment",
                 "type": "object"
+            },
+            "Assessment.CategorySelection": {
+                "properties": {
+                    "comment": {
+                        "type": "string"
+                    },
+                    "grade": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/Assessment.GeneralItem"
+                        },
+                        "type": "array"
+                    },
+                    "pointsOverride": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "rating": {
+                        "$ref": "#/components/schemas/Assessment.RatingSnapshot"
+                    },
+                    "ratingId": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "reviewed": {
+                        "type": "boolean"
+                    }
+                },
+                "title": "Assessment.CategorySelection",
+                "type": "object"
+            },
+            "Assessment.GeneralItem": {
+                "properties": {
+                    "authorUserId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "content": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "maxLength": 12,
+                        "minLength": 12,
+                        "pattern": "^[0-9A-Za-z]{12}$",
+                        "type": "string"
+                    },
+                    "phraseId": {
+                        "maxLength": 12,
+                        "minLength": 12,
+                        "pattern": "^[0-9A-Za-z]{12}$",
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "tone": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id"
+                ],
+                "title": "Assessment.GeneralItem",
+                "type": "object"
+            },
+            "Assessment.RatingSnapshot": {
+                "properties": {
+                    "descriptor": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "type": "object"
+                    },
+                    "maxPoints": {
+                        "type": "integer"
+                    },
+                    "points": {
+                        "type": "integer"
+                    },
+                    "title": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "title",
+                    "descriptor",
+                    "points",
+                    "maxPoints"
+                ],
+                "title": "Assessment.RatingSnapshot",
+                "type": [
+                    "object",
+                    "null"
+                ]
             },
             "AssessmentDraft": {
                 "properties": {
@@ -574,141 +715,6 @@
                 "title": "AutoAssignResult",
                 "type": "object"
             },
-            "Category": {
-                "properties": {
-                    "gradeScale": {
-                        "$ref": "#/components/schemas/GradeScale"
-                    },
-                    "id": {
-                        "maxLength": 12,
-                        "minLength": 12,
-                        "pattern": "^[0-9A-Za-z]{12}$",
-                        "type": "string"
-                    },
-                    "levels": {
-                        "items": {
-                            "$ref": "#/components/schemas/Level"
-                        },
-                        "type": "array"
-                    },
-                    "maxPoints": {
-                        "type": "integer"
-                    },
-                    "phrases": {
-                        "items": {
-                            "$ref": "#/components/schemas/Phrase"
-                        },
-                        "type": "array"
-                    },
-                    "title": {
-                        "additionalProperties": {
-                            "type": "string"
-                        },
-                        "type": "object"
-                    }
-                },
-                "required": [
-                    "id",
-                    "title"
-                ],
-                "title": "Category",
-                "type": "object"
-            },
-            "CategorySelection": {
-                "properties": {
-                    "comment": {
-                        "type": "string"
-                    },
-                    "grade": {
-                        "type": [
-                            "integer",
-                            "null"
-                        ]
-                    },
-                    "items": {
-                        "items": {
-                            "$ref": "#/components/schemas/GeneralItem"
-                        },
-                        "type": "array"
-                    },
-                    "pointsOverride": {
-                        "type": [
-                            "integer",
-                            "null"
-                        ]
-                    },
-                    "rating": {
-                        "$ref": "#/components/schemas/RatingSnapshot"
-                    },
-                    "ratingId": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
-                    "reviewed": {
-                        "type": "boolean"
-                    }
-                },
-                "title": "CategorySelection",
-                "type": "object"
-            },
-            "CategoryView": {
-                "properties": {
-                    "comment": {
-                        "type": "string"
-                    },
-                    "id": {
-                        "maxLength": 12,
-                        "minLength": 12,
-                        "pattern": "^[0-9A-Za-z]{12}$",
-                        "type": "string"
-                    },
-                    "items": {
-                        "items": {
-                            "$ref": "#/components/schemas/ItemView"
-                        },
-                        "type": "array"
-                    },
-                    "maxPoints": {
-                        "type": "integer"
-                    },
-                    "phraseTexts": {
-                        "additionalProperties": {
-                            "additionalProperties": {
-                                "type": "string"
-                            },
-                            "type": "object"
-                        },
-                        "type": "object"
-                    },
-                    "points": {
-                        "type": [
-                            "integer",
-                            "null"
-                        ]
-                    },
-                    "rating": {
-                        "$ref": "#/components/schemas/RatingSnapshot"
-                    },
-                    "title": {
-                        "additionalProperties": {
-                            "type": "string"
-                        },
-                        "type": "object"
-                    }
-                },
-                "required": [
-                    "id",
-                    "title",
-                    "maxPoints",
-                    "phraseTexts",
-                    "items",
-                    "comment"
-                ],
-                "title": "CategoryView",
-                "type": "object"
-            },
             "CodeQuestionAnnotation": {
                 "properties": {
                     "fileId": {
@@ -973,29 +979,6 @@
                     "participantPageUrl"
                 ],
                 "title": "CodeQuestionSummary",
-                "type": "object"
-            },
-            "Column": {
-                "properties": {
-                    "fraction": {
-                        "type": "integer"
-                    },
-                    "id": {
-                        "type": "string"
-                    },
-                    "title": {
-                        "additionalProperties": {
-                            "type": "string"
-                        },
-                        "type": "object"
-                    }
-                },
-                "required": [
-                    "id",
-                    "title",
-                    "fraction"
-                ],
-                "title": "Column",
                 "type": "object"
             },
             "ConfiguredGraderView": {
@@ -1368,7 +1351,7 @@
                         "type": "string"
                     },
                     "course": {
-                        "$ref": "#/components/schemas/fi.aalto.cs.hanami.courses.CoursesResponse.Entry"
+                        "$ref": "#/components/schemas/CoursesResponse.Entry"
                     }
                 },
                 "required": [
@@ -1505,7 +1488,7 @@
                     },
                     "courses": {
                         "items": {
-                            "$ref": "#/components/schemas/fi.aalto.cs.hanami.courses.CoursesResponse.Entry"
+                            "$ref": "#/components/schemas/CoursesResponse.Entry"
                         },
                         "type": "array"
                     },
@@ -1521,6 +1504,54 @@
                     "courses"
                 ],
                 "title": "CoursesResponse",
+                "type": "object"
+            },
+            "CoursesResponse.Entry": {
+                "properties": {
+                    "available": {
+                        "type": "boolean"
+                    },
+                    "highlightLanguages": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "id": {
+                        "type": "integer"
+                    },
+                    "languages": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "role": {
+                        "enum": [
+                            "NONE",
+                            "STUDENT",
+                            "ASSISTANT",
+                            "TEACHER"
+                        ],
+                        "type": "string"
+                    },
+                    "slug": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "slug",
+                    "name",
+                    "languages",
+                    "highlightLanguages",
+                    "role",
+                    "available"
+                ],
+                "title": "CoursesResponse.Entry",
                 "type": "object"
             },
             "CreateFrontendSessionRequest": {
@@ -1648,39 +1679,6 @@
                     "updatedAtMillis"
                 ],
                 "title": "EmailResult",
-                "type": "object"
-            },
-            "Entry": {
-                "properties": {
-                    "id": {
-                        "type": "integer"
-                    },
-                    "languages": {
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array"
-                    },
-                    "ltiLoginUrl": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
-                    "name": {
-                        "type": "string"
-                    },
-                    "slug": {
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "id",
-                    "slug",
-                    "name",
-                    "languages"
-                ],
-                "title": "Entry",
                 "type": "object"
             },
             "ErrorBody": {
@@ -1918,61 +1916,6 @@
                 ],
                 "title": "FileAnnotationDraft",
                 "type": "object"
-            },
-            "GeneralItem": {
-                "properties": {
-                    "authorUserId": {
-                        "type": [
-                            "integer",
-                            "null"
-                        ]
-                    },
-                    "content": {
-                        "type": "string"
-                    },
-                    "id": {
-                        "maxLength": 12,
-                        "minLength": 12,
-                        "pattern": "^[0-9A-Za-z]{12}$",
-                        "type": "string"
-                    },
-                    "phraseId": {
-                        "maxLength": 12,
-                        "minLength": 12,
-                        "pattern": "^[0-9A-Za-z]{12}$",
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
-                    "tone": {
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "id"
-                ],
-                "title": "GeneralItem",
-                "type": "object"
-            },
-            "GradeScale": {
-                "properties": {
-                    "max": {
-                        "type": "integer"
-                    },
-                    "step": {
-                        "type": "integer"
-                    }
-                },
-                "required": [
-                    "max",
-                    "step"
-                ],
-                "title": "GradeScale",
-                "type": [
-                    "object",
-                    "null"
-                ]
             },
             "GraderExerciseWorkload": {
                 "properties": {
@@ -2365,7 +2308,7 @@
                     },
                     "members": {
                         "items": {
-                            "$ref": "#/components/schemas/Member"
+                            "$ref": "#/components/schemas/GradingQueueEntry.Member"
                         },
                         "maxItems": 100,
                         "minItems": 1,
@@ -2422,6 +2365,29 @@
                 "title": "GradingQueueEntry",
                 "type": "object"
             },
+            "GradingQueueEntry.Member": {
+                "properties": {
+                    "fullName": {
+                        "maxLength": 512,
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "id": {
+                        "format": "int64",
+                        "maximum": 9007199254740991,
+                        "minimum": 1,
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "id",
+                    "fullName"
+                ],
+                "title": "GradingQueueEntry.Member",
+                "type": "object"
+            },
             "GradingQueueSummary": {
                 "properties": {
                     "draft": {
@@ -2465,58 +2431,6 @@
                 "title": "GradingQueueSummary",
                 "type": "object"
             },
-            "ItemView": {
-                "properties": {
-                    "content": {
-                        "type": "string"
-                    },
-                    "id": {
-                        "maxLength": 12,
-                        "minLength": 12,
-                        "pattern": "^[0-9A-Za-z]{12}$",
-                        "type": "string"
-                    },
-                    "phraseId": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
-                    "tone": {
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "id",
-                    "content",
-                    "tone"
-                ],
-                "title": "ItemView",
-                "type": "object"
-            },
-            "Level": {
-                "properties": {
-                    "columnId": {
-                        "type": "string"
-                    },
-                    "descriptor": {
-                        "additionalProperties": {
-                            "type": "string"
-                        },
-                        "type": "object"
-                    },
-                    "id": {
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "id",
-                    "columnId",
-                    "descriptor"
-                ],
-                "title": "Level",
-                "type": "object"
-            },
             "MeResponse": {
                 "properties": {
                     "email": {
@@ -2549,29 +2463,6 @@
                 "title": "MeResponse",
                 "type": "object"
             },
-            "Member": {
-                "properties": {
-                    "fullName": {
-                        "maxLength": 512,
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
-                    "id": {
-                        "format": "int64",
-                        "maximum": 9007199254740991,
-                        "minimum": 1,
-                        "type": "integer"
-                    }
-                },
-                "required": [
-                    "id",
-                    "fullName"
-                ],
-                "title": "Member",
-                "type": "object"
-            },
             "ModuleFileLatest": {
                 "properties": {
                     "filename": {
@@ -2594,46 +2485,6 @@
                     "filename"
                 ],
                 "title": "ModuleFileLatest",
-                "type": "object"
-            },
-            "Phrase": {
-                "properties": {
-                    "group": {
-                        "additionalProperties": {
-                            "type": "string"
-                        },
-                        "type": [
-                            "object",
-                            "null"
-                        ]
-                    },
-                    "id": {
-                        "maxLength": 12,
-                        "minLength": 12,
-                        "pattern": "^[0-9A-Za-z]{12}$",
-                        "type": "string"
-                    },
-                    "points": {
-                        "type": [
-                            "integer",
-                            "null"
-                        ]
-                    },
-                    "text": {
-                        "additionalProperties": {
-                            "type": "string"
-                        },
-                        "type": "object"
-                    },
-                    "tone": {
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "id",
-                    "text"
-                ],
-                "title": "Phrase",
                 "type": "object"
             },
             "ProgressModule": {
@@ -2699,7 +2550,7 @@
                         "type": "string"
                     },
                     "course": {
-                        "$ref": "#/components/schemas/Entry"
+                        "$ref": "#/components/schemas/AllCoursesResponse.Entry"
                     }
                 },
                 "required": [
@@ -2708,39 +2559,6 @@
                 ],
                 "title": "PublicCourseResponse",
                 "type": "object"
-            },
-            "RatingSnapshot": {
-                "properties": {
-                    "descriptor": {
-                        "additionalProperties": {
-                            "type": "string"
-                        },
-                        "type": "object"
-                    },
-                    "maxPoints": {
-                        "type": "integer"
-                    },
-                    "points": {
-                        "type": "integer"
-                    },
-                    "title": {
-                        "additionalProperties": {
-                            "type": "string"
-                        },
-                        "type": "object"
-                    }
-                },
-                "required": [
-                    "title",
-                    "descriptor",
-                    "points",
-                    "maxPoints"
-                ],
-                "title": "RatingSnapshot",
-                "type": [
-                    "object",
-                    "null"
-                ]
             },
             "ReadyAssessmentPage": {
                 "properties": {
@@ -2802,13 +2620,13 @@
                     },
                     "categories": {
                         "items": {
-                            "$ref": "#/components/schemas/Category"
+                            "$ref": "#/components/schemas/Rubric.Category"
                         },
                         "type": "array"
                     },
                     "columns": {
                         "items": {
-                            "$ref": "#/components/schemas/Column"
+                            "$ref": "#/components/schemas/Rubric.Column"
                         },
                         "type": "array"
                     },
@@ -2837,6 +2655,199 @@
                     "categories"
                 ],
                 "title": "Rubric",
+                "type": "object"
+            },
+            "Rubric.Category": {
+                "properties": {
+                    "gradeScale": {
+                        "$ref": "#/components/schemas/Rubric.GradeScale"
+                    },
+                    "id": {
+                        "maxLength": 12,
+                        "minLength": 12,
+                        "pattern": "^[0-9A-Za-z]{12}$",
+                        "type": "string"
+                    },
+                    "levels": {
+                        "items": {
+                            "$ref": "#/components/schemas/Rubric.Level"
+                        },
+                        "type": "array"
+                    },
+                    "maxPoints": {
+                        "type": "integer"
+                    },
+                    "phrases": {
+                        "items": {
+                            "$ref": "#/components/schemas/Rubric.Phrase"
+                        },
+                        "type": "array"
+                    },
+                    "title": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "id",
+                    "title"
+                ],
+                "title": "Rubric.Category",
+                "type": "object"
+            },
+            "Rubric.Column": {
+                "properties": {
+                    "fraction": {
+                        "type": "integer"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "id",
+                    "title",
+                    "fraction"
+                ],
+                "title": "Rubric.Column",
+                "type": "object"
+            },
+            "Rubric.GradeScale": {
+                "properties": {
+                    "max": {
+                        "type": "integer"
+                    },
+                    "step": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "max",
+                    "step"
+                ],
+                "title": "Rubric.GradeScale",
+                "type": [
+                    "object",
+                    "null"
+                ]
+            },
+            "Rubric.Level": {
+                "properties": {
+                    "columnId": {
+                        "type": "string"
+                    },
+                    "descriptor": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "type": "object"
+                    },
+                    "id": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "columnId",
+                    "descriptor"
+                ],
+                "title": "Rubric.Level",
+                "type": "object"
+            },
+            "Rubric.Phrase": {
+                "properties": {
+                    "group": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "type": [
+                            "object",
+                            "null"
+                        ]
+                    },
+                    "id": {
+                        "maxLength": 12,
+                        "minLength": 12,
+                        "pattern": "^[0-9A-Za-z]{12}$",
+                        "type": "string"
+                    },
+                    "points": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "text": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "type": "object"
+                    },
+                    "tone": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "text"
+                ],
+                "title": "Rubric.Phrase",
+                "type": "object"
+            },
+            "Rubric2": {
+                "properties": {
+                    "aggregation": {
+                        "enum": [
+                            "sum",
+                            "average"
+                        ],
+                        "type": "string"
+                    },
+                    "categories": {
+                        "items": {
+                            "$ref": "#/components/schemas/Rubric.Category"
+                        },
+                        "type": "array"
+                    },
+                    "columns": {
+                        "items": {
+                            "$ref": "#/components/schemas/Rubric.Column"
+                        },
+                        "type": "array"
+                    },
+                    "outputMaxPoints": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "enum": [
+                            "matrix",
+                            "points",
+                            "scale"
+                        ],
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "title",
+                    "type",
+                    "aggregation",
+                    "categories"
+                ],
+                "title": "Rubric2",
                 "type": [
                     "object",
                     "null"
@@ -3152,9 +3163,16 @@
                     },
                     "staffOnly": {
                         "type": "boolean"
+                    },
+                    "type": {
+                        "enum": [
+                            "comment"
+                        ],
+                        "type": "string"
                     }
                 },
                 "required": [
+                    "type",
                     "id",
                     "content"
                 ],
@@ -3174,9 +3192,16 @@
                     },
                     "staffOnly": {
                         "type": "boolean"
+                    },
+                    "type": {
+                        "enum": [
+                            "comment"
+                        ],
+                        "type": "string"
                     }
                 },
                 "required": [
+                    "type",
                     "id",
                     "content"
                 ],
@@ -3319,9 +3344,16 @@
                     },
                     "ref": {
                         "$ref": "#/components/schemas/StoredFileReference"
+                    },
+                    "type": {
+                        "enum": [
+                            "file"
+                        ],
+                        "type": "string"
                     }
                 },
                 "required": [
+                    "type",
                     "id",
                     "ref"
                 ],
@@ -3338,9 +3370,16 @@
                     },
                     "ref": {
                         "$ref": "#/components/schemas/StoredFileReference"
+                    },
+                    "type": {
+                        "enum": [
+                            "file"
+                        ],
+                        "type": "string"
                     }
                 },
                 "required": [
+                    "type",
                     "id",
                     "ref"
                 ],
@@ -3490,7 +3529,7 @@
                     },
                     "categories": {
                         "items": {
-                            "$ref": "#/components/schemas/CategoryView"
+                            "$ref": "#/components/schemas/StudentAssessmentView.CategoryView"
                         },
                         "type": "array"
                     },
@@ -3570,6 +3609,91 @@
                     "sourceExcerpts"
                 ],
                 "title": "StudentAssessmentView",
+                "type": "object"
+            },
+            "StudentAssessmentView.CategoryView": {
+                "properties": {
+                    "comment": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "maxLength": 12,
+                        "minLength": 12,
+                        "pattern": "^[0-9A-Za-z]{12}$",
+                        "type": "string"
+                    },
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/StudentAssessmentView.ItemView"
+                        },
+                        "type": "array"
+                    },
+                    "maxPoints": {
+                        "type": "integer"
+                    },
+                    "phraseTexts": {
+                        "additionalProperties": {
+                            "additionalProperties": {
+                                "type": "string"
+                            },
+                            "type": "object"
+                        },
+                        "type": "object"
+                    },
+                    "points": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "rating": {
+                        "$ref": "#/components/schemas/Assessment.RatingSnapshot"
+                    },
+                    "title": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "id",
+                    "title",
+                    "maxPoints",
+                    "phraseTexts",
+                    "items",
+                    "comment"
+                ],
+                "title": "StudentAssessmentView.CategoryView",
+                "type": "object"
+            },
+            "StudentAssessmentView.ItemView": {
+                "properties": {
+                    "content": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "maxLength": 12,
+                        "minLength": 12,
+                        "pattern": "^[0-9A-Za-z]{12}$",
+                        "type": "string"
+                    },
+                    "phraseId": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "tone": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "content",
+                    "tone"
+                ],
+                "title": "StudentAssessmentView.ItemView",
                 "type": "object"
             },
             "StudentBestSnapshot": {
@@ -3720,9 +3844,16 @@
                         "minLength": 12,
                         "pattern": "^[0-9A-Za-z]{12}$",
                         "type": "string"
+                    },
+                    "type": {
+                        "enum": [
+                            "comment"
+                        ],
+                        "type": "string"
                     }
                 },
                 "required": [
+                    "type",
                     "id",
                     "content"
                 ],
@@ -3803,9 +3934,16 @@
                     },
                     "ref": {
                         "$ref": "#/components/schemas/StoredFileReference"
+                    },
+                    "type": {
+                        "enum": [
+                            "file"
+                        ],
+                        "type": "string"
                     }
                 },
                 "required": [
+                    "type",
                     "id",
                     "ref"
                 ],
@@ -4309,54 +4447,6 @@
                     "ltiLoginUrl"
                 ],
                 "title": "VersionedCourseConfiguration",
-                "type": "object"
-            },
-            "fi.aalto.cs.hanami.courses.CoursesResponse.Entry": {
-                "properties": {
-                    "available": {
-                        "type": "boolean"
-                    },
-                    "highlightLanguages": {
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array"
-                    },
-                    "id": {
-                        "type": "integer"
-                    },
-                    "languages": {
-                        "items": {
-                            "type": "string"
-                        },
-                        "type": "array"
-                    },
-                    "name": {
-                        "type": "string"
-                    },
-                    "role": {
-                        "enum": [
-                            "NONE",
-                            "STUDENT",
-                            "ASSISTANT",
-                            "TEACHER"
-                        ],
-                        "type": "string"
-                    },
-                    "slug": {
-                        "type": "string"
-                    }
-                },
-                "required": [
-                    "id",
-                    "slug",
-                    "name",
-                    "languages",
-                    "highlightLanguages",
-                    "role",
-                    "available"
-                ],
-                "title": "fi.aalto.cs.hanami.courses.CoursesResponse.Entry",
                 "type": "object"
             }
         },

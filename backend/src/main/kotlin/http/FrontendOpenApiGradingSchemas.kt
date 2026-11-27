@@ -26,7 +26,7 @@ internal fun refineFrontendGradingSchemas(schemas: MutableMap<String, JsonElemen
         "AssignmentOverviewEntry",
         "AssignmentOverviewPage",
         "GradingQueueEntry",
-        "Member",
+        "GradingQueueEntry.Member",
         "GradingQueue",
     ).forEach { schemas.requireAllProperties(it) }
 
@@ -67,7 +67,7 @@ internal fun refineFrontendGradingSchemas(schemas: MutableMap<String, JsonElemen
             "graderUserId" to nullablePositiveSafeIntegerSchema(),
             "members" to
                 referenceArraySchema(
-                    "Member",
+                    "GradingQueueEntry.Member",
                     AplusSubmissionLimits.MAX_SUBMITTERS,
                     minItems = 1,
                 ),
@@ -75,7 +75,7 @@ internal fun refineFrontendGradingSchemas(schemas: MutableMap<String, JsonElemen
         ),
     )
     schemas.replaceProperties(
-        "Member",
+        "GradingQueueEntry.Member",
         mapOf(
             "id" to positiveSafeIntegerSchema(),
             "fullName" to nullableStringSchema(maxLength = StudentRosterLimits.MAX_FULL_NAME_CHARS),

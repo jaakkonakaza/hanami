@@ -112,7 +112,7 @@ open class ManualGradingTestSupport : DatabaseTestSupport() {
           "id":501,"feedback":"manual","html_url":"h","status":"$status","grade":$grade,
           "late_penalty_applied":${latePenalty ?: "null"},"exercise":{"id":$exerciseId,"max_points":200},
           "files":[{"id":9,"url":"http://aplus.test/files/capstone.zip","filename":"s1000001-signal-lost.zip","param_name":"archive"}],
-          "submitters":[${submitters.joinToString(",") { """{"id":$it}""" }}]
+          "submitters":[${submitters.joinToString(",") { """{"id":$it,"username":"u$it","is_external":false}""" }}]
         }
         """.trimIndent()
 }

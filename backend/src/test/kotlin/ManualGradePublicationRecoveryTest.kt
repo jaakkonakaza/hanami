@@ -93,7 +93,7 @@ class ManualGradePublicationRecoveryTest : DatabaseTestSupport() {
                     MockEngine { request ->
                         when {
                             request.url.encodedPath.endsWith("/exercises/100") -> {
-                                jsonResponse("""{"display_name":"Manual","max_points":200,"exercise_info":null}""")
+                                jsonResponse("""{"id":100,"display_name":"Manual","max_points":200,"exercise_info":null}""")
                             }
 
                             request.url.encodedPath.endsWith("/submissions/501") -> {
@@ -104,7 +104,7 @@ class ManualGradePublicationRecoveryTest : DatabaseTestSupport() {
                                       "status":"waiting","grade":0,"late_penalty_applied":null,
                                       "exercise":{"id":100,"max_points":200},
                                       "files":[{"id":9,"url":"http://aplus.test/files/submission.zip","filename":"submission.zip","param_name":"archive"}],
-                                      "submitters":[{"id":12}]
+                                      "submitters":[{"id":12,"username":"u12","is_external":false}]
                                     }
                                     """.trimIndent(),
                                 )
@@ -341,7 +341,7 @@ class ManualGradePublicationRecoveryTest : DatabaseTestSupport() {
                 MockEngine { request ->
                     when {
                         request.url.encodedPath.endsWith("/exercises/100") -> {
-                            jsonResponse("""{"display_name":"Manual","max_points":200,"exercise_info":null}""")
+                            jsonResponse("""{"id":100,"display_name":"Manual","max_points":200,"exercise_info":null}""")
                         }
 
                         request.url.encodedPath.endsWith("/submissions/501") -> {
@@ -353,7 +353,7 @@ class ManualGradePublicationRecoveryTest : DatabaseTestSupport() {
                                   "status":"${if (grade == null) "waiting" else "ready"}","grade":${grade ?: 0},"late_penalty_applied":null,
                                   "exercise":{"id":100,"max_points":200},
                                   "files":[{"id":9,"url":"http://aplus.test/files/submission.zip","filename":"submission.zip","param_name":"archive"}],
-                                  "submitters":[{"id":12}]
+                                  "submitters":[{"id":12,"username":"u12","is_external":false}]
                                 }
                                 """.trimIndent(),
                             )
