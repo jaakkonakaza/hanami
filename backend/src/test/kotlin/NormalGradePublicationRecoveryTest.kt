@@ -384,7 +384,7 @@ class NormalGradePublicationRecoveryTest : DatabaseTestSupport() {
         }
 
     @Test
-    fun `an expired send claim is taken over once A+ confirms the grade never arrived`() =
+    fun `an expired normal send claim is retained when confirmation finds no match`() =
         runBlocking {
             val db = databaseWithCourse("publication-expired-claim-${UUID.randomUUID()}")
             var clockMillis = System.currentTimeMillis()
@@ -410,27 +410,26 @@ class NormalGradePublicationRecoveryTest : DatabaseTestSupport() {
             val submissionContent = SubmissionContentService(source)
             val rubric = normalRubric()
             val result =
-                assertIs<AssessmentPublicationResult.Published>(
-                    testGradePublicationService(
-                        publisher,
-                        source,
-                        assessments,
-                        submissionContent,
-                        null,
-                        ExposedAssessmentPublicationRecorder(db, testDatabaseDispatcher(db)),
-                        testDatabaseDispatcher(db),
-                    ).send(
-                        request = teacherRequest(CourseEntry(testCourseConfiguration(), 1)),
-                        exerciseId = 100,
-                        row = row,
-                        rubric = rubric,
-                        command = SendAssessmentCommand("<p>Feedback</p>", row.revision),
-                    ),
-                ).response
+                testGradePublicationService(
+                    publisher,
+                    source,
+                    assessments,
+                    submissionContent,
+                    null,
+                    ExposedAssessmentPublicationRecorder(db, testDatabaseDispatcher(db)),
+                    testDatabaseDispatcher(db),
+                ).send(
+                    request = teacherRequest(CourseEntry(testCourseConfiguration(), 1)),
+                    exerciseId = 100,
+                    row = row,
+                    rubric = rubric,
+                    command = SendAssessmentCommand("<p>Feedback</p>", row.revision),
+                )
 
-            assertEquals(AssessmentPublicationState.RECORDED, result.state)
-            assertEquals(1, published.size)
-            assertEquals(AssessmentStatus.SENT, requireNotNull(assessments.get(1, 100, 12)).status)
+            assertEquals(AssessmentPublicationResult.ClaimRejected, result)
+            assertEquals(0, published.size)
+            assertTrue(requireNotNull(assessments.get(1, 100, 12)).sending)
+            assertEquals(AssessmentStatus.READY, requireNotNull(assessments.get(1, 100, 12)).status)
             submissionContent.close()
         }
 
@@ -630,7 +629,7 @@ class NormalGradePublicationRecoveryTest : DatabaseTestSupport() {
         }
 
     @Test
-    fun `cancelled publish releases the claim once A+ shows the grade never arrived`() =
+    fun `cancelled publish keeps the claim when confirmation finds no match`() =
         runBlocking {
             val db = databaseWithCourse("publication-cancel-release-${UUID.randomUUID()}")
             val assessments = AssessmentStore(db)
@@ -687,9 +686,9 @@ class NormalGradePublicationRecoveryTest : DatabaseTestSupport() {
             withTimeout(5_000) { publishStarted.await() }
             send.cancelAndJoin()
 
-            assertFalse(
+            assertTrue(
                 requireNotNull(assessments.get(1, 100, 12)).sending,
-                "a cancelled publish that A+ never saw releases its claim",
+                "a missing confirmation does not prove a cancelled write never arrived",
             )
             submissionContent.close()
         }

@@ -27,7 +27,8 @@ data class GradeConfirmation(
  * Publishes grades to A+ and checks whether a specific publication was accepted.
  *
  * A failure that does not implement [DefiniteGradePublicationRejection] may be ambiguous. Callers
- * must query [confirmation] before releasing a send claim or retrying with different content.
+ * may use a positive [confirmation] to record a delivered publication. A missing match cannot
+ * prove that a write never arrived. Grade listings may be incomplete or omit publication identity.
  */
 interface GradePublisher {
     /**

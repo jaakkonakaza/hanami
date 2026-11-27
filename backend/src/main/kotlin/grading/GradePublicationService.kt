@@ -176,7 +176,8 @@ internal class GradePublicationService(
                                 studentId = row.studentId,
                                 expectedRevision = row.revision,
                                 owner = claimOwner,
-                                allowExpiredTakeover = row.sending,
+                                // An expired lease does not prove a grade creation failed to reach A+.
+                                allowExpiredTakeover = row.sending && prepared.manualExercise,
                                 manualSubmissionId = row.assessment.submissionId.takeIf { prepared.manualExercise },
                                 expectedCourseRevision = entry.revision,
                             ),
@@ -239,41 +240,12 @@ internal class GradePublicationService(
                         )
                     }
                     throw failure.rejection
-                } catch (cancellation: CancellationException) {
-                    releaseSendClaimIfPublicationNotLanded(request, exerciseId, row, prepared, claimOwner)
-                    throw cancellation
                 }
             } finally {
                 invalidatePublishedData(request.entry.id, exerciseId, prepared.members)
             }
         } else {
             invalidatePublishedData(request.entry.id, exerciseId, prepared.members)
-        }
-    }
-
-    /**
-     * Probes A+ after a cancelled publish and releases the claim only when the publication
-     * demonstrably never arrived. A failed probe keeps the claim so an ambiguous delivery stays
-     * fenced.
-     */
-    @Suppress("TooGenericExceptionCaught")
-    private suspend fun releaseSendClaimIfPublicationNotLanded(
-        request: AuthorizedCourseRequest,
-        exerciseId: Long,
-        row: AssessmentRow,
-        prepared: PublicationPreparation.Ready,
-        claimOwner: String,
-    ) {
-        withContext(NonCancellable) {
-            val landed =
-                try {
-                    gradePublisher.confirmation(request.token, prepared.publication) != null
-                } catch (_: Exception) {
-                    return@withContext
-                }
-            if (!landed) {
-                releaseSendClaim(request.entry.id, exerciseId, row.studentId, row.revision, claimOwner)
-            }
         }
     }
 

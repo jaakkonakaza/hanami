@@ -23,5 +23,6 @@ and this project uses [Calendar Versioning](https://calver.org/) in the form
 
 ### Fixed
 
+- Prevent duplicate grade publication after ambiguous delivery or cancellation.
 - Correct localized submission filenames and A+ file-field detection.
 - Prevent HTTP client limits from unnecessarily throttling A+ requests.
