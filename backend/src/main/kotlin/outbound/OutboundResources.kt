@@ -15,7 +15,9 @@ import io.ktor.http.contentLength
 import io.ktor.utils.io.readAvailable
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withTimeout
+import okhttp3.Dispatcher
 import okhttp3.Dns
+import okhttp3.OkHttpClient
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.net.Inet4Address
@@ -172,6 +174,24 @@ internal class ValidatingDns(
     private val validate: (String, List<InetAddress>) -> Unit = policy::validateAddresses,
 ) : Dns {
     override fun lookup(hostname: String): List<InetAddress> = delegate.lookup(hostname).also { validate(hostname, it) }
+}
+
+private const val OKHTTP_MAX_REQUESTS = 64
+private const val OKHTTP_MAX_REQUESTS_PER_HOST = 32
+
+/**
+ * OkHttp's five-request per-host limit queues requests already admitted by Hanami.
+ * Higher dispatcher limits let Hanami control concurrency.
+ * Connection retries are disabled because grade POSTs can be replayed.
+ */
+internal fun OkHttpClient.Builder.applyHanamiOkHttpDefaults() {
+    dispatcher(
+        Dispatcher().apply {
+            maxRequests = OKHTTP_MAX_REQUESTS
+            maxRequestsPerHost = OKHTTP_MAX_REQUESTS_PER_HOST
+        },
+    )
+    retryOnConnectionFailure(false)
 }
 
 internal fun createOutboundHttpClient(

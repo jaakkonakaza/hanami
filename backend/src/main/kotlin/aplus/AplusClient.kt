@@ -1,10 +1,11 @@
 package fi.aalto.cs.hanami.aplus
 
 import fi.aalto.cs.hanami.grading.DefiniteGradePublicationRejection
+import fi.aalto.cs.hanami.outbound.applyHanamiOkHttpDefaults
 import fi.aalto.cs.hanami.outbound.readBoundedBody
 import io.ktor.client.*
 import io.ktor.client.engine.*
-import io.ktor.client.engine.cio.*
+import io.ktor.client.engine.okhttp.*
 import io.ktor.client.plugins.*
 import io.ktor.client.plugins.compression.*
 import io.ktor.client.plugins.contentnegotiation.*
@@ -56,6 +57,8 @@ class AplusWriteRejectedException(
 ) : AplusWriteException(status, detail),
     DefiniteGradePublicationRejection
 
+internal fun aplusHttpEngine(): HttpClientEngine = OkHttp.create { config { applyHanamiOkHttpDefaults() } }
+
 internal data class AplusClientSettings(
     val connectTimeoutMillis: Long = 5_000,
     val socketTimeoutMillis: Long = 60_000,
@@ -73,7 +76,7 @@ internal data class AplusClientSettings(
 @OptIn(ExperimentalSerializationApi::class)
 internal class AplusClient(
     baseUrl: String,
-    engine: HttpClientEngine = CIO.create(),
+    engine: HttpClientEngine = aplusHttpEngine(),
     webUrl: String? = null,
     private val settings: AplusClientSettings = AplusClientSettings(),
 ) : AutoCloseable {

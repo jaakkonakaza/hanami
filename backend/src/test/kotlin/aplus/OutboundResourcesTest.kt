@@ -2,8 +2,10 @@ package fi.aalto.cs.hanami.aplus
 
 import fi.aalto.cs.hanami.outbound.ValidatingDns
 import fi.aalto.cs.hanami.outbound.ValidatingOutboundResourceFetcher
+import fi.aalto.cs.hanami.outbound.applyHanamiOkHttpDefaults
 import fi.aalto.cs.hanami.outbound.createOutboundHttpClient
 import kotlinx.coroutines.runBlocking
+import okhttp3.OkHttpClient
 import java.net.InetAddress
 import java.net.ServerSocket
 import java.nio.charset.StandardCharsets
@@ -12,7 +14,9 @@ import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertSame
+import kotlin.test.assertTrue
 
 class OutboundResourcesTest {
     @Test
@@ -76,4 +80,19 @@ class OutboundResourcesTest {
                 )
             }
         }
+
+    @Test
+    fun `the shared OkHttp defaults clear Hanami's own concurrency limits and never replay a POST`() {
+        val client = OkHttpClient.Builder().apply { applyHanamiOkHttpDefaults() }.build()
+
+        assertTrue(
+            client.dispatcher.maxRequestsPerHost > MAX_HANAMI_REQUEST_CONCURRENCY,
+            "OkHttp must not queue requests Hanami's own semaphores have already let through",
+        )
+        assertTrue(client.dispatcher.maxRequests > MAX_HANAMI_REQUEST_CONCURRENCY)
+        assertFalse(client.retryOnConnectionFailure, "a replayable grade POST must not be resent by OkHttp")
+    }
 }
+
+/** The widest concurrency Hanami configures for itself, from `aplus.exerciseFormConcurrency`. */
+private const val MAX_HANAMI_REQUEST_CONCURRENCY = 16

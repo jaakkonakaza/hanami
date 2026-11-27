@@ -1,8 +1,9 @@
 package fi.aalto.cs.hanami.manualgrading
 
+import fi.aalto.cs.hanami.outbound.applyHanamiOkHttpDefaults
 import fi.aalto.cs.hanami.outbound.readBoundedBody
 import io.ktor.client.HttpClient
-import io.ktor.client.engine.cio.CIO
+import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.forms.submitForm
 import io.ktor.client.statement.bodyAsChannel
@@ -81,8 +82,10 @@ internal class ManualGradingCallbackClient(
             require(connectTimeoutMillis > 0) { "manual grading connection timeout must be positive" }
             require(requestTimeoutMillis > 0) { "manual grading request timeout must be positive" }
             require(socketTimeoutMillis > 0) { "manual grading socket timeout must be positive" }
-            return HttpClient(CIO) {
+            return HttpClient(OkHttp) {
                 followRedirects = false
+                // Grade callback POSTs need the same concurrency limits and retry policy as A+ writes.
+                engine { config { applyHanamiOkHttpDefaults() } }
                 install(HttpTimeout) {
                     this.connectTimeoutMillis = connectTimeoutMillis
                     this.requestTimeoutMillis = requestTimeoutMillis

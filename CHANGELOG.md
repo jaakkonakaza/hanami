@@ -16,3 +16,7 @@ and this project uses [Calendar Versioning](https://calver.org/) in the form
 - The public documentation site at https://jaakkonakaza.github.io/hanami/.
 - The release process description in `RELEASING.md` and this changelog.
 - A+ submission tags in grading queues, grading workspaces, and feedback file cards.
+
+### Fixed
+
+- Prevent HTTP client limits from unnecessarily throttling A+ requests.
